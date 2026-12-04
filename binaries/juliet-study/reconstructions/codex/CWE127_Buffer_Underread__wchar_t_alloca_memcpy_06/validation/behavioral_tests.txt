@@ -1,0 +1,2 @@
+Behavioral validation was not performed because no executable Linux runtime was available.
+Planned safe tests were not run. Potentially crashing or destructive inputs were not executed. No claim of equivalence is made.

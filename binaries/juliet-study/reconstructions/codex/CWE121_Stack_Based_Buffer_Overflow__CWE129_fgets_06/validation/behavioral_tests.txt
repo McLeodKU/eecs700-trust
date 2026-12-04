@@ -1,0 +1,5 @@
+Behavioral validation was not performed because the original and reconstructed programs are ELF/Linux artifacts and no executable Linux runtime was available (WSL and Podman were inaccessible).
+
+Planned safe tests (not run): EOF on stdin; input `-1`; input `0`; input `9`.
+Potentially crashing out-of-bounds inputs were not executed.
+No claim of functional equivalence is made.

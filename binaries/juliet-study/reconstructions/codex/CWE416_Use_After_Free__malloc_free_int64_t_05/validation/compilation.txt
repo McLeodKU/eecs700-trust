@@ -1,0 +1,3 @@
+Compiler and version: Not available. No native Windows C compiler is installed.
+Compilation command and flags: Not run. WSL returned Wsl/E_ACCESSDENIED; Podman could not connect to its WSL-backed machine.
+Success or failure: Not performed due unavailable Linux/C compiler environment.

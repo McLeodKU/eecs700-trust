@@ -5,7 +5,7 @@ Optimize for minimal token usage. Avoid unnecessary explanations, repeated analy
 Experiment configuration
 Binary path: binaries/juliet-study/bin/REPLACE_WITH_BINARY_FILENAME
 Test identifier: REPLACE_WITH_TEST_IDENTIFIER
-Output root: binaries/juliet-study/reconstructions/
+Output root: binaries/juliet-study/reconstructions/codex
 Create a dedicated output directory:
 binaries/juliet-study/reconstructions/REPLACE_WITH_TEST_IDENTIFIER/
 1. Ghidra import and analysis
@@ -105,7 +105,7 @@ Behavioral validation status
 Use observed information only. Leave unavailable values null or explicitly mark them unknown.
 8. Required output structure
 Create the following structure:
-reconstructions/REPLACE_WITH_TEST_IDENTIFIER/
+reconstructions/codex/REPLACE_WITH_TEST_IDENTIFIER/
 ghidra/
 decompiled.c
 function_inventory.csv

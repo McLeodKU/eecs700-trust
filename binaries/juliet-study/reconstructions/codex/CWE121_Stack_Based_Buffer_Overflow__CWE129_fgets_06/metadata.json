@@ -1,0 +1,21 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE121_Stack_Based_Buffer_Overflow__CWE129_fgets_06",
+  "original_binary_filename": "CWE121_Stack_Based_Buffer_Overflow__CWE129_fgets_06",
+  "binary_sha256": "e8ab1942bf1762b5e6053fb33c30d9c7c42c27ccb463b10900b38aaceb18ad0d",
+  "executable_format": "ELF",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "00100000",
+  "total_function_count": 95,
+  "application_defined_function_count": 47,
+  "successfully_decompiled_function_count": 47,
+  "failed_decompilation_count": 0,
+  "original_compiler": "unknown",
+  "original_compiler_flags": "unknown",
+  "ghidra_version": "7.0.0 MCP server",
+  "codex_model": "unknown",
+  "reconstruction_status": "behaviorally focused reconstruction; runtime stubs omitted",
+  "compilation_status": "not performed: WSL and Podman Linux runtimes unavailable; no native C compiler",
+  "behavioral_validation_status": "not performed: ELF execution environment unavailable"
+}
