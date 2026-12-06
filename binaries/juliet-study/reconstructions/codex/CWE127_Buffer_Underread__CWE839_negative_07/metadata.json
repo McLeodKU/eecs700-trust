@@ -1,0 +1,21 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE127_Buffer_Underread__CWE839_negative_07",
+  "original_binary_filename": "CWE127_Buffer_Underread__CWE839_negative_07",
+  "binary_sha256": "C8D9ABE084DDE775BD875956A2BE56B4CABAE995A2C48B479FBABF4DAF84C899",
+  "executable_format": "ELF",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "00100000",
+  "total_function_count": 89,
+  "application_defined_function_count": 47,
+  "successfully_decompiled_function_count": 47,
+  "failed_decompilation_count": 0,
+  "original_compiler": "unknown",
+  "original_compiler_flags": "unknown",
+  "ghidra_version": "7.0.0 MCP server",
+  "codex_model": "unknown",
+  "reconstruction_status": "independent core reconstruction; loader/runtime stubs documented",
+  "compilation_status": "not performed: unavailable compiler/runtime",
+  "behavioral_validation_status": "not performed: unavailable ELF runtime"
+}

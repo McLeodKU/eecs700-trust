@@ -1,0 +1,21 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08",
+  "original_binary_filename": "CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08",
+  "binary_sha256": "1AEE5AB5D5D324341EA300CC50BF18F8AA7F12F82BB511CC314C39DCC9D4420C",
+  "executable_format": "ELF",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "00100000",
+  "total_function_count": 103,
+  "application_defined_function_count": 49,
+  "successfully_decompiled_function_count": 49,
+  "failed_decompilation_count": 0,
+  "original_compiler": "unknown",
+  "original_compiler_flags": "unknown",
+  "ghidra_version": "7.0.0 MCP server",
+  "codex_model": "unknown",
+  "reconstruction_status": "independent core reconstruction; loader/runtime stubs documented",
+  "compilation_status": "not performed: unavailable compiler/runtime",
+  "behavioral_validation_status": "not performed: unavailable ELF runtime"
+}

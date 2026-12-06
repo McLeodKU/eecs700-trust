@@ -1,0 +1,4 @@
+Compiler and version: Not available. `gcc`, `clang`, and `cc` are not installed on Windows.
+Compilation command and flags: Not run. WSL returned `Wsl/E_ACCESSDENIED`; Podman could not connect because its WSL-backed machine is inaccessible.
+Success or failure: Not performed due unavailable Linux/C compiler environment.
+Relevant errors and warnings: `Access is denied. Error code: Wsl/E_ACCESSDENIED.` Podman: `Cannot connect to Podman ... failed to read identity ... Access is denied.`

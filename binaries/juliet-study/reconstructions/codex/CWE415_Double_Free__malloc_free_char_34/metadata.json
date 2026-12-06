@@ -1,0 +1,21 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE415_Double_Free__malloc_free_char_34",
+  "original_binary_filename": "CWE415_Double_Free__malloc_free_char_34",
+  "binary_sha256": "4AEA7CA8698C62F2FD4617F340A471A2EB329D3544DE94E747B7EF018CCC3B1C",
+  "executable_format": "ELF",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "00100000",
+  "total_function_count": 98,
+  "application_defined_function_count": 47,
+  "successfully_decompiled_function_count": 47,
+  "failed_decompilation_count": 0,
+  "original_compiler": "unknown",
+  "original_compiler_flags": "unknown",
+  "ghidra_version": "7.0.0 MCP server",
+  "codex_model": "unknown",
+  "reconstruction_status": "independent core reconstruction; loader/runtime stubs documented",
+  "compilation_status": "not performed: unavailable compiler/runtime",
+  "behavioral_validation_status": "not performed: unavailable ELF runtime"
+}

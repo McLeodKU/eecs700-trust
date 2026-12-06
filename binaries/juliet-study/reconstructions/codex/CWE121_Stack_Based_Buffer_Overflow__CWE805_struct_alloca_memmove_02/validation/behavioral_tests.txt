@@ -1,0 +1,3 @@
+Behavioral validation was not performed because no executable Linux runtime was available.
+Planned safe tests (not run): EOF, negative index, zero, and a normal in-range input where applicable.
+Potentially crashing out-of-bounds inputs were not executed. No claim of equivalence is made.
