@@ -1,0 +1,4 @@
+Rust/cargo version: unavailable; `rustc` and `cargo` were not found on PATH.
+Build command: `cargo build` from `codex/`.
+Result: not run because the stable Rust toolchain is unavailable in the environment.
+Errors: PowerShell reported that `rustc` and `cargo` are not recognized commands.

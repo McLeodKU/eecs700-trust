@@ -1,0 +1,30 @@
+{
+  "experiment_name": "BugSpray",
+  "experiment_phase": "Q2 Rust translation (Case 2, direct recompilation, no decompilation)",
+  "test_identifier": "CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07",
+  "original_binary_filename": "CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07",
+  "binary_sha256": "F19307D15FDAA421399830171119D04FE426CC3F04527DBCC2AA28C6205B9BB0",
+  "executable_format": "ELF",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "00101130",
+  "total_function_count": 104,
+  "application_defined_function_count": 46,
+  "successfully_disassembled_function_count": 46,
+  "failed_disassembly_count": 0,
+  "decompiler_used": false,
+  "original_compiler": "GCC (Debian 14.2.0-19) 14.2.0",
+  "original_compiler_flags": null,
+  "ghidra_version": null,
+  "rust_version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo_version": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "codex_model": "GPT-5",
+  "translation_status": "completed with documented uncertainty for startup/runtime helpers and stack-dependent strlen termination",
+  "compilation_status": "success",
+  "memory_safety_defect_neutralized": "yes",
+  "neutralization_justification": "The 12-byte source is copied into a 10-byte Vec through safe slice operations, causing a bounds-check panic rather than an out-of-bounds heap write.",
+  "limitations": [
+    "Exact libc formatting and startup/teardown behavior were not reproduced.",
+    "The source string's terminating byte is stack-dependent in the observed assembly."
+  ]
+}

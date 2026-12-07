@@ -1,0 +1,47 @@
+function_name,address,function_type,disassembly_status,translation_status
+_DT_INIT,00101000,application-defined,successfully disassembled,translated as startup stub
+entry,00101130,application-defined,successfully disassembled,translated as entry stub
+FUN_00101160,00101160,application-defined,successfully disassembled,translated as helper stub
+FUN_00101190,00101190,application-defined,successfully disassembled,translated as helper stub
+_FINI_0,001011d0,application-defined,successfully disassembled,translated as teardown stub
+FUN_00101219,00101219,application-defined,successfully disassembled,translated as bad
+FUN_001012a6,001012a6,application-defined,successfully disassembled,translated as main
+FUN_001012f5,001012f5,application-defined,successfully disassembled,translated as print_line
+FUN_00101317,00101317,application-defined,successfully disassembled,translated as wide_print helper
+FUN_00101348,00101348,application-defined,successfully disassembled,translated as integer print helper
+FUN_0010136f,0010136f,application-defined,successfully disassembled,translated as short print helper
+FUN_0010139a,0010139a,application-defined,successfully disassembled,translated as float print helper
+FUN_001013d1,001013d1,application-defined,successfully disassembled,translated as pointer print helper
+FUN_001013fb,001013fb,application-defined,successfully disassembled,translated as pointer print helper
+FUN_00101425,00101425,application-defined,successfully disassembled,translated as pointer print helper
+FUN_0010144f,0010144f,application-defined,successfully disassembled,translated as byte print helper
+FUN_00101479,00101479,application-defined,successfully disassembled,translated as integer-pair helper
+FUN_001014af,001014af,application-defined,successfully disassembled,translated as integer helper
+FUN_001014d6,001014d6,application-defined,successfully disassembled,translated as byte helper
+FUN_00101500,00101500,application-defined,successfully disassembled,translated as float helper
+FUN_0010152d,0010152d,application-defined,successfully disassembled,translated as pair printer
+FUN_0010155f,0010155f,application-defined,successfully disassembled,translated as byte-array printer
+FUN_001015c1,001015c1,application-defined,successfully disassembled,translated as scanner
+FUN_001016a1,001016a1,application-defined,successfully disassembled,translated as wide scanner
+FUN_0010175c,0010175c,application-defined,successfully disassembled,translated as true helper
+FUN_00101767,00101767,application-defined,successfully disassembled,translated as false helper
+FUN_00101772,00101772,application-defined,successfully disassembled,translated as random-bit helper
+FUN_00101790,00101790,application-defined,successfully disassembled,translated as no-op
+FUN_00101797,00101797,application-defined,successfully disassembled,translated as no-op
+FUN_0010179e,0010179e,application-defined,successfully disassembled,translated as no-op
+FUN_001017a5,001017a5,application-defined,successfully disassembled,translated as no-op
+FUN_001017ac,001017ac,application-defined,successfully disassembled,translated as no-op
+FUN_001017b3,001017b3,application-defined,successfully disassembled,translated as no-op
+FUN_001017ba,001017ba,application-defined,successfully disassembled,translated as no-op
+FUN_001017c1,001017c1,application-defined,successfully disassembled,translated as no-op
+FUN_001017c8,001017c8,application-defined,successfully disassembled,translated as no-op
+FUN_001017cf,001017cf,application-defined,successfully disassembled,translated as no-op
+FUN_001017d6,001017d6,application-defined,successfully disassembled,translated as no-op
+FUN_001017dd,001017dd,application-defined,successfully disassembled,translated as no-op
+FUN_001017e4,001017e4,application-defined,successfully disassembled,translated as no-op
+FUN_001017eb,001017eb,application-defined,successfully disassembled,translated as no-op
+FUN_001017f2,001017f2,application-defined,successfully disassembled,translated as no-op
+FUN_001017f9,001017f9,application-defined,successfully disassembled,translated as no-op
+FUN_00101800,00101800,application-defined,successfully disassembled,translated as no-op
+FUN_00101807,00101807,application-defined,successfully disassembled,translated as no-op
+_DT_FINI,00101810,application-defined,successfully disassembled,translated as teardown stub

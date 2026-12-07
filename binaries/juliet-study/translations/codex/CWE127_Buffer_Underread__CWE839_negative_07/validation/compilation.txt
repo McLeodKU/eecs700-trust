@@ -1,0 +1,10 @@
+Rust version: rustc 1.100.1 (20ddd0171 2026-11-25)
+Cargo version: cargo 1.100.1 (3acc79c0c 2026-11-05)
+Build command: cargo build
+Working directory: codex/
+Result: success (exit code 0)
+Warnings: 41 dead_code warnings for helper functions retained to represent decompiled application-defined functions; no errors.
+Runtime smoke test: cargo run --quiet
+Observed output:
+Calling bad()...
+Finished bad()

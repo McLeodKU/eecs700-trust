@@ -1,0 +1,1 @@
+C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\case2\codex\CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02\codex\target\debug\juliet_translation.exe: C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\case2\codex\CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02\codex\src\main.rs

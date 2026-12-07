@@ -1,0 +1,5 @@
+C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\case2\codex\CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13\codex\target\debug\build\cwe121_stack_based_buffer_overflow_cwe193_char_alloca_loop_13/d191a7a78eed9f9a\out\cwe121_stack_based_buffer_overflow_cwe193_char_alloca_loop_13.d: src\main.rs
+
+C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\case2\codex\CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13\codex\target\debug\build\cwe121_stack_based_buffer_overflow_cwe193_char_alloca_loop_13/d191a7a78eed9f9a\out\cwe121_stack_based_buffer_overflow_cwe193_char_alloca_loop_13.exe: src\main.rs
+
+src\main.rs:

@@ -1,0 +1,13 @@
+Rust/cargo version:
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+Command:
+$env:CARGO_TARGET_DIR='C:\Users\Ben\Desktop\eecs700-trust\.tmp-target-cwe126'; cargo build
+
+Result: SUCCESS (exit code 0)
+
+Warnings:
+Nine dead_code warnings for helper functions retained to represent application-defined print/conversion routines. No compilation errors.
+
+Note: the initial default-target build hit a Windows linker path-open failure; the same crate compiled successfully with the shorter target directory above.

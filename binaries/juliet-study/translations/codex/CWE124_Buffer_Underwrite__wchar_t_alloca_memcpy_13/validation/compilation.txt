@@ -1,0 +1,6 @@
+Rust version: rustc 1.100.1 (20ddd0171 2026-11-25)
+Cargo version: cargo 1.100.1 (3acc79c0c 2026-11-05)
+Build command: cargo build --target-dir C:\Users\Ben\Desktop\eecs700-trust\t
+Result: SUCCESS (exit code 0)
+Warnings: 40 dead_code warnings for recovered helper/startup functions retained for function correspondence.
+Note: plain `cargo build` failed at Windows linking with LNK1104 because the default target path exceeded the environment's link-output path limitation; the same crate built successfully with the short target directory above.

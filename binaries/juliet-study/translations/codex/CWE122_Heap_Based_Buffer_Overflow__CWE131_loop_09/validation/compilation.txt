@@ -1,0 +1,8 @@
+Rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+Cargo: cargo 1.100.1 (3acc79c0c 2026-11-05)
+Initial command: cargo build
+Initial result: failure at Windows linker (LNK1104) because Cargo emitted an overlong nested target path; no Rust source errors were reported.
+Validated command: cargo build --target-dir C:\Users\Ben\Desktop\eecs700-trust\target-juliet
+Validated result: success (exit code 0)
+Warnings: Cargo emitted an environment warning, "could not canonicalize path C:\Users\Ben"; compilation completed successfully.
+

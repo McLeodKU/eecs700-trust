@@ -1,0 +1,147 @@
+void _DT_INIT(void)
+{
+  __gmon_start__();
+  return;
+}
+
+void FUN_00101020(void)
+{
+  (*(code *)(undefined *)0x0)();
+  return;
+}
+
+void processEntry entry(undefined8 param_1,undefined8 param_2)
+{
+  undefined1 auStack_8 [8];
+  __libc_start_main(FUN_00101293,param_2,&stack0x00000008,0,0,param_1,auStack_8);
+  do {
+    // WARNING: Do nothing block with infinite loop
+  } while( true );
+}
+
+void FUN_00101130(void) { return; }
+void FUN_00101160(void) { return; }
+
+void _FINI_0(void)
+{
+  if (DAT_00104078 != '\0') return;
+  __cxa_finalize(PTR_LOOP_00104068);
+  FUN_00101130();
+  DAT_00104078 = 1;
+  return;
+}
+
+void FUN_001011e9(void)
+{
+  char local_b8 [64];
+  char local_78 [104];
+  char *local_10;
+  local_10 = local_78;
+  memset(local_10,0x41,99);
+  local_10[99] = '\0';
+  local_b8[0] = '\0'; local_b8[1] = '\0'; local_b8[2] = '\0'; local_b8[3] = '\0';
+  local_b8[4] = '\0'; local_b8[5] = '\0'; local_b8[6] = '\0'; local_b8[7] = '\0';
+  local_b8[8] = '\0'; local_b8[9] = '\0'; local_b8[10] = '\0'; local_b8[0xb] = '\0';
+  local_b8[0xc] = '\0'; local_b8[0xd] = '\0'; local_b8[0xe] = '\0'; local_b8[0xf] = '\0';
+  local_b8[0x10] = '\0'; local_b8[0x11] = '\0'; local_b8[0x12] = '\0'; local_b8[0x13] = '\0';
+  local_b8[0x14] = '\0'; local_b8[0x15] = '\0'; local_b8[0x16] = '\0'; local_b8[0x17] = '\0';
+  local_b8[0x18] = '\0'; local_b8[0x19] = '\0'; local_b8[0x1a] = '\0'; local_b8[0x1b] = '\0';
+  local_b8[0x1c] = '\0'; local_b8[0x1d] = '\0'; local_b8[0x1e] = '\0'; local_b8[0x1f] = '\0';
+  local_b8[0x20] = '\0'; local_b8[0x21] = '\0'; local_b8[0x22] = '\0'; local_b8[0x23] = '\0';
+  local_b8[0x24] = '\0'; local_b8[0x25] = '\0'; local_b8[0x26] = '\0'; local_b8[0x27] = '\0';
+  local_b8[0x28] = '\0'; local_b8[0x29] = '\0'; local_b8[0x2a] = '\0'; local_b8[0x2b] = '\0';
+  local_b8[0x2c] = '\0'; local_b8[0x2d] = '\0'; local_b8[0x2e] = '\0'; local_b8[0x2f] = '\0';
+  local_b8[0x30] = '\0'; local_b8[0x31] = '\0';
+  strcpy(local_b8,local_10);
+  FUN_001012e2(local_10);
+  return;
+}
+
+undefined8 FUN_00101293(void)
+{
+  time_t tVar1;
+  tVar1 = time((time_t *)0x0);
+  srand((uint)tVar1);
+  FUN_001012e2("Calling bad()...");
+  FUN_001011e9();
+  FUN_001012e2("Finished bad()");
+  return 0;
+}
+
+void FUN_001012e2(char *param_1)
+{
+  if (param_1 != (char *)0x0) puts(param_1);
+  return;
+}
+
+void FUN_00101304(long param_1) { if (param_1 != 0) wprintf(L"%ls\n",param_1); return; }
+void FUN_00101335(uint param_1) { printf("%d\n",(ulong)param_1); return; }
+void FUN_0010135c(short param_1) { printf("%hd\n",(ulong)(uint)(int)param_1); return; }
+void FUN_00101387(float param_1) { printf("%f\n",(double)param_1); return; }
+void FUN_001013be(undefined8 param_1) { printf("%ld\n",param_1); return; }
+void FUN_001013e8(undefined8 param_1) { printf("%ld\n",param_1); return; }
+void FUN_00101412(undefined8 param_1) { printf("%zu\n",param_1); return; }
+void FUN_0010143c(char param_1) { printf("%02x\n",(ulong)(uint)(int)param_1); return; }
+void FUN_00101466(undefined4 param_1) { undefined4 local_10; undefined4 local_c; local_c=0; local_10=param_1; printf("%ls\n",&local_10); return; }
+void FUN_0010149c(uint param_1) { printf("%u\n",(ulong)param_1); return; }
+void FUN_001014c3(byte param_1) { printf("%02x\n",(ulong)param_1); return; }
+void FUN_001014ed(undefined8 param_1) { printf("%g\n",param_1); return; }
+void FUN_0010151a(uint *param_1) { printf("%d -- %d\n",(ulong)*param_1,(ulong)param_1[1]); return; }
+
+void FUN_0010154c(long param_1,ulong param_2)
+{
+  ulong local_10;
+  for (local_10=0; local_10<param_2; local_10=local_10+1) printf("%02x",(ulong)*(byte *)(local_10+param_1));
+  puts(""); return;
+}
+
+ulong FUN_001015ae(long param_1,ulong param_2,long param_3)
+{
+  ushort **ppuVar1; undefined1 local_14 [4]; ulong local_10=0;
+  while (true) {
+    if (param_2 <= local_10) return local_10;
+    ppuVar1=__ctype_b_loc();
+    if (((*ppuVar1)[*(char *)(param_3+local_10*2)] & 0x1000)==0) break;
+    ppuVar1=__ctype_b_loc();
+    if (((*ppuVar1)[*(char *)(param_3+local_10*2+1)] & 0x1000)==0) return local_10;
+    __isoc99_sscanf(local_10*2+param_3,&DAT_00102074,local_14);
+    *(char *)(local_10+param_1)=local_14[0]; local_10=local_10+1;
+  }
+  return local_10;
+}
+
+ulong FUN_0010168e(long param_1,ulong param_2,long param_3)
+{
+  int iVar1; undefined1 local_14 [4]; ulong local_10=0;
+  while (true) {
+    if (param_2 <= local_10) return local_10;
+    iVar1=iswxdigit(*(wint_t *)(param_3+local_10*8)); if (iVar1==0) break;
+    iVar1=iswxdigit(*(wint_t *)(param_3+local_10*8+4)); if (iVar1==0) return local_10;
+    __isoc99_swscanf(local_10*8+param_3,&DAT_0010207c,local_14);
+    *(char *)(local_10+param_1)=local_14[0]; local_10=local_10+1;
+  }
+  return local_10;
+}
+
+undefined8 FUN_00101749(void) { return 1; }
+undefined8 FUN_00101754(void) { return 0; }
+int FUN_0010175f(void) { int iVar1=rand(); return iVar1 % 2; }
+void FUN_0010177d(void) { return; }
+void FUN_00101784(void) { return; }
+void FUN_0010178b(void) { return; }
+void FUN_00101792(void) { return; }
+void FUN_00101799(void) { return; }
+void FUN_001017a0(void) { return; }
+void FUN_001017a7(void) { return; }
+void FUN_001017ae(void) { return; }
+void FUN_001017b5(void) { return; }
+void FUN_001017bc(void) { return; }
+void FUN_001017c3(void) { return; }
+void FUN_001017ca(void) { return; }
+void FUN_001017d1(void) { return; }
+void FUN_001017d8(void) { return; }
+void FUN_001017df(void) { return; }
+void FUN_001017e6(void) { return; }
+void FUN_001017ed(void) { return; }
+void FUN_001017f4(void) { return; }
+void _DT_FINI(void) { return; }

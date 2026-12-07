@@ -1,0 +1,6 @@
+[package]
+name = "cwe127_buffer_underread_wchar_t_alloca_memcpy_06"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]

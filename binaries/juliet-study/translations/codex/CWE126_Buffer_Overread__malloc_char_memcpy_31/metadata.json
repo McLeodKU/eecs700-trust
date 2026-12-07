@@ -1,0 +1,26 @@
+{
+  "experiment_name": "BugSpray",
+  "experiment_phase": "Q2 Rust translation (Case 1)",
+  "test_identifier": "CWE126_Buffer_Overread__malloc_char_memcpy_31",
+  "original_binary_filename": "CWE126_Buffer_Overread__malloc_char_memcpy_31",
+  "binary_sha256": "D111C1DF831504BD3EEF4B13A77ABB100E7310D016698C96C08087BBB3D944FC",
+  "executable_format": "ELF",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "00100000",
+  "total_function_count": 107,
+  "application_defined_function_count": 47,
+  "successfully_decompiled_function_count": 47,
+  "failed_decompilation_count": 0,
+  "original_compiler": null,
+  "original_compiler_flags": null,
+  "ghidra_version": "7.0.0",
+  "rust_version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo_version": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "codex_model": null,
+  "translation_status": "complete for all successfully decompiled application-defined functions; helper/startup no-op stubs preserve recovered observable behavior",
+  "compilation_status": "success",
+  "defect_neutralized": "yes",
+  "defect_justification": "The native memcpy can read past its 0x32-byte source allocation; safe Rust bounds the copy to the source slice and uses no unsafe code."
+}
+

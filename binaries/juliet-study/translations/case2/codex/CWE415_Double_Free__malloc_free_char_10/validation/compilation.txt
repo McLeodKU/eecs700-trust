@@ -1,0 +1,9 @@
+Rust version: rustc 1.100.1 (20ddd0171 2026-11-25)
+Cargo version: cargo 1.100.1 (3acc79c0c 2026-11-05)
+Build command: cargo build
+Working directory: codex/
+Result: success (debug profile)
+Output:
+warn: could not canonicalize path C:\Users\Ben
+   Compiling juliet_case2_codex
+    Finished dev profile [unoptimized + debuginfo] target(s) in 0.21s

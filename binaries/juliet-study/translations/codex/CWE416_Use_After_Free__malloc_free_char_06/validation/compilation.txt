@@ -1,0 +1,5 @@
+Rust version: rustc 1.100.1 (20ddd0171 2026-11-25)
+Cargo version: cargo 1.100.1 (3acc79c0c 2026-11-05)
+Command: cargo build
+Result: SUCCESS (exit code 0)
+Warnings: 44 dead_code warnings for helper/startup functions retained to represent all application-defined functions; no compilation errors.

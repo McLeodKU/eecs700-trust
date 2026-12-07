@@ -1,0 +1,7 @@
+[package]
+name = "cwe126_buffer_overread_malloc_char_memcpy_31"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+

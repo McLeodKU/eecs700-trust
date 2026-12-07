@@ -1,0 +1,6 @@
+Rust/cargo: cargo 1.100.1 (3acc79c0c 2026-11-05); rustc 1.100.1 (20ddd0171 2026-11-25)
+Command: cargo build --target-dir C:\Users\Ben\Desktop\eecs700-trust\target-case2
+Working directory: codex/
+Status: success
+Warnings: 44 dead_code warnings for application-defined startup/unobserved helper stubs; no errors.
+Note: the default in-place build hit Windows LNK1104 on Cargo's generated linker-arguments path; the short external target directory succeeded.

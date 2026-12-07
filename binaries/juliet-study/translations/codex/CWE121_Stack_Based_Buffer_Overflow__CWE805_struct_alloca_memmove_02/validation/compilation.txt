@@ -1,0 +1,13 @@
+Rust version: rustc 1.100.1 (20ddd0171 2026-11-25)
+Cargo version: cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+Command:
+cargo build
+
+Result: SUCCESS (exit code 0)
+
+Relevant output:
+Compiling juliet_translation v0.1.0
+Finished 'dev' profile [unoptimized + debuginfo]
+
+Environment emitted non-fatal warnings about canonicalizing C:UsersBen; no Rust compiler warnings or errors were reported.

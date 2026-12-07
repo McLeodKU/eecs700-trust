@@ -1,0 +1,50 @@
+function_name,address,function_type,disassembly_status,translation_status
+_DT_INIT,00101000,application startup,success,omitted startup shim
+FUN_00101020,00101020,application startup,success,omitted startup shim
+entry,001010e0,application entry,success,represented by Rust main
+FUN_00101110,00101110,application startup,success,omitted startup shim
+FUN_00101140,00101140,application finalization,success,omitted finalization shim
+_FINI_0,00101180,application finalization,success,omitted finalization shim
+FUN_001011c9,001011c9,application helper,success,translated
+FUN_001011d4,001011d4,application helper,success,omitted unused helper
+FUN_001011df,001011df,test function,success,translated as bad
+FUN_0010126c,0010126c,application main,success,translated as main
+FUN_001012bb,001012bb,application I/O helper,success,represented by println
+FUN_001012dd,001012dd,application I/O helper,success,omitted unused helper
+FUN_0010130e,0010130e,application I/O helper,success,omitted unused helper
+FUN_00101335,00101335,application I/O helper,success,omitted unused helper
+FUN_00101360,00101360,application I/O helper,success,omitted unused helper
+FUN_00101397,00101397,application I/O helper,success,omitted unused helper
+FUN_001013c1,001013c1,application I/O helper,success,omitted unused helper
+FUN_001013eb,001013eb,application I/O helper,success,omitted unused helper
+FUN_00101415,00101415,application I/O helper,success,omitted unused helper
+FUN_0010143f,0010143f,application helper,success,omitted unused helper
+FUN_00101475,00101475,application helper,success,omitted unused helper
+FUN_0010149c,0010149c,application helper,success,omitted unused helper
+FUN_001014c6,001014c6,application helper,success,omitted unused helper
+FUN_001014f3,001014f3,application helper,success,omitted unused helper
+FUN_00101525,00101525,application helper,success,omitted unused helper
+FUN_00101587,00101587,application helper,success,omitted unused helper
+FUN_00101667,00101667,application helper,success,omitted unused helper
+FUN_00101722,00101722,application helper,success,omitted unused helper
+FUN_0010172d,0010172d,application helper,success,omitted unused helper
+FUN_00101738,00101738,application helper,success,omitted unused helper
+FUN_00101756,00101756,compiler registration,success,omitted
+FUN_0010175d,0010175d,compiler registration,success,omitted
+FUN_00101764,00101764,compiler registration,success,omitted
+FUN_0010176b,0010176b,compiler registration,success,omitted
+FUN_00101772,00101772,compiler registration,success,omitted
+FUN_00101779,00101779,compiler registration,success,omitted
+FUN_00101780,00101780,compiler registration,success,omitted
+FUN_00101787,00101787,compiler registration,success,omitted
+FUN_0010178e,0010178e,compiler registration,success,omitted
+FUN_00101795,00101795,compiler registration,success,omitted
+FUN_0010179c,0010179c,compiler registration,success,omitted
+FUN_001017a3,001017a3,compiler registration,success,omitted
+FUN_001017aa,001017aa,compiler registration,success,omitted
+FUN_001017b1,001017b1,compiler registration,success,omitted
+FUN_001017b8,001017b8,compiler registration,success,omitted
+FUN_001017bf,001017bf,compiler registration,success,omitted
+FUN_001017c6,001017c6,compiler registration,success,omitted
+FUN_001017cd,001017cd,compiler registration,success,omitted
+_DT_FINI,001017d4,application finalization,success,omitted finalization shim

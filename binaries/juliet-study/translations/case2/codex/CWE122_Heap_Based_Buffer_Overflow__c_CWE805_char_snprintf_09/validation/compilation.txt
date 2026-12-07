@@ -1,0 +1,6 @@
+Rust/cargo: rustc 1.100.1 (20ddd0171 2026-11-25), cargo 1.100.1 (3acc79c0c 2026-11-05)
+Command: cargo build
+Result: FAILURE during Windows MSVC linking (LNK1104).
+Warnings: helper_true, helper_false, and helper_noop are unused (dead_code).
+Error: link.exe could not open the generated linker-arguments file under target/debug/build/.../out. The Rust source passed compilation; the environment linker step failed.
+Retry: cargo build with CARGO_TARGET_DIR=target-local produced the same LNK1104 failure.

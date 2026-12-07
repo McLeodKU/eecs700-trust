@@ -1,0 +1,16 @@
+Rust/cargo: rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+Command attempted:
+cargo build --release
+Result: source compilation succeeded, but Windows link.exe failed with LNK1104 because the required nested output path could not be opened.
+
+Validated command:
+cargo build --release --target-dir C:\Users\Ben\Desktop\eecs700-trust\target-case2
+Result: success (exit code 0).
+
+Warnings: 40 dead_code warnings for retained recovered support/runtime shims. No Rust errors.
+
+Runtime smoke check of the release executable succeeded with exit code 0 and output:
+Calling bad()...
+Finished bad() 
+

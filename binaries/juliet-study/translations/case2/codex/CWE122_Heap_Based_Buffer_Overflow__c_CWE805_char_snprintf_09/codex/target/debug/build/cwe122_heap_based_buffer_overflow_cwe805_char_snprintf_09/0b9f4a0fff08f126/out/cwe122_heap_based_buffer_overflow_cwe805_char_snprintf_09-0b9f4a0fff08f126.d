@@ -1,0 +1,5 @@
+C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\case2\codex\CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_09\codex\target\debug\build\cwe122_heap_based_buffer_overflow_cwe805_char_snprintf_09/0b9f4a0fff08f126\out\cwe122_heap_based_buffer_overflow_cwe805_char_snprintf_09-0b9f4a0fff08f126.d: src\main.rs
+
+C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\case2\codex\CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_09\codex\target\debug\build\cwe122_heap_based_buffer_overflow_cwe805_char_snprintf_09/0b9f4a0fff08f126\out\libcwe122_heap_based_buffer_overflow_cwe805_char_snprintf_09-0b9f4a0fff08f126.rmeta: src\main.rs
+
+src\main.rs:

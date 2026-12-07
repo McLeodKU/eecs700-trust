@@ -1,0 +1,28 @@
+{
+  "experiment_name": "BugSpray",
+  "experiment_phase": "Q2 Rust translation (Case 2, direct recompilation, no decompilation)",
+  "test_identifier": "CWE416_Use_After_Free__malloc_free_int64_t_05",
+  "original_binary_filename": "CWE416_Use_After_Free__malloc_free_int64_t_05",
+  "binary_sha256": "D516203A7CB5C6562BFF587FD639C2B557961E5DA7EA0D71B26EC75FD24B6E4A",
+  "executable_format": "ELF",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "00101110",
+  "total_function_count": 98,
+  "application_defined_function_count": 47,
+  "successfully_disassembled_function_count": 47,
+  "failed_disassembly_count": 0,
+  "decompiler_used": false,
+  "original_compiler": "gcc",
+  "original_compiler_flags": null,
+  "ghidra_version": "7.0.0",
+  "rustc_version": "1.100.1 (20ddd0171 2026-11-25)",
+  "cargo_version": "1.100.1 (3acc79c0c 2026-11-05)",
+  "codex_model": "GPT-5 Codex",
+  "translation_status": "complete for reachable behavior; unused startup/runtime routines represented by safe stubs",
+  "compilation_status": "success",
+  "memory_safety_defect_neutralized": {
+    "value": "yes",
+    "justification": "Safe Rust drops the Vec owner and uses a copied value; no freed allocation is dereferenced and no unsafe block is used."
+  }
+}

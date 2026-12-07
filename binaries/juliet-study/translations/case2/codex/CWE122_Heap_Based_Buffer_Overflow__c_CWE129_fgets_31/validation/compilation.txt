@@ -1,0 +1,19 @@
+Rust/cargo:
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+rustc 1.100.1 (20ddd0171 2026-11-25)
+
+Commands:
+cargo build
+cargo build --release
+
+Initial default-target attempts failed at the Windows linker with LNK1104 because the generated executable path could not be opened under the long nested output path.
+
+Successful commands:
+cargo build --target-dir C:\Users\Ben\Desktop\eecs700-trust\target-case2\CWE129_fgets_31
+cargo build --release --target-dir C:\Users\Ben\Desktop\eecs700-trust\target-case2\CWE129_fgets_31
+
+Both successful builds completed. cargo check and cargo check --release also completed successfully. The compiler emitted dead_code warnings for unused translated helper functions; there were no Rust errors.
+
+Behavior smoke test:
+Input 0 printed “Calling bad()...”, ten values, and “Finished bad()”.
+Input 10 reached the safe Vec bounds check and panicked with “index out of bounds: the len is 10 but the index is 10”, demonstrating neutralization of the original out-of-bounds write.

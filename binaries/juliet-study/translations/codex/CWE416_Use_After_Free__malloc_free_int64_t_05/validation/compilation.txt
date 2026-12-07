@@ -1,0 +1,19 @@
+Rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+Cargo: cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+Command: cargo build
+Result: failed (exit code 101)
+Relevant error: Windows linker LNK1104 could not open the executable under the deeply nested default target directory.
+
+Command: cargo build --target-dir C:\Users\Ben\AppData\Local\Temp\cwe416-juliet-target
+Result: success (exit code 0)
+Warnings: Cargo/rustc emitted a path canonicalization warning for C:\Users\Ben.
+
+Runtime smoke test:
+Command: cwe416_use_after_free_malloc_free_int64_t_05.exe
+Exit code: 0
+Output:
+Calling bad()...
+5
+Finished bad()
+

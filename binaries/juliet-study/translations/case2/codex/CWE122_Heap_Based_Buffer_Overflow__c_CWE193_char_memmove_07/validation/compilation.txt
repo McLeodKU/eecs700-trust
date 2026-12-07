@@ -1,0 +1,6 @@
+warn: could not canonicalize path C:\Users\Ben
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+Rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+Cargo: cargo 1.100.1 (3acc79c0c 2026-11-05)
+Command: cargo build
+Binary SHA-256: F19307D15FDAA421399830171119D04FE426CC3F04527DBCC2AA28C6205B9BB0

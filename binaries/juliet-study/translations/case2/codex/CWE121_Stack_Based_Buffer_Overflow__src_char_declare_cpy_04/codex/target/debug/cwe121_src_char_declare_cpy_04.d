@@ -1,0 +1,1 @@
+C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\case2\codex\CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_04\codex\target\debug\cwe121_src_char_declare_cpy_04.exe: C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\case2\codex\CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_04\codex\src\main.rs

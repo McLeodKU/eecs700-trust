@@ -1,0 +1,5 @@
+C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\case2\codex\CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17\codex\target\debug\build\cwe121_stack_based_buffer_overflow_cwe129_fscanf_17/d40eeb54d5afe560\out\cwe121_stack_based_buffer_overflow_cwe129_fscanf_17.d: src\main.rs
+
+C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\case2\codex\CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17\codex\target\debug\build\cwe121_stack_based_buffer_overflow_cwe129_fscanf_17/d40eeb54d5afe560\out\cwe121_stack_based_buffer_overflow_cwe129_fscanf_17.exe: src\main.rs
+
+src\main.rs:

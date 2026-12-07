@@ -1,0 +1,95 @@
+﻿Rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+Cargo: cargo 1.100.1 (3acc79c0c 2026-11-05)
+Command: cargo build
+Status: failure
+cargo.exe : warn: could not canonicalize path C:\Users\Ben
+At line:2 char:57
++ ... -version); $cv = (cargo --version); $log = & cargo build 2>&1 | Out-S ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warn: could not...th C:\Users\Ben:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   Compiling cwe126_buffer_overread_malloc_char_memcpy_31 v0.1.0 (C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-st
+udy\translations\codex\CWE126_Buffer_Overread__malloc_char_memcpy_31\codex)
+warning: function `FUN_00101333` should have a snake case name
+ --> src\main.rs:5:4
+  |
+5 | fn FUN_00101333(s: &str) { if !s.is_empty() { print_line(s); } }
+  |    ^^^^^^^^^^^^ help: convert the identifier to snake case: `fun_00101333`
+  |
+  = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: function `FUN_00101229` should have a snake case name
+ --> src\main.rs:7:4
+  |
+7 | fn FUN_00101229() {
+  |    ^^^^^^^^^^^^ help: convert the identifier to snake case: `fun_00101229`
+
+warning: function `FUN_001012e4` should have a snake case name
+  --> src\main.rs:18:4
+   |
+18 | fn FUN_001012e4() -> i32 {
+   |    ^^^^^^^^^^^^ help: convert the identifier to snake case: `fun_001012e4`
+
+error: linking with `link.exe` failed: exit code: 1104
+  |
+  = note: "C:\\Program Files (x86)\\Microsoft Visual 
+Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe" "/NOLOGO" "C:\\Users\\Ben\\Desktop
+\\eecs700-trust\\binaries\\juliet-study\\translations\\codex\\CWE126_Buffer_Overread__malloc_char_memcpy_31\\codex\\tar
+get\\debug\\build\\cwe126_buffer_overread_malloc_char_memcpy_31/38494d4e006f9547\\out\\rustc3fYqP8\\symbols.o" "<35 
+object files omitted>" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-msvc\\lib/{libstd-*,libpanic_unwind-*,libcfg_if-*,li
+bwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libunwind-*,librustc_
+std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "kernel32.lib" "kernel32.lib" "ntdll.lib" 
+"userenv.lib" "ws2_32.lib" "dbghelp.lib" "synchronization.lib" "/defaultlib:msvcrt" "/NXCOMPAT" "/OUT:C:\\Users\\Ben\\D
+esktop\\eecs700-trust\\binaries\\juliet-study\\translations\\codex\\CWE126_Buffer_Overread__malloc_char_memcpy_31\\code
+x\\target\\debug\\build\\cwe126_buffer_overread_malloc_char_memcpy_31/38494d4e006f9547\\out\\cwe126_buffer_overread_mal
+loc_char_memcpy_31.exe" "/OPT:REF,NOICF" "/DEBUG" "/PDBALTPATH:%_PDB%" 
+"/NATVIS:<sysroot>\\lib\\rustlib\\etc\\intrinsic.natvis" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\liballoc.natvis" 
+"/NATVIS:<sysroot>\\lib\\rustlib\\etc\\libcore.natvis" "/NATVIS:<sysroot>\\lib\\rustlib\\etc\\libstd.natvis"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: LINK : fatal error LNK1104: cannot open file 'C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\transl
+ations\codex\CWE126_Buffer_Overread__malloc_char_memcpy_31\codex\target\debug\build\cwe126_buffer_overread_malloc_char_
+memcpy_31\38494d4e006f9547\out\cwe126_buffer_overread_malloc_char_memcpy_31.exe'
+          
+
+warning: `cwe126_buffer_overread_malloc_char_memcpy_31` (bin "cwe126_buffer_overread_malloc_char_memcpy_31") generated 
+3 warnings
+error: could not compile `cwe126_buffer_overread_malloc_char_memcpy_31` (bin 
+"cwe126_buffer_overread_malloc_char_memcpy_31") due to 1 previous error; 3 warnings emitted
+
+
+Retry command: cargo build --target-dir C:\Users\Ben\Desktop\eecs700-trust\t-cwe126
+Retry status: success
+cargo.exe : warn: could not canonicalize path C:\Users\Ben
+At line:2 char:127
++ ... et | Out-Null; $log = & cargo build --target-dir $target 2>&1 | Out-S ...
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warn: could not...th C:\Users\Ben:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   Compiling cwe126_buffer_overread_malloc_char_memcpy_31 v0.1.0 (C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-st
+udy\translations\codex\CWE126_Buffer_Overread__malloc_char_memcpy_31\codex)
+warning: function `FUN_00101333` should have a snake case name
+ --> src\main.rs:5:4
+  |
+5 | fn FUN_00101333(s: &str) { if !s.is_empty() { print_line(s); } }
+  |    ^^^^^^^^^^^^ help: convert the identifier to snake case: `fun_00101333`
+  |
+  = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: function `FUN_00101229` should have a snake case name
+ --> src\main.rs:7:4
+  |
+7 | fn FUN_00101229() {
+  |    ^^^^^^^^^^^^ help: convert the identifier to snake case: `fun_00101229`
+
+warning: function `FUN_001012e4` should have a snake case name
+  --> src\main.rs:18:4
+   |
+18 | fn FUN_001012e4() -> i32 {
+   |    ^^^^^^^^^^^^ help: convert the identifier to snake case: `fun_001012e4`
+
+warning: `cwe126_buffer_overread_malloc_char_memcpy_31` (bin "cwe126_buffer_overread_malloc_char_memcpy_31") generated 
+3 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.23s
+

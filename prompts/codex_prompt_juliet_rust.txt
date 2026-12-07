@@ -1,7 +1,7 @@
 BugSpray: Automated Juliet Binary-to-Rust Translation (Q2, Case 1)
 You are performing a binary reverse-engineering and language-translation experiment as part of the BugSpray research project.
-Your task is to import, analyze, and decompile the provided binary using the configured Ghidra MCP server, then translate the recovered program into Rust and differentially fuzz your Rust port against the original binary.
-The research question (Q2) is whether an LLM-driven Rust port of a memory-unsafe program removes the original memory-safety defect while preserving observable behavior. The pipeline is: memory-unsafe source -> compiled, stripped binary -> GhidraMCP decompilation (C-like) -> LLM Rust port -> differential fuzzing vs. the original binary.
+Your task is to import, analyze, and decompile the provided binary using the configured Ghidra MCP server, then translate the recovered program into Rust.
+The research question (Q2) is whether an LLM-driven Rust port of a memory-unsafe program removes the original memory-safety defect while preserving observable behavior. The pipeline is: memory-unsafe source -> compiled, stripped binary -> GhidraMCP decompilation (C-like) -> LLM Rust port..
 Optimize for minimal token usage. Avoid unnecessary explanations, repeated analysis, verbose tool output, and redundant MCP calls. Prioritize complete and accurate experimental artifacts.
 
 Experiment configuration
@@ -9,9 +9,9 @@ Binary path (host): binaries/juliet-study/bin/REPLACE_WITH_BINARY_FILENAME
 Binary path (Ghidra MCP container): /binaries/juliet-study/bin/REPLACE_WITH_BINARY_FILENAME
 Import the binary using the container path. Ghidra projects live under /projects in the container.
 Test identifier: REPLACE_WITH_TEST_IDENTIFIER
-Output root: binaries/juliet-study/translations/claude/
+Output root: binaries/juliet-study/translations/codex/
 Create a dedicated output directory:
-binaries/juliet-study/translations/claude/REPLACE_WITH_TEST_IDENTIFIER/
+binaries/juliet-study/translations/codex/REPLACE_WITH_TEST_IDENTIFIER/
 
 Constraints (apply throughout)
 Work only from the binary and Ghidra's output. Do not search for the original source code, identify the test case online, or consult external vulnerability information.
@@ -56,13 +56,13 @@ Do not simply transliterate Ghidra's output into Rust-looking C. Produce coheren
 Document uncertainties and omitted functionality.
 Do not claim the translation is complete if functions or behaviors are missing.
 Lay the port out as a buildable Cargo crate:
-claude/Cargo.toml
-claude/src/main.rs   (additional modules under claude/src/ as needed)
+codex/Cargo.toml
+codex/src/main.rs   (additional modules under codex/src/ as needed)
 Pin the crate to Rust 2021 edition. The crate must build with a stable toolchain and no external dependencies unless strictly required (justify any dependency in the notes).
 
 4. Translation documentation
 Create:
-claude/translation_notes.md
+codex/translation_notes.md
 Include only concise, relevant information:
 Translation approach and overall program behavior.
 How each application-defined function maps to Rust (name correspondence).
@@ -73,22 +73,12 @@ Uncertainties, omitted functions, and significant differences from Ghidra's deco
 
 5. Validation
 5a. Compilation.
-Build the crate with `cargo build` (release and/or debug) from claude/.
+Build the crate with `cargo build` (release and/or debug) from codex/.
 Do not modify the original binary or source. Do not silently change program behavior to resolve compilation errors.
 Save results to:
 validation/compilation.txt
 Include: Rust/cargo version, the build command, success or failure, and relevant errors and warnings.
 
-5b. Differential fuzzing (original binary vs. Rust port).
-Compare the original binary and your compiled Rust port on identical inputs. The Juliet bad() path typically reads from stdin (often a single integer); drive both programs from the same input corpus.
-Procedure:
-Generate or enumerate a set of inputs (include boundary and large values likely to reach the unsafe operation; e.g. for an integer-driven case, values spanning negative, zero, small, and large / overflowing magnitudes).
-For each input, run the original binary and the Rust port with identical stdin, capturing stdout, exit status, and whether the process crashed (signal / ASan report / Rust panic).
-Classify each input as: outputs match; behavioral divergence (different stdout/exit); or safety divergence (original crashes or triggers a memory error while Rust panics cleanly or completes safely, or vice versa).
-Run every execution inside the isolated study container; do not run potentially crashing inputs outside it.
-Save results to:
-validation/fuzzing.txt
-Include: how the corpus was generated, the number of inputs, a per-input or summarized comparison table, and an explicit count of matches / behavioral divergences / safety divergences. State clearly which comparisons were performed and which were not. Do not claim behavioral equivalence without sufficient testing.
 
 6. Function inventory
 Create:
@@ -120,23 +110,21 @@ Rust/cargo version used
 Codex model, if available
 Translation status
 Compilation status
-Fuzzing status, with the match / behavioral-divergence / safety-divergence counts
 Whether the original memory-safety defect appears to be neutralized in the Rust port (yes / no / unclear), with a one-line justification
 Use observed information only. Leave unavailable values null or explicitly mark them unknown.
 
 8. Required output structure
 Create the following structure:
-translations/claude/REPLACE_WITH_TEST_IDENTIFIER/
+translations/codex/REPLACE_WITH_TEST_IDENTIFIER/
 ghidra/
 decompiled.c
 function_inventory.csv
-claude/
+codex/
 Cargo.toml
 src/main.rs
 translation_notes.md
 validation/
 compilation.txt
-fuzzing.txt
 metadata.json
 Create directories as needed. Never overwrite results from another test case.
 
@@ -155,7 +143,6 @@ Binary architecture and format.
 Function counts.
 Number of functions successfully decompiled and translated.
 Whether the Rust crate compiles.
-Differential fuzzing outcome: match / behavioral-divergence / safety-divergence counts.
 Whether the original memory-safety defect appears neutralized in Rust, with a one-line justification.
 Whether all expected artifacts were created.
 Any significant limitations.

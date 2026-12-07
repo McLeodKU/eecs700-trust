@@ -1,0 +1,25 @@
+{
+  "experiment_name": "BugSpray",
+  "experiment_phase": "Q2 Rust translation (Case 1)",
+  "test_identifier": "CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02",
+  "original_binary_filename": "CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02",
+  "binary_sha256": "5101801F6CCD8DD9F64D7DCF967777218A9C999D0441A3AE562EE2B4CB10830",
+  "executable_format": "ELF",
+  "architecture": "x86:LE:64",
+  "endianness": "little",
+  "entry_point": "001010f0",
+  "total_function_count": 92,
+  "application_defined_function_count": 47,
+  "successfully_decompiled_function_count": 47,
+  "failed_decompilation_count": 0,
+  "original_compiler": "unknown",
+  "original_compiler_flags": "unknown",
+  "ghidra_version": "7.0.0",
+  "rust_cargo_version": "rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "codex_model": "unknown",
+  "translation_status": "complete for all successfully decompiled application-defined functions",
+  "compilation_status": "success (cargo build)",
+  "memory_safety_defect_neutralized": "yes",
+  "memory_safety_justification": "The 800-byte copy is bounded to the 408-byte Rust destination, so the original stack overwrite cannot occur."
+}
+

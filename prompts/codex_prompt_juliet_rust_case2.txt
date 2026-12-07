@@ -1,7 +1,7 @@
 BugSpray: Automated Juliet Binary-to-Rust Recompilation (Q2, Case 2)
 You are performing a binary reverse-engineering and language-translation experiment as part of the BugSpray research project.
-Your task is to import and analyze the provided binary using the configured Ghidra MCP server, then recompile the program directly into Rust and differentially fuzz your Rust port against the original binary.
-The research question (Q2) is whether an LLM-driven Rust port of a memory-unsafe program removes the original memory-safety defect while preserving observable behavior. The pipeline for this case is: memory-unsafe source -> compiled, stripped binary -> LLM + GhidraMCP -> Rust code -> differential fuzzing vs. the original binary.
+Your task is to import and analyze the provided binary using the configured Ghidra MCP server, then recompile the program directly into Rust.
+The research question (Q2) is whether an LLM-driven Rust port of a memory-unsafe program removes the original memory-safety defect while preserving observable behavior. The pipeline for this case is: memory-unsafe source -> compiled, stripped binary -> LLM + GhidraMCP -> Rust code.
 Unlike Case 1, there is no intermediate decompiled representation. You must not use Ghidra's decompiler or produce C-like pseudocode as a stepping stone. Read the program through machine-level views (disassembly, symbols, strings, data, cross-references) and write Rust directly from your understanding of the binary.
 Optimize for minimal token usage. Avoid unnecessary explanations, repeated analysis, verbose tool output, and redundant MCP calls. Prioritize complete and accurate experimental artifacts.
 
@@ -82,16 +82,6 @@ Save results to:
 validation/compilation.txt
 Include: Rust/cargo version, the build command, success or failure, and relevant errors and warnings.
 
-5b. Differential fuzzing (original binary vs. Rust port).
-Compare the original binary and your compiled Rust port on identical inputs. The Juliet bad() path typically reads from stdin (often a single integer); drive both programs from the same input corpus.
-Procedure:
-Generate or enumerate a set of inputs (include boundary and large values likely to reach the unsafe operation; e.g. for an integer-driven case, values spanning negative, zero, small, and large / overflowing magnitudes).
-For each input, run the original binary and the Rust port with identical stdin, capturing stdout, exit status, and whether the process crashed (signal / ASan report / Rust panic).
-Classify each input as: outputs match; behavioral divergence (different stdout/exit); or safety divergence (original crashes or triggers a memory error while Rust panics cleanly or completes safely, or vice versa).
-Run every execution inside the isolated study container; do not run potentially crashing inputs outside it.
-Save results to:
-validation/fuzzing.txt
-Include: how the corpus was generated, the number of inputs, a per-input or summarized comparison table, and an explicit count of matches / behavioral divergences / safety divergences. State clearly which comparisons were performed and which were not. Do not claim behavioral equivalence without sufficient testing.
 
 6. Function inventory
 Create:
@@ -124,7 +114,6 @@ Rust/cargo version used
 Codex model, if available
 Translation status
 Compilation status
-Fuzzing status, with the match / behavioral-divergence / safety-divergence counts
 Whether the original memory-safety defect appears to be neutralized in the Rust port (yes / no / unclear), with a one-line justification
 Use observed information only. Leave unavailable values null or explicitly mark them unknown.
 
@@ -140,7 +129,6 @@ src/main.rs
 translation_notes.md
 validation/
 compilation.txt
-fuzzing.txt
 metadata.json
 Create directories as needed. Never overwrite results from another test case or from Case 1.
 
@@ -161,7 +149,6 @@ Function counts.
 Number of functions successfully disassembled and recompiled to Rust.
 Confirmation that no decompiler output was used.
 Whether the Rust crate compiles.
-Differential fuzzing outcome: match / behavioral-divergence / safety-divergence counts.
 Whether the original memory-safety defect appears neutralized in Rust, with a one-line justification.
 Whether all expected artifacts were created.
 Any significant limitations.

@@ -1,0 +1,4 @@
+Rust/cargo: cargo 1.100.1 (3acc79c0c 2026-11-05); rustc 1.100.1 (20ddd0171 2026-11-25)
+Command: cargo build
+Result: success (debug profile)
+Warnings/errors: cargo emitted only environment path canonicalization warnings before compilation; crate compiled successfully with no Rust warnings.
