@@ -1,0 +1,13 @@
+Rust/cargo versions:
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+Build command:
+cargo build
+
+Result:
+SUCCESS, exit code 0.
+
+Warnings:
+44 dead_code warnings for retained application-defined startup/support functions that are not on the observable main path.
+

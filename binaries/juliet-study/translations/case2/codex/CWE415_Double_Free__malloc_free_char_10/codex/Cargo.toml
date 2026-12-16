@@ -1,0 +1,7 @@
+[package]
+name = "juliet_case2_codex"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+

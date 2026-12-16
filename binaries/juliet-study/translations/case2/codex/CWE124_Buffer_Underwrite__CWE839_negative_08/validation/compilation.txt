@@ -1,0 +1,5 @@
+Rust/cargo: rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)
+Command: cargo build --target-dir C:\Users\Ben\Desktop\eecs700-trust\target-codex-case2
+Result: success (debug profile)
+Warnings: assigned value to `buffer` is never read at src/main.rs:17; this is expected because the translated out-of-bounds store panics before a subsequent read.
+Initial command `cargo build` failed at Windows link.exe with LNK1104 because the deeply nested default target path could not be opened; the shorter target directory succeeded.

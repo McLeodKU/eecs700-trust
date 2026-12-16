@@ -1,0 +1,11 @@
+Rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+Cargo: cargo 1.100.1 (3acc79c0c 2026-11-05)
+Command: cargo build
+Result: failure during linking; rustc compiled the crate, but link.exe reported LNK1104 and could not create the generated .exe path.
+Relevant error: LINK : fatal error LNK1104: cannot open file '...\target\debug\build\cwe121_stack_based_buffer_overflow_cwe129_fgets_06\...\out\cwe121_stack_based_buffer_overflow_cwe129_fgets_06.exe'
+Command: cargo build --release
+Result: failure during linking with the same LNK1104 generated-path error under target\release.
+Warnings: only 'could not canonicalize path C:\Users\Ben' from the configured toolchain environment.
+Command: cargo check
+Result: success; the Rust crate type-checks successfully.
+

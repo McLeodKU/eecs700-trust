@@ -1,0 +1,6 @@
+Rust/cargo: cargo 1.100.1 (3acc79c0c 2026-11-05); rustc 1.100.1 (20ddd017 2026-11-25)
+Command: cargo build
+Result: success (debug profile)
+Errors: none
+Warnings: 28 dead_code warnings for simplified initialization/helper functions; cargo also emitted a non-fatal path canonicalization warning for C:\\Users\\Ben.
+

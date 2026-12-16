@@ -1,0 +1,5 @@
+C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\case2\codex\CWE121_Stack_Based_Buffer_Overflow__CWE129_fgets_06\codex\target\debug\build\cwe121_stack_based_buffer_overflow_cwe129_fgets_06/ba7d899612907928\out\cwe121_stack_based_buffer_overflow_cwe129_fgets_06-ba7d899612907928.d: src\main.rs
+
+C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\case2\codex\CWE121_Stack_Based_Buffer_Overflow__CWE129_fgets_06\codex\target\debug\build\cwe121_stack_based_buffer_overflow_cwe129_fgets_06/ba7d899612907928\out\libcwe121_stack_based_buffer_overflow_cwe129_fgets_06-ba7d899612907928.rmeta: src\main.rs
+
+src\main.rs:

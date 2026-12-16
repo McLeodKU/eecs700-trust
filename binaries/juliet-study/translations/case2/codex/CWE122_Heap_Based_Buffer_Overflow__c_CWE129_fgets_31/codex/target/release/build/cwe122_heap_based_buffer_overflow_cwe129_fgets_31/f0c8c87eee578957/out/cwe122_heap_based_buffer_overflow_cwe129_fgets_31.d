@@ -1,0 +1,5 @@
+C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\case2\codex\CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31\codex\target\release\build\cwe122_heap_based_buffer_overflow_cwe129_fgets_31/f0c8c87eee578957\out\cwe122_heap_based_buffer_overflow_cwe129_fgets_31.d: src\main.rs
+
+C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\case2\codex\CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31\codex\target\release\build\cwe122_heap_based_buffer_overflow_cwe129_fgets_31/f0c8c87eee578957\out\cwe122_heap_based_buffer_overflow_cwe129_fgets_31.exe: src\main.rs
+
+src\main.rs:

@@ -1,0 +1,1 @@
+C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\codex\CWE415_Double_Free__malloc_free_char_10\codex\target\debug\cwe415_double_free_malloc_free_char_10.exe: C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\codex\CWE415_Double_Free__malloc_free_char_10\codex\src\main.rs

@@ -1,0 +1,7 @@
+Recompilation was performed directly from Ghidra machine-level output. The binary is an x86-64 little-endian ELF compiled by GCC. Disassembly, strings, data items, segments, imports, and entry-point views were used; no decompiler output was used.
+
+The application path is entry 001010f0 -> FUN_001012b6 (runtime wrapper) -> FUN_001011d9 (bad) -> FUN_0010153d (pair printer), with helper output functions around 00101305-00101510. The translated behavioral functions are `main_binary`, `bad`, and `print_pair`; the remaining application-defined functions are startup/cleanup or no-op support routines and are inventoried below.
+
+In FUN_001011d9, the stack frame reserves 0x340 bytes, initializes 100 two-word records at offsets -0x340 and -0x33c, and calls memmove with length 0x320 before printing the first record. The Rust port represents each record as two i32 values and copies 100 records with a checked slice operation. Safe Rust therefore neutralizes the recovered overflow by keeping the destination at the same logical record count; no unsafe block is used.
+
+The binary's strings show `Calling bad()...`, `Finished bad()`, and `%d -- %d\\n`. Runtime startup, libc wrappers, random seeding, and unused Juliet helper routines were not reproduced because they do not affect the observed no-input output path. The original binary could not be executed in this Windows workspace due to host access denial, so output equivalence is based on the recovered call path.

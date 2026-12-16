@@ -1,0 +1,1 @@
+C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\case2\codex\CWE416_Use_After_Free__malloc_free_char_06\codex\target\debug\cwe416_use_after_free_malloc_free_char_06.exe: C:\Users\Ben\Desktop\eecs700-trust\binaries\juliet-study\translations\case2\codex\CWE416_Use_After_Free__malloc_free_char_06\codex\src\main.rs

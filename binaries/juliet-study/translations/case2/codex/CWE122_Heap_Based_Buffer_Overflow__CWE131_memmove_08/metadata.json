@@ -1,0 +1,26 @@
+{
+  "experiment_name": "BugSpray",
+  "experiment_phase": "Q2 Rust translation (Case 2, direct recompilation, no decompilation)",
+  "test_identifier": "CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08",
+  "original_binary_filename": "CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08",
+  "binary_sha256": "1AEE5AB5D5D324341EA300CC50BF18F8AA7F12F82BB511CC314C39DCC9D4420C",
+  "executable_format": "ELF",
+  "architecture": "x86",
+  "endianness": "little",
+  "entry_point": "00101120",
+  "total_function_count": 103,
+  "application_defined_function_count": 49,
+  "successfully_disassembled_function_count": 49,
+  "failed_disassembly_count": 0,
+  "decompiler_used": false,
+  "compiler_and_version": "GCC: (Debian 14.2.0-19) 14.2.0",
+  "original_compiler_flags": null,
+  "ghidra_version": "7.0.0",
+  "rust_cargo_version": "cargo 1.100.1 (3acc79c0c 2026-11-05); rustc 1.100.1 (20ddd017 2026-11-25)",
+  "codex_model": "GPT-5",
+  "translation_status": "complete for executed path; initialization/linker helpers simplified",
+  "compilation_status": "success",
+  "memory_safety_defect_neutralized": "yes",
+  "memory_safety_justification": "copy_from_slice checks 40-byte source against 10-byte destination and panics instead of overflowing the heap allocation."
+}
+

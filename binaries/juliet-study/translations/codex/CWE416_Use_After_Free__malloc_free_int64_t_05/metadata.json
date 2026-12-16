@@ -1,0 +1,28 @@
+{
+  "experiment_name": "BugSpray",
+  "experiment_phase": "Q2 Rust translation (Case 1)",
+  "test_identifier": "CWE416_Use_After_Free__malloc_free_int64_t_05",
+  "original_binary_filename": "CWE416_Use_After_Free__malloc_free_int64_t_05",
+  "binary_sha256": "D516203A7CB5C6562BFF587FD639C2B557961E5DA7EA0D71B26EC75FD24B6E4A",
+  "executable_format": "ELF (observed from Ghidra import)",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "00100000",
+  "total_function_count": 98,
+  "application_defined_function_count": 47,
+  "successfully_decompiled_function_count": 47,
+  "failed_decompilation_count": 0,
+  "compiler_and_version": "gcc (version unknown)",
+  "original_compiler_flags": null,
+  "ghidra_version": "unknown",
+  "rust_version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo_version": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "codex_model": "unknown",
+  "translation_status": "complete for all 47 application-defined functions; libc-only behavior approximated",
+  "compilation_status": "success (cargo build with short target directory; default target path hit Windows LNK1104)",
+  "memory_safety_defect_neutralized_in_rust": {
+    "value": "yes",
+    "justification": "safe ownership prevents dereferencing the Vec after it is dropped; the value is read before release"
+  }
+}
+

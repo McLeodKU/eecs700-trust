@@ -1,0 +1,23 @@
+{
+  "experiment_name": "BugSpray",
+  "experiment_phase": "Q2 Rust translation (Case 1)",
+  "test_identifier": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13",
+  "original_binary_filename": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13",
+  "binary_sha256": "DAE01B143127CD3D403694730851B974E1906C23C7B01484F8814996CB64AC32",
+  "executable_format": "ELF (observed by Ghidra import)",
+  "architecture_endianness": "x86:LE:64:default",
+  "entry_point": "00100000",
+  "total_function_count": 92,
+  "application_defined_function_count": 47,
+  "successfully_decompiled_function_count": 47,
+  "failed_decompilation_count": 0,
+  "compiler": "gcc",
+  "original_compiler_flags": null,
+  "ghidra_version": null,
+  "rust_cargo_version": null,
+  "codex_model": null,
+  "translation_status": "complete for all 47 application-defined functions; startup ABI behavior represented by main",
+  "compilation_status": "not run: cargo unavailable",
+  "memory_safety_defect_neutralized": "yes",
+  "memory_safety_justification": "The observed 11-byte copy targets a 37-byte Rust array and uses bounds-checked indexing; no unsafe code is used."
+}

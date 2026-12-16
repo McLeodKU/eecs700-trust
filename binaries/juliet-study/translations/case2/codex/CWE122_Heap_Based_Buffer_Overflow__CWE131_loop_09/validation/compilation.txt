@@ -1,0 +1,12 @@
+Rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+Cargo: cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+Initial commands from codex/:
+- cargo build: failed at the Windows linker with LNK1104 while resolving the generated output path.
+- cargo build --release: failed at the Windows linker with LNK1104 for the same environment/path-resolution issue.
+
+Retry with a short target directory (`%TEMP%\\cwe122-case2-target`):
+- cargo build --target-dir %TEMP%\\cwe122-case2-target: success; 44 dead_code warnings, no Rust errors.
+- cargo build --release --target-dir %TEMP%\\cwe122-case2-target: success; 44 dead_code warnings, no Rust errors.
+
+Runtime smoke test of the debug executable printed `Calling bad()...` and then exited 101 with the expected safe-Rust bounds-check panic at the first store requiring slice bytes 8..12 in a length-10 allocation.

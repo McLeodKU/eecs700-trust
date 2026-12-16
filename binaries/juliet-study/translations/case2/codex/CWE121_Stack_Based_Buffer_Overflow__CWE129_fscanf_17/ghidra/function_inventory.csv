@@ -1,0 +1,49 @@
+function_name,address,function_type,disassembly_status,translation_status
+_DT_INIT,00101000,init,success,represented
+FUN_00101020,00101020,PLT support,success,represented
+entry,001010f0,entry/startup,success,represented
+FUN_00101120,00101120,compiler support,success,represented
+FUN_00101150,00101150,compiler support,success,represented
+_FINI_0,00101190,fini,success,represented
+FUN_001011d9,001011d9,application bad path,success,translated
+FUN_0010128d,0010128d,application main,success,translated
+FUN_001012dc,001012dc,output helper,success,translated
+FUN_001012fe,001012fe,wide output helper,success,translated
+FUN_0010132f,0010132f,output helper,success,translated
+FUN_00101356,00101356,output helper,success,translated
+FUN_00101381,00101381,output helper,success,translated
+FUN_001013b8,001013b8,output helper,success,translated
+FUN_001013e2,001013e2,output helper,success,translated
+FUN_0010140c,0010140c,output helper,success,translated
+FUN_00101436,00101436,output helper,success,translated
+FUN_00101460,00101460,output helper,success,translated
+FUN_00101496,00101496,output helper,success,translated
+FUN_001014bd,001014bd,output helper,success,translated
+FUN_001014e7,001014e7,output helper,success,translated
+FUN_00101514,00101514,output helper,success,translated
+FUN_00101546,00101546,byte printer,success,translated
+FUN_001015a8,001015a8,input helper,success,represented
+FUN_00101688,00101688,input helper,success,represented
+FUN_00101743,00101743,constant helper,success,represented
+FUN_0010174e,0010174e,constant helper,success,represented
+FUN_00101759,00101759,random-sign helper,success,represented
+FUN_00101777,00101777,compiler support,success,represented
+FUN_0010177e,0010177e,compiler support,success,represented
+FUN_00101785,00101785,compiler support,success,represented
+FUN_0010178c,0010178c,compiler support,success,represented
+FUN_00101793,00101793,compiler support,success,represented
+FUN_0010179a,0010179a,compiler support,success,represented
+FUN_001017a1,001017a1,compiler support,success,represented
+FUN_001017a8,001017a8,compiler support,success,represented
+FUN_001017af,001017af,compiler support,success,represented
+FUN_001017b6,001017b6,compiler support,success,represented
+FUN_001017bd,001017bd,compiler support,success,represented
+FUN_001017c4,001017c4,compiler support,success,represented
+FUN_001017cb,001017cb,compiler support,success,represented
+FUN_001017d2,001017d2,compiler support,success,represented
+FUN_001017d9,001017d9,compiler support,success,represented
+FUN_001017e0,001017e0,compiler support,success,represented
+FUN_001017e7,001017e7,compiler support,success,represented
+FUN_001017ee,001017ee,compiler support,success,represented
+_DT_FINI,001017f8,fini,success,represented
+

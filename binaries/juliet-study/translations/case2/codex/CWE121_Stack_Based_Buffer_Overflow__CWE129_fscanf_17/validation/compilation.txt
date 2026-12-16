@@ -1,0 +1,13 @@
+Rust/Cargo: cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+Command 1:
+cargo build
+Result: failure in the Windows linker (LNK1104) because the nested crate target path could not open the generated linker-arguments file.
+
+Command 2:
+cargo build --target-dir %TEMP%\juliet-rust-case2-target
+Result: success.
+Output: Finished dev profile [unoptimized + debuginfo] target(s) in 0.41s
+Warnings: Cargo emitted "could not canonicalize path C:\Users\Ben"; no Rust compiler warnings were reported.
+
+The source crate is buildable with the stable toolchain. The second command was used only to avoid the Windows linker path-length/path-canonicalization issue; source and behavior were unchanged.

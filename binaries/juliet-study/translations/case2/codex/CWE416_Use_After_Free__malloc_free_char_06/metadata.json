@@ -1,0 +1,26 @@
+{
+  "experiment_name": "BugSpray",
+  "experiment_phase": "Q2 Rust translation (Case 2, direct recompilation, no decompilation)",
+  "test_identifier": "CWE416_Use_After_Free__malloc_free_char_06",
+  "original_binary_filename": "CWE416_Use_After_Free__malloc_free_char_06",
+  "binary_sha256": "8BFB22F25817DA97B44CE3C42E1649C8E99E1C5EB53C44D323DC9D2D506F840A",
+  "executable_format": "ELF",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "0x00101120",
+  "total_function_count": 101,
+  "application_defined_function_count": 82,
+  "successfully_disassembled_function_count": 82,
+  "failed_disassembly_count": 0,
+  "decompiler_used": false,
+  "original_compiler": "GCC: (Debian 14.2.0-19) 14.2.0",
+  "original_compiler_flags": null,
+  "ghidra_version": null,
+  "rust_cargo_version": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "codex_model": null,
+  "translation_status": "core execution path translated; startup/PLT thunks recorded but omitted from Rust",
+  "compilation_status": "debug success; release linker failed with Windows LNK1104",
+  "memory_safety_defect_neutralized": "yes",
+  "memory_safety_justification": "Rust ownership requires copying the 99-byte text before the Vec allocation is dropped, so no dangling pointer reaches puts."
+}
+
