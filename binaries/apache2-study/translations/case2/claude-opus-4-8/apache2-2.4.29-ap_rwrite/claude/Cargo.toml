@@ -1,0 +1,12 @@
+[package]
+name = "ap_rwrite_port"
+version = "0.1.0"
+edition = "2021"
+description = "BugSpray Q2 Case 2: Rust recompilation of apache2 2.4.29 ap_rwrite (+ closure) from binary disassembly only"
+
+[[bin]]
+name = "ap_rwrite_port"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

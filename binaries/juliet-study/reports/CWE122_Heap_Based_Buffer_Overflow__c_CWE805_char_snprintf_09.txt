@@ -1,0 +1,71 @@
+file:     src/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_09.c
+sha256:   f220bc7446953d6765a9ee362d60e2609dc5b4161ce61321599ad7384b7463ef
+date:     2026-11-06T02:50:06+00:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    12
+analyzer: Debian clang version 19.1.7 (3+b1)
+asan cc:  Debian clang version 19.1.7 (3+b1)
+
+== SUMMARY ==
+static:   0 warning(s)
+asan:     AddressSanitizer: heap-buffer-overflow (WRITE of size 100)  at vsnprintf (/tmp/tmp.3ChFmtG8G2/asan+0x52f31) (BuildId: 41d96305b3777591ef948069e087c8ebb168dd5f)
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==559==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5060000000b2 at pc 0x5636b9cabf32 bp 0x7ffc16ce2760 sp 0x7ffc16ce1f00
+WRITE of size 100 at 0x5060000000b2 thread T0
+    #0 0x5636b9cabf31 in vsnprintf (/tmp/tmp.3ChFmtG8G2/asan+0x52f31) (BuildId: 41d96305b3777591ef948069e087c8ebb168dd5f)
+    #1 0x5636b9cad831 in snprintf (/tmp/tmp.3ChFmtG8G2/asan+0x54831) (BuildId: 41d96305b3777591ef948069e087c8ebb168dd5f)
+    #2 0x5636b9d66ac3 in CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_09_bad /work/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_09.c:45:9
+    #3 0x5636b9d66bb6 in main /work/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_09.c:133:5
+    #4 0x7fe60aefdca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #5 0x7fe60aefdd64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #6 0x5636b9c853c0 in _start (/tmp/tmp.3ChFmtG8G2/asan+0x2c3c0) (BuildId: 41d96305b3777591ef948069e087c8ebb168dd5f)
+
+0x5060000000b2 is located 0 bytes after 50-byte region [0x506000000080,0x5060000000b2)
+allocated by thread T0 here:
+    #0 0x5636b9d251f3 in malloc (/tmp/tmp.3ChFmtG8G2/asan+0xcc1f3) (BuildId: 41d96305b3777591ef948069e087c8ebb168dd5f)
+    #1 0x5636b9d66a1c in CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_09_bad /work/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_09.c:36:24
+    #2 0x5636b9d66bb6 in main /work/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_09.c:133:5
+    #3 0x7fe60aefdca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow (/tmp/tmp.3ChFmtG8G2/asan+0x52f31) (BuildId: 41d96305b3777591ef948069e087c8ebb168dd5f) in vsnprintf
+Shadow bytes around the buggy address:
+  0x505ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x505ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x505fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x505fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x506000000000: fa fa fa fa 00 00 00 00 00 00 00 02 fa fa fa fa
+=>0x506000000080: 00 00 00 00 00 00[02]fa fa fa fa fa fa fa fa fa
+  0x506000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x506000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x506000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x506000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x506000000300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==559==ABORTING

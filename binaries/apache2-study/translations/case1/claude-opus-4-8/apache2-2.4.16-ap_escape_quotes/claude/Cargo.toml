@@ -1,0 +1,11 @@
+[package]
+name = "ap_escape_quotes_port"
+version = "0.1.0"
+edition = "2021"
+
+# No external dependencies: the APR pool / apr_palloc behavior is modeled
+# with the standard library only (see translation_notes.md).
+
+[[bin]]
+name = "ap_escape_quotes_port"
+path = "src/main.rs"

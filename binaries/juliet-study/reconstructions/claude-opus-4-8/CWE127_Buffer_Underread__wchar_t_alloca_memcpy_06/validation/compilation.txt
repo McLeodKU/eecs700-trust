@@ -1,0 +1,24 @@
+Compilation validation
+=======================
+
+Compiler:        gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Command:         gcc -std=c11 -Wall -Wextra -o /tmp/recon_cwe127 claude/reconstructed.c
+Working dir:     reconstructions/claude-opus-4-8/CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06
+Result:          SUCCESS (exit code 0; executable produced)
+
+Warnings (expected; not errors):
+--------------------------------
+1) printLongLongLine: format '%ld' expects 'long int' but argument is 'long long int'.
+   This faithfully reproduces the binary, whose FUN_0010140f uses the "%ld"
+   conversion (same object code as the "long" printer FUN_001013e5). Left as-is
+   to preserve observable behavior; not corrected.
+
+2) In bad(): "'memcpy' reading 400 bytes from a region of size 0
+   [-Wstringop-overread] ... at offset -32 into source object of size 400
+   allocated by '__builtin_alloca'".
+   This is GCC statically detecting the INTENTIONAL CWE-127 buffer under-read:
+   the source pointer is moved 8 wchar_t (-32 bytes) before the alloca'd buffer
+   before the memcpy. The warning confirms the vulnerability was preserved and
+   was deliberately NOT fixed.
+
+No errors. No behavior was altered to make it compile.

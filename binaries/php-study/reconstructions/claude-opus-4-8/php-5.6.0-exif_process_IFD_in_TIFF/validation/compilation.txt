@@ -1,0 +1,28 @@
+BugSpray Q1 — Compilation validation
+Target: exif_process_IFD_in_TIFF (FUN_002b0790), PHP 5.6.0~beta4 / libphp5.so era 2.4.9
+Unit compiled: claude/reconstructed.c (target + faithful small closure + documented stubs)
+
+Compilers
+  gcc   (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  clang (Ubuntu) 18.1.3
+
+Build mode: object/library compilation (no linking, engine NOT run).
+No source or binary was modified; the memory-unsafe behaviour was NOT altered
+to make it compile.
+
+Command 1:
+  gcc -std=gnu11 -c -Wall -Wextra reconstructed.c -o reconstructed.o
+Result: SUCCESS (exit 0). No errors. No warnings.
+
+Command 2:
+  clang -std=gnu11 -c -Wall -Wextra reconstructed.c -o reconstructed.o
+Result: SUCCESS (exit 0). No errors. No warnings.
+
+Notes
+- Struct layout fidelity is enforced at compile time via _Static_assert on
+  offsetof(image_info_type, ...) for every field the target touches, plus
+  sizeof(image_info_file_section)==0x18. All assertions pass under both
+  compilers (an earlier run caught a missing 4-byte pad before file_count at
+  0x210; fixed, re-verified).
+- -Wall -Wextra produced no warnings, including no unused-variable/parameter
+  warnings (stub parameters are explicitly (void)-cast).

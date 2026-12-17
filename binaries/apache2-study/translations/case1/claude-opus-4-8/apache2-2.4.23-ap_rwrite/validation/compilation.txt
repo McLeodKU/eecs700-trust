@@ -1,0 +1,33 @@
+BugSpray Q2 / Apache Case 1 — Rust compilation validation
+Target: apache2-2.4.23-ap_rwrite
+
+Toolchain (podman image docker.io/library/rust:latest; host has no cargo):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition = 2021, no external dependencies
+
+Build command (run inside claude/, network disabled):
+  podman run --rm --network=none -v "$PWD":/work:Z -w /work \
+      docker.io/library/rust:latest \
+      sh -c 'cargo build && cargo build --release && cargo test'
+
+Result: SUCCESS
+
+  cargo build          -> Finished `dev` profile (unoptimized + debuginfo)
+  cargo build --release-> Finished `release` profile (optimized)
+  cargo test           -> 4 passed; 0 failed; 0 ignored
+
+Warnings (1, non-fatal):
+  warning: field `bucket_alloc` is never read  (src/main.rs:61)
+    - Recovered apr_bucket_brigade field (offset 0x18). Kept to preserve the
+      struct layout recovered from the binary; not consumed by the modeled APR
+      writers. Intentionally retained for fidelity.
+
+Tests (document observable behavior and the neutralization):
+  writes_bytes_and_returns_count ............ ok  (returns nbyte on success)
+  aborted_connection_returns_minus_one ...... ok  (conn->aborted != 0 => -1)
+  zero_length_is_success .................... ok  (nbyte == 0 => 0)
+  negative_length_panics_instead_of_overrunning ... ok (should_panic)
+    - A negative nbyte, sign-extended to long and consumed as an unsigned
+      apr_size_t, drives an out-of-bounds copy in the C binary. In safe Rust
+      the slice bounds check converts this into a deterministic panic.

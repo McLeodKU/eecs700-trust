@@ -1,0 +1,12 @@
+[package]
+name = "ap_strcmp_match"
+version = "0.1.0"
+edition = "2021"
+description = "Faithful Rust recompilation of Apache httpd 2.4.43 ap_strcmp_match (BugSpray Q2, Case 2)"
+
+[[bin]]
+name = "ap_strcmp_match"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3

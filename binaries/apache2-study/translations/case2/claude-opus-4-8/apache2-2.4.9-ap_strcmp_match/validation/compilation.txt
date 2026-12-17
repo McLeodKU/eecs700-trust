@@ -1,0 +1,30 @@
+BugSpray Q2 Case 2 — compilation validation
+Target: apache2-2.4.9-ap_strcmp_match
+Crate:  claude/ (edition 2021, no external dependencies)
+
+Toolchain (rust:latest container image, via podman):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+Build commands (run with CWD = claude/, mounted into container at /work):
+  cargo build            -> SUCCESS (dev profile, 0 warnings, 0 errors)
+  cargo build --release  -> SUCCESS (release profile, 0 warnings, 0 errors)
+  cargo test             -> SUCCESS (2 passed; 0 failed)
+  cargo run --quiet      -> SUCCESS (harness: all 9 cases match expected)
+
+Errors:   none
+Warnings: none
+
+Harness output (cargo run):
+  ap_strcmp_match("abc", "abc") = 0  [ok]
+  ap_strcmp_match("abc", "a?c") = 0  [ok]
+  ap_strcmp_match("abc", "a*")  = 0  [ok]
+  ap_strcmp_match("abc", "*c")  = 0  [ok]
+  ap_strcmp_match("abc", "*b*") = 0  [ok]
+  ap_strcmp_match("abc", "abd") = 1  [ok]
+  ap_strcmp_match("ab",  "abc") = -1 [ok]
+  ap_strcmp_match("",    "*")   = 0  [ok]
+  ap_strcmp_match("anything", "*") = 0 [ok]
+
+Note: build artifacts (target/) were removed after validation; re-running any
+cargo command regenerates them.

@@ -1,0 +1,17 @@
+Compilation Validation
+=======================
+Test identifier: CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13
+
+Compiler:        gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Command:         gcc -O0 -g -Wall -Wextra -o /tmp/recon_cwe193 claude/reconstructed.c
+Working dir:     binaries/juliet-study/reconstructions/claude-opus-4-8/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13
+
+Result:          SUCCESS (exit code 0)
+Warnings:        none (clean build with -Wall -Wextra)
+Errors:          none
+
+Notes:
+- The reconstruction compiles as a complete, self-contained C program.
+- The off-by-one stack buffer overflow in bad() is preserved intentionally and
+  is NOT reported by the compiler at -O0 -Wall -Wextra (the overflow occurs via
+  an alloca-sized buffer and a runtime copy loop).

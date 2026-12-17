@@ -1,0 +1,14 @@
+[package]
+name = "cwe121_src_char_declare_cpy_04"
+version = "0.1.0"
+edition = "2021"
+
+# No external dependencies: the program uses only libc functions whose
+# behavior is reproduced with the Rust standard library.
+
+[[bin]]
+name = "cwe121_src_char_declare_cpy_04"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3

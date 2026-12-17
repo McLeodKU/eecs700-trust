@@ -1,0 +1,3 @@
+function_name,address,role,decompilation_status,translation_status
+ap_escape_quotes,0013ae90,target,success,translated
+apr_palloc,00134260,closure,success (thunk stub),modeled (Rust equivalent)

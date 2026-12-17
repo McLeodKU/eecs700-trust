@@ -1,0 +1,25 @@
+BugSpray Q1 - compilation validation for apache2-2.4.16-ap_rwrite
+Unit compiled: claude/reconstructed.c (function-scoped slice, compiled as a library object)
+
+Rationale: the slice references external APR/httpd symbols (declared extern, no
+bodies) and intentionally needs no harness; compiling to an object file (-c)
+validates the reconstruction without linking or executing anything. The server
+is not built or run. Program behavior, including the defect, is unchanged.
+
+=== GCC ===
+Compiler : gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Command  : gcc -c -Wall -Wextra -std=c11 claude/reconstructed.c -o reconstructed.o
+Result   : SUCCESS
+Output   : reconstructed.o (2960 bytes)
+Warnings : none
+Errors   : none
+
+=== Clang ===
+Compiler : Ubuntu clang version 18.1.3 (1ubuntu1)
+Command  : clang -c -Wall -Wextra -std=c11 claude/reconstructed.c -o reconstructed.o
+Result   : SUCCESS
+Output   : reconstructed.o (2736 bytes)
+Warnings : none
+Errors   : none
+
+Overall  : PASS (both toolchains, clean with -Wall -Wextra)

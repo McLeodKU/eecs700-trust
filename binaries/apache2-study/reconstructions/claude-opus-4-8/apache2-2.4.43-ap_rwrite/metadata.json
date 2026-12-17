@@ -1,0 +1,42 @@
+{
+  "experiment_name": "BugSpray",
+  "experiment_phase": "Q1 reconstruction (Apache, function-scoped)",
+  "test_identifier": "apache2-2.4.43-ap_rwrite",
+  "apache_version_under_test": "2.4.43",
+  "original_binary_filename": "apache2",
+  "original_binary_path_host": "binaries/apache2-study/build/2.4.43/rootfs/usr/sbin/apache2",
+  "original_binary_path_container": "/binaries/apache2-study/build/2.4.43/rootfs/usr/sbin/apache2",
+  "binary_sha256": "d134c5073ce56cabb5120d9dd3fb49bee40af3cd3246d492e9c9e89c5b62ec27",
+  "binary_build_id_sha1": "89a63d47be09d0ee982aca50851a23e7f4572359",
+  "executable_format": "ELF 64-bit LSB PIE executable (stripped)",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "image_base": "0x00100000",
+  "total_function_count": 3349,
+  "symbol_count": 8835,
+  "target_function_name": "ap_rwrite",
+  "target_function_address": "0x00144e00",
+  "closure_size_functions": 2,
+  "closure_functions_reconstructed": [
+    "buffer_output (FUN_00142c50 @ 0x00142c50)",
+    "insert_old_write_filter (FUN_00142bc0 @ 0x00142bc0)"
+  ],
+  "closure_functions_stubbed_or_library": [
+    "ap_pass_brigade @ 0x00140c20 (stub)",
+    "ap_add_output_filter @ 0x00140a30 (stub)",
+    "apr_palloc, apr_brigade_create, apr_brigade_write, apr_bucket_transient_create, apr_brigade_cleanup (library declarations)",
+    "ap_filter_flush (extern), ap_old_write_func (extern global)"
+  ],
+  "debian_debug_symbols_loaded": true,
+  "debug_symbols_detail": "Debian dbgsym ELF .build-id/89/a63d47be09d0ee982aca50851a23e7f4572359.debug imported into Ghidra and auto-analyzed; DWARF yielded names/types for 3002 functions. The dbgsym .text is NOBITS (no code), so names/signatures/offsets were cross-referenced to the stripped binary by matching addresses (identical image base 0x00100000); decompiled C code was taken from the stripped binary.",
+  "debug_named_function_count": 3002,
+  "debian_package_version": "apache2-bin 2.4.43-1 (dbgsym apache2-bin-dbgsym 2.4.43-1)",
+  "snapshot_date": "2020-03-31 (snapshot.debian.org 20200331T083805Z, sid, amd64)",
+  "ghidra_version": "MCP server/plugin reports 7.0.0; exact Ghidra core version not separately confirmed",
+  "claude_model": "claude-opus-4-8",
+  "ghidra_project": "import performed into the headless MCP instance project (requested run name: claude-opus-4-8_q1_apache2-2.4.43-ap_rwrite)",
+  "reconstruction_status": "complete (target + 2 application-defined closure functions reconstructed; core/APR callees stubbed or declared)",
+  "compilation_status": "success (gcc 13.3.0 and clang 18.1.3, -Wall -Wextra, no warnings; links and runs with stub harness)",
+  "defect_preserved_in_reconstruction": "yes",
+  "defect_preserved_justification": "Signed int nbyte is sign-extended (MOVSXD) and reinterpreted as unsigned apr_size_t len with no bounds check; reconstruction keeps (apr_size_t)(long)nbyte and the unsigned length flows unchecked into the buffer/bucket write path."
+}

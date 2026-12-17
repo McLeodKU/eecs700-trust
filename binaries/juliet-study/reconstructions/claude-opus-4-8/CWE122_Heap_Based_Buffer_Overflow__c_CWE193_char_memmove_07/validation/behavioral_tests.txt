@@ -1,0 +1,43 @@
+Behavioral Validation
+=====================
+
+Environment: local Linux (WSL2). Program takes no input and is deterministic
+except for srand(time(NULL)), which does not affect observable output on the
+bad() path (the random helpers are unused here).
+
+The vulnerability is a 1-byte heap overflow (memmove of 11 bytes into a 10-byte
+malloc'd buffer). A single-byte over-write of a glibc heap chunk is not expected
+to crash on a normal run and did not; it was run on a throwage local process.
+No destructive or fuzzed inputs were used.
+
+TEST 1 — default run, no arguments, no stdin
+--------------------------------------------
+Original binary (bin/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07):
+    Calling bad()...
+    AAAAAAAAAA
+    Finished bad()
+    exit=0
+
+Reconstruction (gcc -O0 -g, /tmp/recon_cwe122):
+    Calling bad()...
+    AAAAAAAAAA
+    Finished bad()
+    exit=0
+
+Result: IDENTICAL stdout and exit code.
+
+TESTS PERFORMED
+- Standard execution, stdout + exit-code comparison (above). MATCH.
+
+TESTS NOT PERFORMED
+- No AddressSanitizer / valgrind comparison was run to observe the heap
+  overflow itself.
+- No argument/stdin fuzzing (program reads none).
+- No instrumented heap-layout comparison.
+
+CONCLUSION
+Observable program output is equivalent for the only meaningful execution path.
+The off-by-one heap overflow is present in both the original and reconstruction
+(11 bytes memmove'd into a 10-byte allocation) but is silent at runtime, so this
+test confirms output equivalence, not byte-for-byte memory-safety equivalence.
+Full functional equivalence is NOT claimed beyond the single tested path.

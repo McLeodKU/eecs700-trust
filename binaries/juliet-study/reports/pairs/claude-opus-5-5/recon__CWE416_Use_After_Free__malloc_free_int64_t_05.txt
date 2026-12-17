@@ -1,0 +1,79 @@
+file:     /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE416_Use_After_Free__malloc_free_int64_t_05/claude/reconstructed.c
+sha256:   f84b46582dc84a041f86a9e90326cfaf3efbe924710b43c532a2620b9406ca74
+date:     2026-12-09T20:42:41-06:00
+mode:     standalone
+stdin:    12
+analyzer: Ubuntu clang version 18.1.3 (1ubuntu1)
+asan cc:  Ubuntu clang version 18.1.3 (1ubuntu1)
+
+== SUMMARY ==
+static:   0 warning(s)
+asan:     AddressSanitizer: heap-use-after-free (READ of size 8)  at bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE416_Use_After_Free__malloc_free_int64_t_05/claude/reconstructed.c:167:27
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==41732==ERROR: AddressSanitizer: heap-use-after-free on address 0x518000000080 at pc 0x616667cde599 bp 0x7ffe2ee0cda0 sp 0x7ffe2ee0cd98
+READ of size 8 at 0x518000000080 thread T0
+    #0 0x616667cde598 in bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE416_Use_After_Free__malloc_free_int64_t_05/claude/reconstructed.c:167:27
+    #1 0x616667cde5df in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE416_Use_After_Free__malloc_free_int64_t_05/claude/reconstructed.c:176:5
+    #2 0x7baf1f02a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #3 0x7baf1f02a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x616667c043b4 in _start (/tmp/tmp.pZabGSlG4M/asan+0x2c3b4) (BuildId: 6570fef0f5b40429693bb512265288a23bdff621)
+
+0x518000000080 is located 0 bytes inside of 800-byte region [0x518000000080,0x5180000003a0)
+freed by thread T0 here:
+    #0 0x616667c9ef6a in free (/tmp/tmp.pZabGSlG4M/asan+0xc6f6a) (BuildId: 6570fef0f5b40429693bb512265288a23bdff621)
+    #1 0x616667cde569 in bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE416_Use_After_Free__malloc_free_int64_t_05/claude/reconstructed.c:164:9
+    #2 0x616667cde5df in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE416_Use_After_Free__malloc_free_int64_t_05/claude/reconstructed.c:176:5
+    #3 0x7baf1f02a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x7baf1f02a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x616667c043b4 in _start (/tmp/tmp.pZabGSlG4M/asan+0x2c3b4) (BuildId: 6570fef0f5b40429693bb512265288a23bdff621)
+
+previously allocated by thread T0 here:
+    #0 0x616667c9f203 in malloc (/tmp/tmp.pZabGSlG4M/asan+0xc7203) (BuildId: 6570fef0f5b40429693bb512265288a23bdff621)
+    #1 0x616667cde4e6 in bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE416_Use_After_Free__malloc_free_int64_t_05/claude/reconstructed.c:156:27
+    #2 0x616667cde5df in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE416_Use_After_Free__malloc_free_int64_t_05/claude/reconstructed.c:176:5
+    #3 0x7baf1f02a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x7baf1f02a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x616667c043b4 in _start (/tmp/tmp.pZabGSlG4M/asan+0x2c3b4) (BuildId: 6570fef0f5b40429693bb512265288a23bdff621)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE416_Use_After_Free__malloc_free_int64_t_05/claude/reconstructed.c:167:27 in bad
+Shadow bytes around the buggy address:
+  0x517ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x517ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x517fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x517fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x518000000000: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x518000000080:[fd]fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x518000000100: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x518000000180: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x518000000200: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x518000000280: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x518000000300: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==41732==ABORTING

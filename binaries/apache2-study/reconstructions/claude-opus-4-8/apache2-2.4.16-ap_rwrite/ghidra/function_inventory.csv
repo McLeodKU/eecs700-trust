@@ -1,0 +1,4 @@
+function_name,address,role,decompilation_status,reconstruction_status
+ap_rwrite,0x00143360,target,success,reconstructed
+buffer_output,0x001419f0,closure,success,reconstructed
+insert_old_write_filter,0x00141960,closure,success,reconstructed

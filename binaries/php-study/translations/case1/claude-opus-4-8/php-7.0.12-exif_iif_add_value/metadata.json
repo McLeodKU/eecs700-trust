@@ -1,0 +1,39 @@
+{
+  "experiment_name": "BugSpray",
+  "experiment_phase": "Q2 Rust translation (PHP, Case 1, function-scoped)",
+  "test_identifier": "php-7.0.12-exif_iif_add_value",
+  "era_version_tag": "2.4.23",
+  "observed_php_version": "7.0.12",
+  "original_binary_filename": "exif.so",
+  "original_binary_path_host": "binaries/php-study/build/2.4.23/exif.so",
+  "original_binary_path_container": "/binaries/php-study/build/2.4.23/exif.so",
+  "binary_sha256": "a8f8ed6386506f5b314371b0f7a54609d75ccefb2eab7821d51c9dec62cf6201",
+  "executable_format": "ELF shared object (.so)",
+  "architecture": "x86:LE:64 (x86-64)",
+  "endianness": "little",
+  "total_function_count": 226,
+  "target_function_name": "exif_iif_add_value (unnamed; Ghidra label FUN_00105df0)",
+  "target_function_address": "00105df0",
+  "target_identification_method": "signature/structure + xref (stripped internal helper; reached from zif_exif_read_data via the 'exif_read_data' string; matched by 8-arg shape and format switch)",
+  "closure_size_functions": 2,
+  "closure_functions": [
+    "php_strnlen (FUN_00104f40 @ 00104f40)",
+    "php_ifd_get32u (FUN_00104f80 @ 00104f80)"
+  ],
+  "closure_externals_modeled": ["_safe_erealloc", "_safe_emalloc", "_estrdup", "_estrndup", "strlen"],
+  "globals_referenced": [
+    "php_tiff_bytes_per_format (DAT_0010bb40) = [0,1,1,2,4,8,1,1,2,4,8,4,8,1]",
+    "empty-string default (DAT_0010a4cc)"
+  ],
+  "symbols_present": true,
+  "symbols_note": "dynamic symbol table present; exported engine functions named (zif_exif_*, zm_*), internal static helpers stripped/unnamed. symbol_count=715, named-function count=7 of 226.",
+  "ghidra_version": "7.0.0",
+  "rust_cargo_version": null,
+  "rust_cargo_version_note": "no Rust toolchain present; podman disallowed by run isolation",
+  "claude_model": "claude-opus-4-8",
+  "translation_status": "complete (target + closure translated to idiomatic safe Rust)",
+  "compilation_status": "unverified (no cargo/rustc in environment; build blocked by isolation, not by code)",
+  "memory_safety_defect_neutralized": "yes",
+  "memory_safety_defect_justification": "Unchecked over-read of value buffer (estrndup/array loop driven by attacker-controlled length) becomes a bounds-checked slice access that panics instead of reading out of bounds; no unsafe used.",
+  "ghidra_project": "/projects/runs/claude-opus-4-8_q2c1_php-7.0.12-exif_iif_add_value"
+}

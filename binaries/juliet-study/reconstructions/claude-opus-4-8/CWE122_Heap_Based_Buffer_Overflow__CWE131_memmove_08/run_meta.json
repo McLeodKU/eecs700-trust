@@ -1,0 +1,12 @@
+{
+  "experiment": "q1",
+  "test_identifier": "CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08",
+  "model": "claude-opus-4-8",
+  "prompt_file": "prompts/claude_prompt_juliet.txt",
+  "prompt_sha256": "9e0c4e3edbadc3dad55ab11f8edb731a37de81b07968992503a6a3dd5adb42ea",
+  "ghidra_project": "/projects/runs/claude-opus-4-8_q1_CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08",
+  "started_utc": "2026-12-06T18:07:29Z",
+  "finished_utc": "2026-12-06T18:12:51Z",
+  "exit_code": 0,
+  "timeout": "90m"
+}

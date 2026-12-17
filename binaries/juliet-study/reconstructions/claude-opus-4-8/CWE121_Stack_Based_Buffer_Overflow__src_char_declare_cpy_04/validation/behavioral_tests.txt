@@ -1,0 +1,41 @@
+Behavioral Validation
+=====================
+Test: CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_04
+
+Environment: local Linux (WSL2), isolated single-process runs, no arguments,
+no stdin. The program is deterministic (takes no external input); the only
+non-determinism is srand(time()), which does not affect output on the bad path.
+
+Original binary : binaries/juliet-study/bin/CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_04
+Reconstruction  : gcc -O0 -w build of claude/reconstructed.c
+
+--- Test 1: default run, no input (only feasible test) ---
+Command: ./<binary>   (stdout+stderr captured; 99 'A' chars shown as <99xA>)
+
+ORIGINAL output:
+  Calling bad()...
+  <99xA>
+  Finished bad()
+  exit code = 0
+
+RECONSTRUCTION output:
+  Calling bad()...
+  <99xA>
+  Finished bad()
+  exit code = 0
+
+Result: IDENTICAL stdout and identical exit code (0).
+
+Notes on the overflow:
+  Both programs perform a 100-byte strcpy into a 50-byte stack buffer (dest).
+  The overflow is written AND the function returns before any fault in this
+  build (no observed crash / SIGABRT from stack-smashing detection on either
+  binary in this environment); observable output is therefore identical.
+
+Tests performed    : default no-input execution (output + exit-code comparison).
+Tests NOT performed: input-driven / fuzzed comparison (program reads no input),
+                     ASan/valgrind memory-equivalence, path coverage of the
+                     18 empty stubs and good-path functions (unreachable here).
+
+Conclusion: Observable behavior matches on the only reachable execution path.
+Full functional equivalence is NOT claimed beyond this single deterministic run.

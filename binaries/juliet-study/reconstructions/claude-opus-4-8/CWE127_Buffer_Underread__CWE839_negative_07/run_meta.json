@@ -1,0 +1,12 @@
+{
+  "experiment": "q1",
+  "test_identifier": "CWE127_Buffer_Underread__CWE839_negative_07",
+  "model": "claude-opus-4-8",
+  "prompt_file": "prompts/claude_prompt_juliet.txt",
+  "prompt_sha256": "345f4dc6d76556b2aa8976b0e64577d293ff0ea83972bbb88b533324f791cd08",
+  "ghidra_project": "/projects/runs/claude-opus-4-8_q1_CWE127_Buffer_Underread__CWE839_negative_07",
+  "started_utc": "2026-12-06T23:09:19Z",
+  "finished_utc": "2026-12-06T23:15:59Z",
+  "exit_code": 0,
+  "timeout": "90m"
+}

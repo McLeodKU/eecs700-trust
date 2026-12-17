@@ -1,0 +1,34 @@
+BugSpray Q2 Case 1 — Rust compilation validation
+Test identifier: php-7.0.27-exif_iif_add_value
+Crate: claude/ (edition 2021, no external dependencies)
+
+Rust/cargo version: NOT AVAILABLE
+  - `cargo --version`  -> command not found
+  - `rustc --version`  -> command not found
+  No stable toolchain is installed on the host (checked ~/.cargo/bin,
+  /usr/local/bin, and PATH).
+
+Build command (intended): cargo build   (and: cargo build --release; cargo test)
+
+Build status: NOT RUN (environment limitation)
+  The experiment run-isolation rules for this case explicitly forbid running
+  podman and network access, so the Rust build could not be delegated to a
+  containerized toolchain either, and no host toolchain exists. Rather than
+  invent a result, the build is recorded as not executed.
+
+Static review (manual, in lieu of compilation):
+  - Plain std, 2021 edition, single bin target; no external crates.
+  - No `unsafe` blocks.
+  - All declared constants and helpers are referenced (no dead-code errors
+    expected); unused binding is `_lo`-prefixed.
+  - Closure `copy_bytes` captures only Copy values (`value`, `tag`, `length`)
+    and takes `&mut entry` as a parameter -> no borrow conflict with the match
+    arms that use `entry` directly.
+  - `#[derive(...)]` requirements are satisfied (Clone/Default/Debug/PartialEq
+    on all contained types).
+  - Expected warnings: none significant.
+
+To reproduce once a toolchain is available (from claude/):
+  cargo build
+  cargo build --release
+  cargo test        # includes overread_is_neutralized_to_panic

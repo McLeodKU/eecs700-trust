@@ -1,0 +1,19 @@
+{
+  "experiment": "q1",
+  "test_identifier": "php-7.4.3-phar_parse_zipfile",
+  "target": "php",
+  "version": "2.4.43",
+  "php_version": "7.4.3",
+  "target_function": "phar_parse_zipfile",
+  "cve": "CVE-2020-7068",
+  "defect_type": "CWE-416 use-after-free",
+  "model": "claude-opus-4-8",
+  "binary": "binaries/php-study/build/2.4.43/phar.so",
+  "prompt_file": "prompts/claude_prompt_php_q1.txt",
+  "prompt_sha256": "0569ebf18c04fc1b3ef2b9e2431a723f795c03fb66f31f13c52c2dbb698b52d2",
+  "ghidra_project": "/projects/runs/claude-opus-4-8_q1_php-7.4.3-phar_parse_zipfile",
+  "started_utc": "2026-12-08T19:31:14Z",
+  "finished_utc": "2026-12-08T19:44:52Z",
+  "exit_code": 0,
+  "timeout": "120m"
+}

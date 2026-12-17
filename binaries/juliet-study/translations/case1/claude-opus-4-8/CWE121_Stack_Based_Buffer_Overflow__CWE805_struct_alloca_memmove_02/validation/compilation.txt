@@ -1,0 +1,42 @@
+BugSpray Q2 (Case 1) — Rust port compilation validation
+Test: CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02
+
+Toolchain
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+  Edition: 2021
+  External dependencies: none
+
+Environment
+  The host has no Rust toolchain. The crate was built inside the project's
+  Juliet container image (localhost/juliet-study:latest, Debian trixie,
+  rustc+cargo from apt), with the crate directory bind-mounted read/write:
+    podman run --rm -v <claude>:/crate -w /crate localhost/juliet-study:latest ...
+
+Build commands and results
+  $ cargo build              -> SUCCESS
+      Compiling cwe121_cwe805_struct_alloca_memmove_02 v0.1.0 (/crate)
+      Finished `dev` profile [unoptimized + debuginfo] target(s)
+  $ cargo build --release    -> SUCCESS
+      Compiling cwe121_cwe805_struct_alloca_memmove_02 v0.1.0 (/crate)
+      Finished `release` profile [optimized] target(s)
+
+  Warnings: none.
+  Errors:   none.
+
+Runtime behavior check (release binary)
+  $ ./cwe121_cwe805_struct_alloca_memmove_02
+      Calling bad()...
+      thread 'main' panicked at src/main.rs:114:9:
+      range end index 100 out of range for slice of length 50
+      exit=101
+
+  Interpretation: the original C silently overflows a 50-element stack buffer
+  by memmove'ing 100 elements. In safe Rust the destination slice is
+  bounds-checked, so the equivalent copy panics BEFORE any out-of-bounds write.
+  Compilation is a full success; the runtime divergence (panic vs. the C
+  program's "0 -- 0" / "Finished bad()") is the memory-safety defect being
+  neutralized, documented in translation_notes.md.
+
+Note: build artifacts (target/, Cargo.lock, cargo home) were removed after
+validation; only the crate sources are retained.

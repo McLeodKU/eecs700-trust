@@ -1,0 +1,11 @@
+[package]
+name = "ap_escape_quotes"
+version = "0.1.0"
+edition = "2021"
+
+# No external dependencies: the slice uses only the standard library.
+# apr_palloc is modeled with a std allocation (see src/main.rs).
+
+[[bin]]
+name = "ap_escape_quotes"
+path = "src/main.rs"

@@ -1,0 +1,11 @@
+[package]
+name = "cwe122_heap_overflow_cwe131_loop09"
+version = "0.1.0"
+edition = "2021"
+description = "BugSpray Q2/Case2 direct Rust recompilation of a stripped x86-64 Juliet binary (no decompiler used)."
+
+[[bin]]
+name = "cwe122_heap_overflow_cwe131_loop09"
+path = "src/main.rs"
+
+# No external dependencies are required.

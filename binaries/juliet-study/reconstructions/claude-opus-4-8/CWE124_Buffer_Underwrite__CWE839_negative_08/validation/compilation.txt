@@ -1,0 +1,21 @@
+Compilation Results — CWE124_Buffer_Underwrite__CWE839_negative_08
+===================================================================
+
+Compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Command:  gcc -std=c11 -Wall -Wextra -O0 -o /tmp/recon_cwe124 claude/reconstructed.c
+Result:   SUCCESS (exit 0)
+
+Errors:   none
+
+Warnings: only -Wunused-function for helper routines that are defined but not
+          called in this bad()-only build (staticReturnsFalse, the print*Line
+          family, printBytesLine, decodeHexChars, decodeHexWChars,
+          globalReturnsTrue/False/TrueOrFalse). These helpers are part of the
+          reconstructed Juliet I/O support set and mirror functions present in
+          the binary; they are intentionally retained for fidelity. No
+          correctness-affecting warnings were emitted.
+
+Notes:
+- The reconstruction compiles to a working executable without modification.
+- No program behavior was altered to satisfy the compiler.
+- The buffer-underwrite flaw (negative index) is preserved and compiles as-is.

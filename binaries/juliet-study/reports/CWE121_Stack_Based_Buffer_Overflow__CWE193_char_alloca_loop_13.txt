@@ -1,0 +1,101 @@
+file:     src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c
+sha256:   2b2c641e2ff0a6d3264fa4385567e074c7d2f3402c5ac0a162af6becde7900ab
+date:     2026-12-08T08:44:08-06:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    (empty)
+analyzer: Ubuntu clang version 18.1.3 (1ubuntu1)
+asan cc:  Ubuntu clang version 18.1.3 (1ubuntu1)
+
+== SUMMARY ==
+static:   2 warning(s)
+          src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:32:12: warning: Value stored to 'dataGoodBuffer' during its initialization is never read [deadcode.DeadStores]
+          src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:48:21: warning: Array access (from variable 'data') results in an undefined pointer dereference [core.NullDereference]
+asan:     AddressSanitizer: stack-buffer-overflow (WRITE of size 1)  at CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13_bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:48:21
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:32:12: warning: Value stored to 'dataGoodBuffer' during its initialization is never read [deadcode.DeadStores]
+   32 |     char * dataGoodBuffer = (char *)ALLOCA((10+1)*sizeof(char));
+      |            ^~~~~~~~~~~~~~   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:32:12: note: Value stored to 'dataGoodBuffer' during its initialization is never read
+   32 |     char * dataGoodBuffer = (char *)ALLOCA((10+1)*sizeof(char));
+      |            ^~~~~~~~~~~~~~   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:48:21: warning: Array access (from variable 'data') results in an undefined pointer dereference [core.NullDereference]
+   48 |             data[i] = source[i];
+      |                     ^
+src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:144:5: note: Calling 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13_bad'
+  144 |     CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13_bad();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:30:5: note: 'data' declared without an initial value
+   30 |     char * data;
+      |     ^~~~~~~~~~~
+src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:33:8: note: Assuming 'GLOBAL_CONST_FIVE' is not equal to 5
+   33 |     if(GLOBAL_CONST_FIVE==5)
+      |        ^~~~~~~~~~~~~~~~~~~~
+src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:33:5: note: Taking false branch
+   33 |     if(GLOBAL_CONST_FIVE==5)
+      |     ^
+src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:46:9: note: Loop condition is true.  Entering loop body
+   46 |         for (i = 0; i < sourceLen + 1; i++)
+      |         ^
+src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:48:21: note: Array access (from variable 'data') results in an undefined pointer dereference
+   48 |             data[i] = source[i];
+      |             ~~~~    ^
+2 warnings generated.
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==665==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ef9e5c0004a at pc 0x5cb21992ba03 bp 0x7ffe7d834170 sp 0x7ffe7d834168
+WRITE of size 1 at 0x7ef9e5c0004a thread T0
+    #0 0x5cb21992ba02 in CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13_bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:48:21
+    #1 0x5cb21992bae6 in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:144:5
+    #2 0x7ef9e7a2a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #3 0x7ef9e7a2a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x5cb2198523a4 in _start (/tmp/tmp.hPD4duPBFj/asan+0x2c3a4) (BuildId: bbd55c74e36e69e08c8f5deec541b349c594a085)
+
+Address 0x7ef9e5c0004a is located in stack of thread T0 at offset 74 in frame
+    #0 0x5cb21992b79f in CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13_bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:29
+
+  This frame has 3 object(s):
+    [32, 43) 'source' (line 41)
+    [64, 74) '' <== Memory access at offset 74 overflows this variable
+    [96, 107) ''
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:48:21 in CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13_bad
+Shadow bytes around the buggy address:
+  0x7ef9e5bffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7ef9e5bffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7ef9e5bffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7ef9e5bfff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7ef9e5bfff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x7ef9e5c00000: f1 f1 f1 f1 00 03 f2 f2 00[02]f2 f2 00 03 f3 f3
+  0x7ef9e5c00080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7ef9e5c00100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7ef9e5c00180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7ef9e5c00200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7ef9e5c00280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==665==ABORTING

@@ -1,0 +1,36 @@
+BugSpray Q2 Case 2 — Rust compilation validation
+Test: CWE416_Use_After_Free__malloc_free_char_06
+
+Toolchain (docker.io/library/rust:latest container; no Rust toolchain on host):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition: 2021
+  external dependencies: none
+
+Build commands (run from claude/):
+  cargo build
+  cargo build --release
+
+Result: SUCCESS (both profiles)
+
+=== cargo build (debug) ===
+   Compiling cwe416_use_after_free_malloc_free_char_06 v0.1.0 (/work)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.00s
+
+=== cargo build --release ===
+   Compiling cwe416_use_after_free_malloc_free_char_06 v0.1.0 (/work)
+    Finished `release` profile [optimized] target(s) in 0.42s
+
+Warnings: none.
+
+=== Runtime sanity check (debug binary, stdout as od -c) ===
+0000000   C   a   l   l   i   n   g       b   a   d   (   )   .   .   .
+0000020  \n 031 303   k   9 006  \n   F   i   n   i   s   h   e   d
+0000040   b   a   d   (   )  \n
+
+Notes:
+- Output structure matches the binary: "Calling bad()...\n", then the line
+  produced by printLine(data) reading the freed buffer, then "Finished bad()\n".
+- The bytes on the middle line are indeterminate freed-heap contents (the
+  use-after-free). Their exact value is allocator/run dependent (UB), exactly
+  as in the original C/binary; the reproduction is faithful, not neutralized.

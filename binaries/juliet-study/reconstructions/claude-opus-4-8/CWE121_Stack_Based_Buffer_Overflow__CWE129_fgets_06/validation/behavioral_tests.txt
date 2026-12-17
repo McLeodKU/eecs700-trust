@@ -1,0 +1,39 @@
+Behavioral validation
+=====================
+
+Original binary : binaries/juliet-study/bin/CWE121_Stack_Based_Buffer_Overflow__CWE129_fgets_06
+Reconstruction  : /tmp/recon_fgets06  (gcc -O0 -g -Wall -Wextra claude/reconstructed.c)
+Method          : same stdin fed to both; stdout and exit code compared.
+Environment     : local Linux (WSL2) sandbox. The large-index case can
+                  corrupt the stack (CWE-121); run only here, contained.
+
+Tests PERFORMED (ORIG output == REC output, exit codes equal in all cases):
+
+1. input "3\n"   (valid index)
+   -> "Calling bad()..." then 10 lines (index 3 == 1, rest 0), "Finished bad()". exit 0. MATCH
+2. input "0\n"   (valid index 0)
+   -> index 0 == 1, rest 0. exit 0. MATCH
+3. input "-5\n"  (negative index)
+   -> "ERROR: Array index is negative." exit 0. MATCH
+4. input "abc\n" (non-numeric; atoi -> 0)
+   -> index 0 == 1, rest 0. exit 0. MATCH
+5. input ""      (EOF, fgets fails)
+   -> "fgets() failed." then "ERROR: Array index is negative." (data stays -1). exit 0. MATCH
+6. input "100\n" (out-of-bounds index, triggers CWE-121/129 OOB write)
+   -> both write value 1 at buffer[100] (offset 400 bytes past the 10-int
+      stack array). Neither process crashed in this run; the printed
+      buffer[0..9] is unchanged (all 0) because the stray write landed
+      outside the printed region. exit 0. MATCH
+
+Result: Observable behavior of the reconstruction matched the original
+binary on every tested input, including the vulnerable path.
+
+Tests NOT performed / limitations:
+- No exhaustive index sweep; OOB behavior is memory-layout dependent and
+  may differ (crash vs. silent corruption) across index values, build
+  flags, ASLR state, and runs. Equivalence is asserted only for the
+  inputs above.
+- No fuzzing / no AddressSanitizer differential run.
+- Exact stack layout and canary behavior of original vs. reconstruction
+  were not compared at the binary level.
+Functional equivalence is therefore NOT claimed beyond the tested inputs.

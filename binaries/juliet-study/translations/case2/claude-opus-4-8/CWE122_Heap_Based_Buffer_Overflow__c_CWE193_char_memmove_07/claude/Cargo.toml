@@ -1,0 +1,11 @@
+[package]
+name = "cwe122_cwe193_char_memmove_07"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "cwe122_cwe193_char_memmove_07"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3

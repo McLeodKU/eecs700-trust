@@ -1,0 +1,21 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07",
+  "original_binary_filename": "CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07",
+  "binary_sha256": "f19307d15fdaa421399830171119d04fe426cc3f04527dbcc2aa28c6205b9bb0",
+  "executable_format": "ELF 64-bit LSB PIE",
+  "architecture": "x86-64 (x86:LE:64:default)",
+  "endianness": "little",
+  "entry_point": "00101130",
+  "total_function_count": 104,
+  "application_defined_function_count": 40,
+  "successfully_decompiled_function_count": 40,
+  "failed_decompilation_count": 0,
+  "original_compiler": "GCC (Debian 14.2.0-19) 14.2.0",
+  "original_compiler_flags": "unknown",
+  "ghidra_version": "unknown (MCP instance reported 7.0.0, likely bridge/plugin version)",
+  "claude_model": "claude-opus-4-8",
+  "reconstruction_status": "complete for observable behavior (18 empty no-op functions documented and omitted)",
+  "compilation_status": "success (gcc 13.3.0, warnings only, no errors)",
+  "behavioral_validation_status": "output-equivalent on the single deterministic execution path (no sanitizer/fuzz testing)"
+}

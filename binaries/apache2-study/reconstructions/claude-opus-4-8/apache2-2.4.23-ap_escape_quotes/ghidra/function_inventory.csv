@@ -1,0 +1,3 @@
+function_name,address,role,decompilation_status,reconstruction_status
+ap_escape_quotes,0x00138430,target,success,reconstructed
+apr_palloc,0x00131e20,closure,success_thunk,used_via_header

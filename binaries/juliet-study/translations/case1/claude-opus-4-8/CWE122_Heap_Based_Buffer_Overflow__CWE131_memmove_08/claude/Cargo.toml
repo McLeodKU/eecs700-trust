@@ -1,0 +1,13 @@
+[package]
+name = "cwe122_memmove_08"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "cwe122_memmove_08"
+path = "src/main.rs"
+
+[profile.release]
+# keep overflow checks in release too, so the faithful translation's
+# bounds check is not optimised away (documents the neutralisation).
+overflow-checks = true

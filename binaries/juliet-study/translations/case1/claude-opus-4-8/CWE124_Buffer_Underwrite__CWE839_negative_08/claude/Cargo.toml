@@ -1,0 +1,12 @@
+[package]
+name = "cwe124_buffer_underwrite_cwe839_negative_08"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "cwe124_buffer_underwrite_cwe839_negative_08"
+path = "src/main.rs"
+
+[dependencies]
+# No external dependencies. The C RNG seeding (srand/time) and rand() are bound
+# directly to libc, which std already links; no crate is required.

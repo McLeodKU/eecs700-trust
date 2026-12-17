@@ -1,0 +1,24 @@
+# Toolchain
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+# Build command: cargo build (debug)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s
+
+# Build command: cargo build --release
+    Finished `release` profile [optimized] target(s) in 0.06s
+
+# Harness: cargo run --release --quiet
+ap_strcmp_match("", "") =  0  (expected  0) ok
+ap_strcmp_match("a", "") =  1  (expected  1) ok
+ap_strcmp_match("abc", "abc") =  0  (expected  0) ok
+ap_strcmp_match("abc", "a?c") =  0  (expected  0) ok
+ap_strcmp_match("abc", "a*") =  0  (expected  0) ok
+ap_strcmp_match("abcdef", "a*f") =  0  (expected  0) ok
+ap_strcmp_match("abc", "a*d") = -1  (expected -1) ok
+ap_strcmp_match("abc", "abx") =  1  (expected  1) ok
+ap_strcmp_match("abc", "ab") =  1  (expected  1) ok
+ap_strcmp_match("ab", "abc") = -1  (expected -1) ok
+
+# Result: SUCCESS (both profiles, 0 warnings, 0 errors; all harness cases ok)
+     Removed 48 files, 10.1MiB total

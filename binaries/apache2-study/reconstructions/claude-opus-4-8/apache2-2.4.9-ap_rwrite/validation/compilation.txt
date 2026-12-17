@@ -1,0 +1,35 @@
+BugSpray Q1 — Compilation validation
+Target: apache2-2.4.9-ap_rwrite  (ap_rwrite + closure)
+File:   claude/reconstructed.c
+
+Compiled as a single translation unit to an object file (-c). The APR/httpd
+library symbols (apr_palloc, apr_brigade_*, apr_bucket_transient_create,
+ap_pass_brigade, ap_add_output_filter, ap_filter_flush, ap_old_write_func) are
+left as extern declarations, so no linking against httpd/APR is performed; this
+validates that the reconstructed slice is well-formed C without altering behavior.
+
+Compilers
+  gcc   (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  clang Ubuntu clang version 18.1.3 (1ubuntu1)
+
+Build commands
+  gcc   -std=c11 -Wall -Wextra -c claude/reconstructed.c -o recon_gcc.o
+  clang -std=c11 -Wall -Wextra -c claude/reconstructed.c -o recon_clang.o
+
+Results
+  gcc   : SUCCESS (exit 0), no errors, no warnings
+  clang : SUCCESS (exit 0), no errors, no warnings
+
+Offset verification (separate _Static_assert check, not shipped in the slice)
+  conn_rec.bucket_alloc       == 0x80   OK
+  conn_rec.aborted            == 0x9c   OK
+  request_rec.connection      == 0x08   OK
+  request_rec.output_filters  == 0x1a8  OK   (field index [0x35])
+  ap_filter_t.ctx             == 0x08   OK
+  ap_filter_t.next            == 0x10   OK
+  apr_bucket_brigade.list     == 0x08   OK
+  => all structure field offsets match the addresses the binary dereferences.
+
+Note: the slice compiles cleanly; it is NOT linked and is NOT executed. The
+original binary, build tree, and sources were not modified. The sign-extension
+defect in ap_rwrite was preserved, not worked around, to resolve compilation.

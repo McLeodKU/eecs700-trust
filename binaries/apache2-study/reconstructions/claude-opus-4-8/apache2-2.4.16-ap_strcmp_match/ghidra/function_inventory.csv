@@ -1,0 +1,2 @@
+function_name,address,role,decompilation_status,reconstruction_status
+ap_strcmp_match,0x00139c70,target,success,reconstructed

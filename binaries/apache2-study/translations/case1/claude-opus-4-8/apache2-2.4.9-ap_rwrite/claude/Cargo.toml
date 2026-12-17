@@ -1,0 +1,11 @@
+[package]
+name = "apache2_ap_rwrite"
+version = "0.1.0"
+edition = "2021"
+description = "Faithful Rust port of apache2 2.4.9 ap_rwrite and its minimal closure (BugSpray Q2, Case 1)"
+
+[[bin]]
+name = "apache2_ap_rwrite"
+path = "src/main.rs"
+
+[dependencies]

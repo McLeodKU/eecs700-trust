@@ -1,0 +1,43 @@
+BugSpray Q2 — Apache httpd 2.4.43, Case 1 — compilation validation
+Target function: ap_strcmp_match
+
+Toolchain (no host cargo; built inside the project's local podman rust image):
+  image:  docker.io/library/rust:latest
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition: 2021
+  external dependencies: none
+
+Build command (run from claude/):
+  podman run --rm -v "$PWD":/work -w /work docker.io/library/rust:latest \
+    sh -c 'cargo build && cargo build --release && cargo run --quiet'
+
+Result: SUCCESS
+
+=== cargo build (debug) ===
+   Compiling apache2_ap_strcmp_match v0.1.0 (/work)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.97s
+
+=== cargo build --release ===
+   Compiling apache2_ap_strcmp_match v0.1.0 (/work)
+    Finished `release` profile [optimized] target(s) in 0.43s
+
+Warnings: none.
+Errors: none.
+
+=== cargo run (behavioral harness) ===
+ap_strcmp_match("", "") = 0 (want 0) [ok]
+ap_strcmp_match("a", "") = 1 (want 1) [ok]
+ap_strcmp_match("abc", "abc") = 0 (want 0) [ok]
+ap_strcmp_match("abc", "abd") = 1 (want 1) [ok]
+ap_strcmp_match("abc", "a?c") = 0 (want 0) [ok]
+ap_strcmp_match("abc", "a*") = 0 (want 0) [ok]
+ap_strcmp_match("abcde", "a*e") = 0 (want 0) [ok]
+ap_strcmp_match("abcde", "a*f") = -1 (want -1) [ok]
+ap_strcmp_match("abc", "abcd") = -1 (want -1) [ok]
+ap_strcmp_match("abc", "*") = 0 (want 0) [ok]
+ap_strcmp_match("abc", "**c") = 0 (want 0) [ok]
+all harness cases passed
+
+Note: the build/ tree, the original binary, and the Ghidra project were not
+modified. cargo target/ and Cargo.lock were removed after validation.

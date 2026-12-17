@@ -1,0 +1,34 @@
+BugSpray Q2 (Case 2) — Rust crate compilation report
+Test: CWE126_Buffer_Overread__CWE129_fgets_11
+
+Toolchain (no local rustc/cargo on host; built in the docker.io/library/rust
+container, which matches the Rust toolchain provisioned in the juliet-study image):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition = 2021, no external dependencies
+
+Build command (run from claude/):
+  podman run --rm -v "$PWD":/work:Z -w /work docker.io/library/rust:latest \
+    bash -c 'cargo build && cargo build --release'
+
+Result: SUCCESS (both debug and release)
+
+=== BUILD DEBUG ===
+   Compiling cwe126_buffer_overread_cwe129_fgets_11 v0.1.0 (/work)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.86s
+=== BUILD RELEASE ===
+   Compiling cwe126_buffer_overread_cwe129_fgets_11 v0.1.0 (/work)
+    Finished `release` profile [optimized] target(s) in 0.39s
+
+Warnings: none.
+
+=== Behavioral spot-check vs original binary ===
+input "5\n":   both -> "Calling bad()...\n0\nFinished bad()\n", exit 0  (match)
+input "0\n":   both -> "...0...", exit 0  (match)
+input "-3\n":  both -> "ERROR: Array index is negative", exit 0  (match)
+input "\n":    both -> "...0...", exit 0  (match; atoi("\n")==0 -> buffer[0]==0)
+EOF (</dev/null): both -> "fgets() failed." + "ERROR: Array index is negative", exit 0 (match)
+input "15\n" (out-of-bounds index):
+    ORIG: prints leaked stack value, exit 0  (CWE-126 over-read, undefined)
+    RUST: panics "index out of bounds: the len is 10 but the index is 15", exit 101
+          => out-of-bounds read is neutralized by Rust's bounds check.

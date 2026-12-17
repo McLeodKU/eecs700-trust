@@ -1,0 +1,12 @@
+[package]
+name = "exif_iif_add_value"
+version = "0.1.0"
+edition = "2021"
+description = "BugSpray Q2 Case 2 - direct binary->Rust port of exif_iif_add_value from PHP 7.0.12 exif.so (no decompiler used)"
+
+[[bin]]
+name = "exif_iif_add_value"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

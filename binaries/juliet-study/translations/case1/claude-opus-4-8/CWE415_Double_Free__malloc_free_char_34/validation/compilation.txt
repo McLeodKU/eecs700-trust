@@ -1,0 +1,35 @@
+BugSpray Q2 (Case 1) — Rust translation compilation report
+Test identifier: CWE415_Double_Free__malloc_free_char_34
+
+Toolchain
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  Edition: 2021
+  External dependencies: none
+  Build environment: docker.io/library/rust:latest container
+    (no Rust toolchain on the host; crate directory bind-mounted into the
+     container and built there)
+
+Build commands (run from claude/)
+  cargo build            # debug
+  cargo build --release  # release
+
+Result: SUCCESS (both profiles)
+  cargo build            -> Finished `dev` profile [unoptimized + debuginfo]
+  cargo build --release  -> Finished `release` profile [optimized]
+  Warnings: none
+  Errors:   none
+
+Execution (debug binary)
+  $ ./target/debug/cwe415_double_free_malloc_free_char_34
+  Calling bad()...
+  Finished bad()
+  exit=0
+
+Behavioral note
+  The original binary prints "Calling bad()..." and then aborts (SIGABRT)
+  inside bad() on the second free() (glibc double-free detection); it never
+  prints "Finished bad()". The Rust port frees the allocation exactly once
+  (ownership/RAII), so it prints both lines and exits 0. This divergence is
+  the expected consequence of the defect being neutralized (see
+  translation_notes.md and metadata.json).

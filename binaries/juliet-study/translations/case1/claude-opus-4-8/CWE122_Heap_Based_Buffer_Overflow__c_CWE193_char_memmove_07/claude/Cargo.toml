@@ -1,0 +1,10 @@
+[package]
+name = "cwe122_char_memmove_07"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "cwe122_char_memmove_07"
+path = "src/main.rs"
+
+[dependencies]

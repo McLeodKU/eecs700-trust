@@ -1,0 +1,12 @@
+[package]
+name = "exif_process_ifd_in_tiff"
+version = "0.1.0"
+edition = "2021"
+description = "BugSpray Q2 (PHP Case 1): Rust port of exif_process_IFD_in_TIFF (FUN_002b0790) recovered from libphp5.so via GhidraMCP"
+
+[[bin]]
+name = "exif_process_ifd_in_tiff"
+path = "src/main.rs"
+
+[dependencies]
+# none — stable toolchain, no external crates

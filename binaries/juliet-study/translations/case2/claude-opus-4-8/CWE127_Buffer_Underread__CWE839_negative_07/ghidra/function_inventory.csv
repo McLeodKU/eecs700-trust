@@ -1,0 +1,41 @@
+function_name,address,function_type,disassembly_status,translation_status
+bad,0x001011c9,application,success,translated
+main,0x00101230,application,success,translated
+printLine,0x0010127f,application,success,translated
+printWLine,0x001012a1,application,success,translated
+printIntLine,0x001012d2,application,success,translated
+printShortLine,0x001012f9,application,success,translated
+printFloatLine,0x00101324,application,success,translated
+printLongLine,0x0010135b,application,success,translated
+printLongLongLine,0x00101385,application,success,translated
+printSizeTLine,0x001013af,application,success,translated
+printHexCharLine,0x001013d9,application,success,translated
+printWcharLine,0x00101403,application,success,translated
+printUnsignedLine,0x00101439,application,success,translated
+printHexUnsignedCharLine,0x00101460,application,success,translated
+printDoubleLine,0x0010148a,application,success,translated
+printStructLine,0x001014b7,application,success,translated
+printBytesLine,0x001014e9,application,success,translated
+decodeHexChars,0x0010154b,application,success,translated
+decodeHexWChars,0x0010162b,application,success,translated
+globalReturnsTrue,0x001016e6,application,success,translated
+globalReturnsFalse,0x001016f1,application,success,translated
+globalReturnsTrueOrFalse,0x001016fc,application,success,translated
+FUN_0010171a,0x0010171a,empty-stub,success,omitted (empty no-op; unreachable)
+FUN_00101721,0x00101721,empty-stub,success,omitted (empty no-op; unreachable)
+FUN_00101728,0x00101728,empty-stub,success,omitted (empty no-op; unreachable)
+FUN_0010172f,0x0010172f,empty-stub,success,omitted (empty no-op; unreachable)
+FUN_00101736,0x00101736,empty-stub,success,omitted (empty no-op; unreachable)
+FUN_0010173d,0x0010173d,empty-stub,success,omitted (empty no-op; unreachable)
+FUN_00101744,0x00101744,empty-stub,success,omitted (empty no-op; unreachable)
+FUN_0010174b,0x0010174b,empty-stub,success,omitted (empty no-op; unreachable)
+FUN_00101752,0x00101752,empty-stub,success,omitted (empty no-op; unreachable)
+FUN_00101759,0x00101759,empty-stub,success,omitted (empty no-op; unreachable)
+FUN_00101760,0x00101760,empty-stub,success,omitted (empty no-op; unreachable)
+FUN_00101767,0x00101767,empty-stub,success,omitted (empty no-op; unreachable)
+FUN_0010176e,0x0010176e,empty-stub,success,omitted (empty no-op; unreachable)
+FUN_00101775,0x00101775,empty-stub,success,omitted (empty no-op; unreachable)
+FUN_0010177c,0x0010177c,empty-stub,success,omitted (empty no-op; unreachable)
+FUN_00101783,0x00101783,empty-stub,success,omitted (empty no-op; unreachable)
+FUN_0010178a,0x0010178a,empty-stub,success,omitted (empty no-op; unreachable)
+FUN_00101791,0x00101791,empty-stub,success,omitted (empty no-op; unreachable)

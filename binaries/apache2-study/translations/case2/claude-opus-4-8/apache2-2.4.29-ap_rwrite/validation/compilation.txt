@@ -1,0 +1,28 @@
+BugSpray Q2 Case 2 — compilation validation
+Target: apache2-2.4.29-ap_rwrite
+
+Toolchain (podman docker.io/library/rust:latest; no host cargo available):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+Edition: 2021. External dependencies: none.
+
+Build command : cargo build --release   (also: cargo build [debug])
+Build result  : SUCCESS (release and debug)
+
+cargo test --release : SUCCESS — 4 passed; 0 failed
+  tests::writes_nbyte_on_success   ok   (returns nbyte on success)
+  tests::aborted_returns_minus_one ok   (connection->aborted short circuit)
+  tests::zero_len_is_success       ok   (len==0 fast path)
+  tests::negative_nbyte_panics_not_oob ok (signed->unsigned len => bounds-check panic, not OOB)
+
+cargo run --release (harness) output:
+  ap_rwrite returned 12 (expected 12)
+  ap_rwrite (aborted) returned -1 (expected -1)
+  ap_rwrite (nbyte=0) returned 0 (expected 0)
+
+Warnings (2, benign — fields that faithfully model recovered binary layout but
+are not read by the modelled stubs):
+  warning: field `data` is never read      (Bucket.data; buckets copy source bytes)
+  warning: field `pool` is never read       (RequestRec.pool; [r+0x0], not used by the slice)
+
+No errors. Program behavior was not altered to resolve warnings.

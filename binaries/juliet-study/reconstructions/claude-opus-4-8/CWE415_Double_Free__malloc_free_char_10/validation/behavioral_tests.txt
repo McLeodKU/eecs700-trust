@@ -1,0 +1,36 @@
+Behavioral validation — CWE415_Double_Free__malloc_free_char_10
+
+Environment: local Linux (WSL2) shell. Core dumps enabled. The test program
+takes no input and deterministically triggers a double free, aborting via
+SIGABRT. This is self-contained (no network, no file/arg input, no mass
+effect) and safe to run directly.
+
+Binaries compared:
+  ORIGINAL:      binaries/juliet-study/bin/CWE415_Double_Free__malloc_free_char_10
+  RECONSTRUCTED: /tmp/recon_cwe415  (gcc -std=c11 -Wall -Wextra claude/reconstructed.c)
+
+TEST 1 — default execution, no arguments, no stdin
+  Command: <binary>
+  ORIGINAL output (stderr):      free(): double free detected in tcache 2
+  ORIGINAL termination:          Aborted (core dumped), exit status 134 (SIGABRT)
+  RECONSTRUCTED output (stderr): free(): double free detected in tcache 2
+  RECONSTRUCTED termination:     Aborted (core dumped), exit status 134 (SIGABRT)
+  RESULT: MATCH — identical glibc double-free diagnostic and identical
+          abort/exit code.
+
+Note on stdout ("Calling bad()..." / "Finished bad()"):
+  bad() aborts during the second free() before "Finished bad()" is reached,
+  and stdout is block-buffered (not a TTY) so buffered text is lost on abort.
+  Both the original and reconstruction behave the same way here.
+
+TESTS NOT PERFORMED:
+  - Varied inputs: program accepts none; input-space fuzzing not applicable.
+  - Instruction-level / memory-layout equivalence: not attempted.
+  - good()/goodG2B()/goodB2G() paths: not present in this bad-only build,
+    so no good-path behavior was available to compare.
+
+CONCLUSION:
+  Observable program behavior (double-free detection message + SIGABRT +
+  exit code 134) is identical between the original binary and the
+  reconstruction for the only reachable execution path. Full functional
+  equivalence beyond this single deterministic path is NOT claimed.

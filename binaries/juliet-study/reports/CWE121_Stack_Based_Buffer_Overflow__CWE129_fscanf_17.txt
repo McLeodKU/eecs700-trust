@@ -1,0 +1,70 @@
+file:     src/CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17.c
+sha256:   9370ab7c17bd8f822b97b4be4542c589d359a1615b704462490cc48308b37d01
+date:     2026-11-06T02:50:00+00:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    12
+analyzer: Debian clang version 19.1.7 (3+b1)
+asan cc:  Debian clang version 19.1.7 (3+b1)
+
+== SUMMARY ==
+static:   0 warning(s)
+asan:     AddressSanitizer: stack-buffer-overflow (WRITE of size 4)  at CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17_bad /work/src/CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17.c:42:30
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==90==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f883ec00060 at pc 0x55a46f356aa1 bp 0x7ffd96144c50 sp 0x7ffd96144c48
+WRITE of size 4 at 0x7f883ec00060 thread T0
+    #0 0x55a46f356aa0 in CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17_bad /work/src/CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17.c:42:30
+    #1 0x55a46f356be6 in main /work/src/CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17.c:159:5
+    #2 0x7f8840996ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #3 0x7f8840996d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #4 0x55a46f2753b0 in _start (/tmp/tmp.BCtj195nRy/asan+0x2c3b0) (BuildId: 117b6e6bb1c8e873563101426729dfac7fec8983)
+
+Address 0x7f883ec00060 is located in stack of thread T0 at offset 96 in frame
+    #0 0x55a46f3568ef in CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17_bad /work/src/CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17.c:23
+
+  This frame has 2 object(s):
+    [32, 36) 'data' (line 25)
+    [48, 88) 'buffer' (line 37) <== Memory access at offset 96 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /work/src/CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17.c:42:30 in CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17_bad
+Shadow bytes around the buggy address:
+  0x7f883ebffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f883ebffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f883ebffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f883ebfff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f883ebfff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x7f883ec00000: f1 f1 f1 f1 04 f2 00 00 00 00 00 f3[f3]f3 f3 f3
+  0x7f883ec00080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f883ec00100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f883ec00180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f883ec00200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f883ec00280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==90==ABORTING

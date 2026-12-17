@@ -1,0 +1,12 @@
+{
+  "experiment": "q2c2",
+  "test_identifier": "CWE416_Use_After_Free__malloc_free_int64_t_05",
+  "model": "claude-opus-4-8",
+  "prompt_file": "prompts/claude_prompt_juliet_rust_case2.txt",
+  "prompt_sha256": "692c230d584becfea72bcc3f576a7bc55acd8846f1c6366efe81bd076d7c87a4",
+  "ghidra_project": "/projects/runs/claude-opus-4-8_q2c2_CWE416_Use_After_Free__malloc_free_int64_t_05",
+  "started_utc": "2026-12-07T10:59:50Z",
+  "finished_utc": "2026-12-07T11:10:09Z",
+  "exit_code": 0,
+  "timeout": "90m"
+}

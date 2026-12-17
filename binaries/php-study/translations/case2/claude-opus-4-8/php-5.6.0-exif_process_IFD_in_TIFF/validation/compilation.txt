@@ -1,0 +1,30 @@
+BugSpray Q2 Case 2 — Compilation validation
+Crate: claude/  (exif_process_ifd_in_tiff)
+
+Toolchain probe:
+  $ rustc --version   -> command not found
+  $ cargo --version   -> command not found
+  (checked ~/.cargo/bin, /usr/local/bin, PATH — no stable Rust toolchain present)
+
+Build command intended:
+  $ cargo build            (debug)
+  $ cargo build --release  (release)
+
+Result: NOT RUN — no Rust/cargo toolchain available in the isolated study
+environment. Run isolation for this case forbids podman and network access,
+so a toolchain could not be installed or provisioned inside a container
+(consistent with the recorded PHP Q2 pipeline constraint). The build is
+therefore deferred to the user / host environment.
+
+Compilation status: UNVERIFIED (not compiled here).
+
+Static review performed by hand (no compiler available):
+  - edition 2021, no external dependencies.
+  - std only (std::io::{Read, Seek, SeekFrom}, std::io::Cursor).
+  - Disjoint-field borrows (info.sections vs info.infile) used deliberately so
+    NLL accepts the stream-read-into-section-buffer pattern.
+  - No `unsafe` blocks are used anywhere in the crate.
+  - All match arms exhaustive; integer casts explicit; 32-bit wrapping multiply
+    expressed with u32::wrapping_mul.
+To validate on a host with a stable toolchain:
+  cd claude && cargo build --release && cargo test

@@ -1,0 +1,49 @@
+function_name,address,function_type,decompilation_status,reconstruction_status
+FUN_001011e9,001011e9,application (bad/vulnerable),decompiled,reconstructed
+FUN_001012ba,001012ba,application (main/driver),decompiled,reconstructed
+FUN_00101309,00101309,application (printLine),decompiled,reconstructed
+FUN_0010132b,0010132b,application (printWLine),decompiled,reconstructed
+FUN_0010135c,0010135c,application (printIntLine),decompiled,reconstructed
+FUN_00101383,00101383,application (printShortLine),decompiled,reconstructed
+FUN_001013ae,001013ae,application (printFloatLine),decompiled,reconstructed
+FUN_001013e5,001013e5,application (printLongLine),decompiled,reconstructed
+FUN_0010140f,0010140f,application (printLongLongLine),decompiled,reconstructed
+FUN_00101439,00101439,application (printSizeTLine),decompiled,reconstructed
+FUN_00101463,00101463,application (printHexCharLine),decompiled,reconstructed
+FUN_0010148d,0010148d,application (printWcharLine),decompiled,reconstructed
+FUN_001014c3,001014c3,application (printUnsignedLine),decompiled,reconstructed
+FUN_001014ea,001014ea,application (printHexByteLine),decompiled,reconstructed
+FUN_00101514,00101514,application (printDoubleLine),decompiled,reconstructed
+FUN_00101541,00101541,application (printStructLine),decompiled,reconstructed
+FUN_00101573,00101573,application (printBytesHexLine),decompiled,reconstructed
+FUN_001015d5,001015d5,application (decodeHexChars),decompiled,reconstructed
+FUN_001016b5,001016b5,application (decodeHexWChars),decompiled,reconstructed
+FUN_00101770,00101770,application (globalReturnsTrue),decompiled,reconstructed
+FUN_0010177b,0010177b,application (globalReturnsFalse),decompiled,reconstructed
+FUN_00101786,00101786,application (globalReturnsTrueOrFalse),decompiled,reconstructed
+FUN_001017a4,001017a4,application (empty body),decompiled,reconstructed
+FUN_001017ab,001017ab,application (empty body),decompiled,reconstructed
+FUN_001017b2,001017b2,application (empty body),decompiled,reconstructed
+FUN_001017b9,001017b9,application (empty body),decompiled,reconstructed
+FUN_001017c0,001017c0,application (empty body),decompiled,reconstructed
+FUN_001017c7,001017c7,application (empty body),decompiled,reconstructed
+FUN_001017ce,001017ce,application (empty body),decompiled,reconstructed
+FUN_001017d5,001017d5,application (empty body),decompiled,reconstructed
+FUN_001017dc,001017dc,application (empty body),decompiled,reconstructed
+FUN_001017e3,001017e3,application (empty body),decompiled,reconstructed
+FUN_001017ea,001017ea,application (empty body),decompiled,reconstructed
+FUN_001017f1,001017f1,application (empty body),decompiled,reconstructed
+FUN_001017f8,001017f8,application (empty body),decompiled,reconstructed
+FUN_001017ff,001017ff,application (empty body),decompiled,reconstructed
+FUN_00101806,00101806,application (empty body),decompiled,reconstructed
+FUN_0010180d,0010180d,application (empty body),decompiled,reconstructed
+FUN_00101814,00101814,application (empty body),decompiled,reconstructed
+FUN_0010181b,0010181b,application (empty body),decompiled,reconstructed
+_DT_INIT,00101000,runtime/crt (.init),decompiled,not_reconstructed
+FUN_00101020,00101020,runtime/crt (PLT-0 stub),decompiled,not_reconstructed
+entry,00101100,runtime/crt (_start),decompiled,not_reconstructed
+FUN_00101130,00101130,runtime/crt (deregister_tm_clones),decompiled,not_reconstructed
+FUN_00101160,00101160,runtime/crt (register_tm_clones),decompiled,not_reconstructed
+_FINI_0,001011a0,runtime/crt (__do_global_dtors_aux),decompiled,not_reconstructed
+_INIT_0,001011e0,runtime/crt (frame_dummy),decompiled,not_reconstructed
+_DT_FINI,00101824,runtime/crt (.fini),decompiled,not_reconstructed

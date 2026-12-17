@@ -1,0 +1,120 @@
+file:     src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c
+sha256:   b9811d75bd434c6caec555f1eab715157c2ab5983129bd855398fad68ee7d7fe
+date:     2026-11-06T02:50:03+00:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    12
+analyzer: Debian clang version 19.1.7 (3+b1)
+asan cc:  Debian clang version 19.1.7 (3+b1)
+
+== SUMMARY ==
+static:   2 warning(s)
+          src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:37:13: warning: Out of bound access to memory after the end of the heap area [alpha.security.ArrayBoundV2]
+          src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:37:21: warning: Array access (from variable 'data') results in a null pointer dereference [core.NullDereference]
+asan:     AddressSanitizer: heap-buffer-overflow (WRITE of size 4)  at CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09_bad /work/src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:37:21
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:37:13: warning: Out of bound access to memory after the end of the heap area [alpha.security.ArrayBoundV2]
+   37 |             data[i] = source[i];
+      |             ^
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:128:5: note: Calling 'CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09_bad'
+  128 |     CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09_bad();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:25:8: note: Assuming 'GLOBAL_CONST_TRUE' is not equal to 0
+   25 |     if(GLOBAL_CONST_TRUE)
+      |        ^~~~~~~~~~~~~~~~~
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:25:5: note: Taking true branch
+   25 |     if(GLOBAL_CONST_TRUE)
+      |     ^
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:29:13: note: Assuming 'data' is not equal to NULL
+   29 |         if (data == NULL) {exit(-1);}
+      |             ^~~~~~~~~~~~
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:29:9: note: Taking false branch
+   29 |         if (data == NULL) {exit(-1);}
+      |         ^
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:35:9: note: Loop condition is true.  Entering loop body
+   35 |         for (i = 0; i < 10; i++)
+      |         ^
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:35:9: note: Loop condition is true.  Entering loop body
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:35:9: note: Loop condition is true.  Entering loop body
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:35:9: note: Loop condition is true.  Entering loop body
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:37:13: note: Access of the heap area at byte offset 12, while it holds only 10 bytes
+   37 |             data[i] = source[i];
+      |             ^~~~~~~
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:37:21: warning: Array access (from variable 'data') results in a null pointer dereference [core.NullDereference]
+   37 |             data[i] = source[i];
+      |                     ^
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:128:5: note: Calling 'CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09_bad'
+  128 |     CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09_bad();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:24:5: note: Null pointer value stored to 'data'
+   24 |     data = NULL;
+      |     ^~~~~~~~~~~
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:25:8: note: Assuming 'GLOBAL_CONST_TRUE' is 0
+   25 |     if(GLOBAL_CONST_TRUE)
+      |        ^~~~~~~~~~~~~~~~~
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:25:5: note: Taking false branch
+   25 |     if(GLOBAL_CONST_TRUE)
+      |     ^
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:35:9: note: Loop condition is true.  Entering loop body
+   35 |         for (i = 0; i < 10; i++)
+      |         ^
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:37:21: note: Array access (from variable 'data') results in a null pointer dereference
+   37 |             data[i] = source[i];
+      |             ~~~~    ^
+2 warnings generated.
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==324==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000018 at pc 0x56059d500af9 bp 0x7ffee35132f0 sp 0x7ffee35132e8
+WRITE of size 4 at 0x502000000018 thread T0
+    #0 0x56059d500af8 in CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09_bad /work/src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:37:21
+    #1 0x56059d500c16 in main /work/src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:128:5
+    #2 0x7f540d58cca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #3 0x7f540d58cd64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #4 0x56059d41f3c0 in _start (/tmp/tmp.a0lUdguAqP/asan+0x2c3c0) (BuildId: 3ec8f0e8657cc2b8175975e223ca3bc18feb92ff)
+
+0x50200000001a is located 0 bytes after 10-byte region [0x502000000010,0x50200000001a)
+allocated by thread T0 here:
+    #0 0x56059d4bf1f3 in malloc (/tmp/tmp.a0lUdguAqP/asan+0xcc1f3) (BuildId: 3ec8f0e8657cc2b8175975e223ca3bc18feb92ff)
+    #1 0x56059d500a0c in CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09_bad /work/src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:28:23
+    #2 0x56059d500c16 in main /work/src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:128:5
+    #3 0x7f540d58cca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /work/src/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09.c:37:21 in CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09_bad
+Shadow bytes around the buggy address:
+  0x501ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x502000000000: fa fa 00[02]fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==324==ABORTING

@@ -1,0 +1,40 @@
+BugSpray Q2 (Apache, Case 2) — compilation validation
+Target: apache2-2.4.43-ap_escape_quotes
+
+Toolchain (containerized; no host cargo available):
+  podman run --rm --network=none -v "$PWD":/crate:Z -w /crate docker.io/library/rust:latest
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition = 2021, no external dependencies
+
+Build command:  cargo build --release   (and: cargo build)
+Result: SUCCESS
+
+  === BUILD (release) ===
+     Compiling ap_escape_quotes_port v0.1.0 (/crate)
+      Finished `release` profile [optimized] target(s) in 0.68s
+  === BUILD (debug) ===
+     Compiling ap_escape_quotes_port v0.1.0 (/crate)
+      Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.74s
+
+Warnings: none.
+
+Test command:  cargo test
+Result: SUCCESS — 6 passed; 0 failed.
+  test tests::backslash_pair_passthrough ... ok
+  test tests::empty ... ok
+  test tests::plain ... ok
+  test tests::quote_is_escaped ... ok
+  test tests::sizing_matches_output_for_all_patterns ... ok
+  test tests::trailing_backslash ... ok
+
+Run (cargo run --release):
+  in="plain text"     -> out="plain text"        (alloc 11 bytes incl NUL)
+  in="say \"hi\""      -> out="say \\\"hi\\\""       (alloc 11 bytes incl NUL)
+  in="a\\b"           -> out="a\\b"               (alloc 4 bytes incl NUL)
+  in="trailing\\"     -> out="trailing\\"         (alloc 10 bytes incl NUL)
+  in="\\\"mixed\\\""   -> out="\\\"mixed\\\""       (alloc 10 bytes incl NUL)
+  in=""               -> out=""                   (alloc 1 bytes incl NUL)
+
+Note: build artifacts (target/, Cargo.lock) were removed after validation.
+The original binary and build/ tree were not modified.

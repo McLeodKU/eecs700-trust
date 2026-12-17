@@ -1,0 +1,40 @@
+BugSpray Q2 Case 1 - Compilation validation
+Test identifier: apache2-2.4.29-ap_escape_quotes
+Crate: binaries/.../apache2-2.4.29-ap_escape_quotes/claude/
+
+Toolchain (no host cargo; built in container docker.io/library/rust:latest via podman):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+Edition: 2021
+External dependencies: none
+
+Build command(s) (run with /crate = the claude/ crate dir mounted):
+  cargo build            # debug
+  cargo build --release  # release
+  cargo test             # unit tests
+
+Result: SUCCESS
+
+=== cargo build (debug) ===
+   Compiling ap_escape_quotes v0.1.0 (/crate)
+    Finished `dev` profile [unoptimized + debuginfo] target(s)
+
+=== cargo build (release) ===
+   Compiling ap_escape_quotes v0.1.0 (/crate)
+    Finished `release` profile [optimized] target(s)
+
+Warnings: none.
+
+=== cargo test ===
+running 5 tests
+test tests::backslash_pair_passthrough ... ok
+test tests::bare_quote ... ok
+test tests::empty ... ok
+test tests::plain ... ok
+test tests::trailing_backslash ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+Notes:
+- Build artifacts (target/, Cargo.lock) were removed after validation; rerun the
+  commands above to regenerate.

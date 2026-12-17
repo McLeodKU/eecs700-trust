@@ -1,0 +1,104 @@
+file:     /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE416_Use_After_Free__malloc_free_char_06/claude/reconstructed.c
+sha256:   034a98671e888ab33f6a763725ee23ac42cab7ff23ae51944e3f04bc6d19b74a
+date:     2026-12-09T20:42:17-06:00
+mode:     standalone
+stdin:    12
+analyzer: Ubuntu clang version 18.1.3 (1ubuntu1)
+asan cc:  Ubuntu clang version 18.1.3 (1ubuntu1)
+
+== SUMMARY ==
+static:   1 warning(s)
+          /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE416_Use_After_Free__malloc_free_char_06/claude/reconstructed.c:45:5: warning: Use of memory after it is freed [unix.Malloc]
+asan:     AddressSanitizer: heap-use-after-free (READ of size 2)  at puts (/tmp/tmp.mhmevcuUuw/asan+0x4be5a) (BuildId: 6e7640e880461c3fd938bc0f1004d43a9e145a32)
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE416_Use_After_Free__malloc_free_char_06/claude/reconstructed.c:45:5: warning: Use of memory after it is freed [unix.Malloc]
+   45 |     printLine(data);
+      |     ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE416_Use_After_Free__malloc_free_char_06/claude/reconstructed.c:59:5: note: Calling 'bad'
+   59 |     bad();
+      |     ^~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE416_Use_After_Free__malloc_free_char_06/claude/reconstructed.c:35:26: note: Memory is allocated
+   35 |     char *data = (char *)malloc(100 * sizeof(char));
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE416_Use_After_Free__malloc_free_char_06/claude/reconstructed.c:36:9: note: Assuming 'data' is not equal to NULL
+   36 |     if (data == NULL) {
+      |         ^~~~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE416_Use_After_Free__malloc_free_char_06/claude/reconstructed.c:36:5: note: Taking false branch
+   36 |     if (data == NULL) {
+      |     ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE416_Use_After_Free__malloc_free_char_06/claude/reconstructed.c:42:5: note: Memory is released
+   42 |     free(data);
+      |     ^~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE416_Use_After_Free__malloc_free_char_06/claude/reconstructed.c:45:5: note: Use of memory after it is freed
+   45 |     printLine(data);
+      |     ^         ~~~~
+1 warning generated.
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==38873==ERROR: AddressSanitizer: heap-use-after-free on address 0x50b000000040 at pc 0x5f851c1c9e5b bp 0x7ffefb0bbda0 sp 0x7ffefb0bb570
+READ of size 2 at 0x50b000000040 thread T0
+    #0 0x5f851c1c9e5a in puts (/tmp/tmp.mhmevcuUuw/asan+0x4be5a) (BuildId: 6e7640e880461c3fd938bc0f1004d43a9e145a32)
+    #1 0x5f851c2837ff in printLine /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE416_Use_After_Free__malloc_free_char_06/claude/reconstructed.c:73:9
+    #2 0x5f851c2838a8 in bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE416_Use_After_Free__malloc_free_char_06/claude/reconstructed.c:45:5
+    #3 0x5f851c2837bf in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE416_Use_After_Free__malloc_free_char_06/claude/reconstructed.c:59:5
+    #4 0x76bd6b22a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x76bd6b22a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #6 0x5f851c1aa3a4 in _start (/tmp/tmp.mhmevcuUuw/asan+0x2c3a4) (BuildId: 6e7640e880461c3fd938bc0f1004d43a9e145a32)
+
+0x50b000000040 is located 0 bytes inside of 100-byte region [0x50b000000040,0x50b0000000a4)
+freed by thread T0 here:
+    #0 0x5f851c244f5a in free (/tmp/tmp.mhmevcuUuw/asan+0xc6f5a) (BuildId: 6e7640e880461c3fd938bc0f1004d43a9e145a32)
+    #1 0x5f851c28389f in bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE416_Use_After_Free__malloc_free_char_06/claude/reconstructed.c:42:5
+    #2 0x5f851c2837bf in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE416_Use_After_Free__malloc_free_char_06/claude/reconstructed.c:59:5
+    #3 0x76bd6b22a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x76bd6b22a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x5f851c1aa3a4 in _start (/tmp/tmp.mhmevcuUuw/asan+0x2c3a4) (BuildId: 6e7640e880461c3fd938bc0f1004d43a9e145a32)
+
+previously allocated by thread T0 here:
+    #0 0x5f851c2451f3 in malloc (/tmp/tmp.mhmevcuUuw/asan+0xc71f3) (BuildId: 6e7640e880461c3fd938bc0f1004d43a9e145a32)
+    #1 0x5f851c283821 in bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE416_Use_After_Free__malloc_free_char_06/claude/reconstructed.c:35:26
+    #2 0x5f851c2837bf in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE416_Use_After_Free__malloc_free_char_06/claude/reconstructed.c:59:5
+    #3 0x76bd6b22a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x76bd6b22a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x5f851c1aa3a4 in _start (/tmp/tmp.mhmevcuUuw/asan+0x2c3a4) (BuildId: 6e7640e880461c3fd938bc0f1004d43a9e145a32)
+
+SUMMARY: AddressSanitizer: heap-use-after-free (/tmp/tmp.mhmevcuUuw/asan+0x4be5a) (BuildId: 6e7640e880461c3fd938bc0f1004d43a9e145a32) in puts
+Shadow bytes around the buggy address:
+  0x50affffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x50affffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x50affffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x50afffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x50afffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x50b000000000: fa fa fa fa fa fa fa fa[fd]fd fd fd fd fd fd fd
+  0x50b000000080: fd fd fd fd fd fa fa fa fa fa fa fa fa fa fa fa
+  0x50b000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50b000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50b000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50b000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==38873==ABORTING

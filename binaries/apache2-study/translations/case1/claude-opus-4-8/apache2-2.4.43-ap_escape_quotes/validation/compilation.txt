@@ -1,0 +1,38 @@
+BugSpray Q2 (Apache, Case 1) - Rust compilation validation
+Test identifier: apache2-2.4.43-ap_escape_quotes
+
+Toolchain (no host cargo; built inside docker.io/library/rust:latest via podman):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition: 2021
+  external dependencies: none
+
+Build commands (run from claude/, crate mounted at /work):
+  cargo build            -> SUCCESS (dev profile)
+  cargo build --release  -> SUCCESS (release profile)
+  cargo test             -> SUCCESS (7 passed; 0 failed)
+
+Warnings: none (clean build).
+
+Unit test results:
+  test tests::backslash_pair_passes_through ... ok
+  test tests::backslash_then_quote ... ok
+  test tests::bare_quote ... ok
+  test tests::empty ... ok
+  test tests::plain ... ok
+  test tests::quote_after_pair ... ok
+  test tests::trailing_backslash ... ok
+  test result: ok. 7 passed; 0 failed; 0 ignored.
+
+Sample run (cargo run), trailing NUL dropped for display:
+  ""                 (alloc 1)  -> ""
+  "plain text"       (alloc 11) -> "plain text"
+  "say \"hello\""    (alloc 14) -> "say \"hello\""   (quotes escaped as \")
+  "a\b"              (alloc 4)  -> "a\b"             (backslash pair verbatim)
+  "\""               (alloc 3)  -> "\""              (backslash+quote verbatim)
+  "trail\"           (alloc 7)  -> "trail\"          (trailing backslash = 1 byte)
+  "mix \"q\" \n end" (alloc 17) -> "mix \"q\" \n end"
+
+Overall compilation status: SUCCESS.
+Note: the build artifact directory (target/) and Cargo.lock were removed after
+validation to keep the output tree clean; re-run `cargo build` from claude/.

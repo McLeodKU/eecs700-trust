@@ -1,0 +1,41 @@
+function_name,address,function_type,decompilation_status,reconstruction_status
+FUN_001011d9,001011d9,application (bad),success,reconstructed
+FUN_001012b6,001012b6,application (main),success,reconstructed
+FUN_00101305,00101305,application (printLine),success,reconstructed
+FUN_00101327,00101327,application (printWLine),success,reconstructed
+FUN_00101358,00101358,application (printIntLine),success,reconstructed
+FUN_0010137f,0010137f,application (printShortLine),success,reconstructed
+FUN_001013aa,001013aa,application (printFloatLine),success,reconstructed
+FUN_001013e1,001013e1,application (printLongLine),success,reconstructed
+FUN_0010140b,0010140b,application (printLongLongLine),success,reconstructed
+FUN_00101435,00101435,application (printSizeTLine),success,reconstructed
+FUN_0010145f,0010145f,application (printHexCharLine),success,reconstructed
+FUN_00101489,00101489,application (printWcharLine),success,reconstructed
+FUN_001014bf,001014bf,application (printUnsignedLine),success,reconstructed
+FUN_001014e6,001014e6,application (printHexByteLine),success,reconstructed
+FUN_00101510,00101510,application (printDoubleLine),success,reconstructed
+FUN_0010153d,0010153d,application (printStructLine),success,reconstructed
+FUN_0010156f,0010156f,application (printBytesLine),success,reconstructed
+FUN_001015d1,001015d1,application (decodeHexChars),success,reconstructed
+FUN_001016b1,001016b1,application (decodeHexWChars),success,reconstructed
+FUN_0010176c,0010176c,application (globalReturnsTrue),success,reconstructed
+FUN_00101777,00101777,application (globalReturnsFalse),success,reconstructed
+FUN_00101782,00101782,application (globalReturnsTrueOrFalse),success,reconstructed
+FUN_001017a0,001017a0,application (empty stub),success,reconstructed (empty stub)
+FUN_001017a7,001017a7,application (empty stub),success,reconstructed (empty stub)
+FUN_001017ae,001017ae,application (empty stub),success,reconstructed (empty stub)
+FUN_001017b5,001017b5,application (empty stub),success,reconstructed (empty stub)
+FUN_001017bc,001017bc,application (empty stub),success,reconstructed (empty stub)
+FUN_001017c3,001017c3,application (empty stub),success,reconstructed (empty stub)
+FUN_001017ca,001017ca,application (empty stub),success,reconstructed (empty stub)
+FUN_001017d1,001017d1,application (empty stub),success,reconstructed (empty stub)
+FUN_001017d8,001017d8,application (empty stub),success,reconstructed (empty stub)
+FUN_001017df,001017df,application (empty stub),success,reconstructed (empty stub)
+FUN_001017e6,001017e6,application (empty stub),success,reconstructed (empty stub)
+FUN_001017ed,001017ed,application (empty stub),success,reconstructed (empty stub)
+FUN_001017f4,001017f4,application (empty stub),success,reconstructed (empty stub)
+FUN_001017fb,001017fb,application (empty stub),success,reconstructed (empty stub)
+FUN_00101802,00101802,application (empty stub),success,reconstructed (empty stub)
+FUN_00101809,00101809,application (empty stub),success,reconstructed (empty stub)
+FUN_00101810,00101810,application (empty stub),success,reconstructed (empty stub)
+FUN_00101817,00101817,application (empty stub),success,reconstructed (empty stub)

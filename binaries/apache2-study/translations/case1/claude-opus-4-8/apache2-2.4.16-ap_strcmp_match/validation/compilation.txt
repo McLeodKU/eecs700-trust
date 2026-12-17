@@ -1,0 +1,29 @@
+BugSpray Q2 — Apache Case 1 — ap_strcmp_match — compilation validation
+========================================================================
+
+Toolchain (no host cargo; built in isolated podman rust image, --network=none):
+  image:   docker.io/library/rust:latest
+  rustc:   rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo:   cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition: 2021
+
+Build commands (run from claude/):
+  cargo build            -> SUCCESS (dev profile, 0 warnings, 0 errors)
+  cargo build --release  -> SUCCESS (release profile, 0 warnings, 0 errors)
+
+Compiler output:
+  Compiling ap_strcmp_match v0.1.0 (/work)
+   Finished `dev` profile [unoptimized + debuginfo] target(s)
+   Finished `release` profile [optimized] target(s)
+  (no warnings, no errors)
+
+Sanity run (harness in main(), not part of the translated function):
+  ap_strcmp_match("index.html", "*.html") = 0 (i32 0)     # match
+  ap_strcmp_match("index.html", "*.css")  = 4294967295 (i32 -1)
+  ap_strcmp_match("abc", "a?c")           = 0 (i32 0)     # match
+  ap_strcmp_match("abc", "abc")           = 0 (i32 0)     # match
+  ap_strcmp_match("abcd", "a*d")          = 0 (i32 0)     # match
+  ap_strcmp_match("", "*")                = 0 (i32 0)     # match
+
+Status: COMPILATION SUCCESS (debug and release).
+No external dependencies. Original binary / source not modified.

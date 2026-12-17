@@ -1,0 +1,70 @@
+file:     src/CWE126_Buffer_Overread__malloc_char_memcpy_31.c
+sha256:   305cd0c1a7f1d91652b7b32132d1b6bec1063f9006cf3cacd8c0c4dbf1a4611c
+date:     2026-11-06T02:50:09+00:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    12
+analyzer: Debian clang version 19.1.7 (3+b1)
+asan cc:  Debian clang version 19.1.7 (3+b1)
+
+== SUMMARY ==
+static:   0 warning(s)
+asan:     AddressSanitizer: heap-buffer-overflow (READ of size 99)  at __asan_memcpy (/tmp/tmp.6s7t2qvvor/asan+0xc9f1e) (BuildId: cde4aa5b1dbecb8dc2dd9d11b01d114a945c5af5)
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==793==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5060000000b2 at pc 0x56016d8b9f1f bp 0x7fff453b08d0 sp 0x7fff453b0090
+READ of size 99 at 0x5060000000b2 thread T0
+    #0 0x56016d8b9f1e in __asan_memcpy (/tmp/tmp.6s7t2qvvor/asan+0xc9f1e) (BuildId: cde4aa5b1dbecb8dc2dd9d11b01d114a945c5af5)
+    #1 0x56016d8fdab1 in CWE126_Buffer_Overread__malloc_char_memcpy_31_bad /work/src/CWE126_Buffer_Overread__malloc_char_memcpy_31.c:41:13
+    #2 0x56016d8fdba6 in main /work/src/CWE126_Buffer_Overread__malloc_char_memcpy_31.c:105:5
+    #3 0x7f53f7927ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #4 0x7f53f7927d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #5 0x56016d81c3c0 in _start (/tmp/tmp.6s7t2qvvor/asan+0x2c3c0) (BuildId: cde4aa5b1dbecb8dc2dd9d11b01d114a945c5af5)
+
+0x5060000000b2 is located 0 bytes after 50-byte region [0x506000000080,0x5060000000b2)
+allocated by thread T0 here:
+    #0 0x56016d8bc1f3 in malloc (/tmp/tmp.6s7t2qvvor/asan+0xcc1f3) (BuildId: cde4aa5b1dbecb8dc2dd9d11b01d114a945c5af5)
+    #1 0x56016d8fd9d6 in CWE126_Buffer_Overread__malloc_char_memcpy_31_bad /work/src/CWE126_Buffer_Overread__malloc_char_memcpy_31.c:28:20
+    #2 0x56016d8fdba6 in main /work/src/CWE126_Buffer_Overread__malloc_char_memcpy_31.c:105:5
+    #3 0x7f53f7927ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow (/tmp/tmp.6s7t2qvvor/asan+0xc9f1e) (BuildId: cde4aa5b1dbecb8dc2dd9d11b01d114a945c5af5) in __asan_memcpy
+Shadow bytes around the buggy address:
+  0x505ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x505ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x505fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x505fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x506000000000: fa fa fa fa 00 00 00 00 00 00 00 02 fa fa fa fa
+=>0x506000000080: 00 00 00 00 00 00[02]fa fa fa fa fa fa fa fa fa
+  0x506000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x506000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x506000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x506000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x506000000300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==793==ABORTING

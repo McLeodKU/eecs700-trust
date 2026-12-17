@@ -1,0 +1,50 @@
+Behavioral Validation
+=====================
+
+Environment: Linux x86-64 (WSL2), glibc, run inside the local sandbox.
+Both programs take no command-line arguments and read no input.
+The program contains an intentional double free, so execution aborts
+(SIGABRT). This is a contained crash (process abort only), considered
+safe to run in this isolated environment.
+
+Test 1 — no input (stdin = /dev/null)
+-------------------------------------
+Original binary:  ./CWE415_Double_Free__malloc_free_char_34 </dev/null
+    stdout: (empty)
+    stderr: free(): double free detected in tcache 2
+    result: Aborted (core dumped), exit status 134 (SIGABRT)
+
+Reconstruction:   /tmp/recon_CWE415 </dev/null
+    stdout: (empty)
+    stderr: free(): double free detected in tcache 2
+    result: Aborted (core dumped), exit status 134 (SIGABRT)
+
+Comparison: IDENTICAL
+    - Same stderr diagnostic ("double free detected in tcache 2").
+    - Same termination (SIGABRT / exit 134).
+    - "Calling bad()..." is written via puts() but, with stdout fully
+      buffered (non-tty), the buffer is not flushed before abort(), so
+      it does not appear on either program's output. Both behave the
+      same way in this respect.
+
+Tests performed
+---------------
+- Execution with no input, output and exit-status comparison (above).
+
+Tests NOT performed
+-------------------
+- The decode helpers (decodeHexChars / decodeHexWChars), the various
+  printXxxLine helpers, and globalReturnsTrue/False/TrueOrFalse are never
+  reached from main() in this bad-only build and were not exercised
+  dynamically. They were validated only by static/compile-time review.
+- No differential testing under a memory sanitizer or allocator debugger
+  beyond the default glibc tcache detection.
+- No fuzzing / varied-input testing (the program consumes no input).
+
+Conclusion
+----------
+For the only reachable execution path (main -> bad), the reconstruction
+reproduces the original binary's observable behavior exactly, including
+the double-free abort. Full functional equivalence of the unreached
+helper functions is NOT claimed beyond successful compilation and
+behavior-matching source review.

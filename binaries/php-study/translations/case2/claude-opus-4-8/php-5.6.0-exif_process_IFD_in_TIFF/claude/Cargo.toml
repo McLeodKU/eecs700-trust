@@ -1,0 +1,12 @@
+[package]
+name = "exif_process_ifd_in_tiff"
+version = "0.1.0"
+edition = "2021"
+description = "Faithful Rust recompilation of PHP 5.6 exif_process_IFD_in_TIFF (BugSpray Q2 Case 2)"
+
+[[bin]]
+name = "exif_process_ifd_in_tiff"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

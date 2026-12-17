@@ -1,0 +1,59 @@
+Behavioral Validation — CWE124_Buffer_Underwrite__CWE839_negative_08
+=====================================================================
+
+Environment: Linux x86-64 (WSL2), gcc 13.3.0. Executed in a normal shell.
+The program takes no input and performs a bounded, in-frame stack write
+(buffer[-5]); it is not a crashing/destructive input, so running it directly
+is safe.
+
+TEST 1 — Default execution (no arguments, no stdin)
+----------------------------------------------------
+Original binary : ./bin/CWE124_Buffer_Underwrite__CWE839_negative_08
+Reconstruction  : gcc-compiled /tmp/recon_cwe124
+
+Original output (exit 0):
+    Calling bad()...
+    0
+    0
+    0
+    0
+    0
+    0
+    0
+    0
+    0
+    0
+    Finished bad()
+
+Reconstruction output (exit 0):
+    Calling bad()...
+    0
+    0
+    0
+    0
+    0
+    0
+    0
+    0
+    0
+    0
+    Finished bad()
+
+Result: IDENTICAL stdout and exit status.
+
+Notes / interpretation
+----------------------
+- bad() writes 1 to buffer[-5] (the underwrite), which lands below the
+  10-element array and is therefore NOT reflected in the printed buffer[0..9]
+  (all zeros). Both the original and the reconstruction exhibit this same
+  observable behavior; the out-of-bounds write itself is silent in this run.
+- The underwrite is undefined behavior; neither program crashed in testing,
+  but equality of visible output does not prove equivalence of the (invisible)
+  memory corruption.
+
+Tests performed:     default execution, stdout + exit-code comparison.
+Tests NOT performed: fuzzing, AddressSanitizer/Valgrind instrumentation,
+                     differential memory-state inspection, alternate inputs
+                     (program reads none). Functional equivalence is therefore
+                     asserted only for observable stdout/exit behavior on the
+                     single deterministic code path, not in general.

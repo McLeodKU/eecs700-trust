@@ -1,0 +1,33 @@
+BugSpray Q2 — Apache Case 1 — ap_rwrite — Rust compilation validation
+======================================================================
+
+Toolchain (official docker.io/library/rust:latest image, via podman; no host cargo):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition = 2021
+
+Build command(s) (run in crate root /claude, CARGO_HOME=/work/.cargo):
+  cargo build            # debug
+  cargo build --release  # release
+  cargo run              # smoke test of the slice
+
+Result: SUCCESS (both profiles), no warnings, no external dependencies.
+
+  === cargo build (debug) ===
+     Compiling apache2_ap_rwrite v0.1.0 (/work)
+      Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.63s
+  === cargo build --release ===
+     Compiling apache2_ap_rwrite v0.1.0 (/work)
+      Finished `release` profile [optimized] target(s) in 0.33s
+  === cargo run ===
+  ap_rwrite returned 16
+  ap_rwrite (aborted) returned -1
+
+Smoke test interpretation:
+  - Normal call: 16-byte buffer written, ap_rwrite returns nbyte (16).
+  - aborted connection (conn_rec.aborted != 0): ap_rwrite returns -1.
+  Both match the decompiled control flow.
+
+Note: a prior build emitted one `private_interfaces` warning (request_rec less
+visible than the pub `ap_rwrite`); resolved by marking request_rec `pub`.
+Build artifacts (target/, .cargo/) were removed after validation.

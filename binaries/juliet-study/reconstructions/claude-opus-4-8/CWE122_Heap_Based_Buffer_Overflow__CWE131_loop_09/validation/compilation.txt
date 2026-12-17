@@ -1,0 +1,16 @@
+Compilation Validation — CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09
+
+Compiler:        gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Command:         gcc -Wall -Wextra -O0 -o /tmp/recon_test claude/reconstructed.c
+Working dir:     binaries/juliet-study/reconstructions/claude-opus-4-8/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09
+
+Result:          SUCCESS (exit code 0)
+Warnings:        none
+Errors:          none
+
+Notes:
+- Compiled cleanly with -Wall -Wextra and no diagnostics.
+- Uses glibc __ctype_b_loc() (declared via <ctype.h>) as in the decompiled
+  decodeHexChars; this is glibc-specific but matches the original binary.
+- The intentional CWE-122/CWE-131 heap overflow in bad() is preserved and was
+  NOT altered to satisfy the compiler.

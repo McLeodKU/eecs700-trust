@@ -1,0 +1,36 @@
+BugSpray Q2 Case 2 — compilation validation
+Test identifier: apache2-2.4.16-ap_rwrite
+
+Toolchain (containerized; no host cargo available, per project setup):
+  Image:   docker.io/library/rust:latest
+  rustc:   1.100.1 (20ddd0171 2026-11-25)
+  cargo:   1.100.1 (3acc79c0c 2026-11-05)
+  edition: 2021
+  deps:    none
+
+Build command(s) (run from claude/ inside the container, network disabled):
+  cargo build            # debug
+  cargo build --release  # release
+  cargo run              # behavioral harness
+  cargo test             # unit tests
+
+Result: SUCCESS (both profiles)
+  dev profile:     Finished, 0 errors, 0 warnings
+  release profile: Finished, 0 errors, 0 warnings
+
+Harness output (cargo run):
+  normal   : ap_rwrite -> 5 ; out=[104, 101, 108, 108, 111]
+  aborted  : ap_rwrite -> -1 ; out=[]
+  zero-len : ap_rwrite -> 0 ; out=[]
+  neg-nbyte: panicked on bounds check (defect neutralized)
+    (panic: "range end index 18446744073709551615 out of range for slice of length 5")
+  all behavioral checks passed
+
+Unit tests (cargo test):
+  running 4 tests
+  test result: ok. 4 passed; 0 failed; 0 ignored
+
+Notes:
+  - The negative-nbyte panic is the expected neutralization and is caught by the
+    harness via std::panic::catch_unwind; it does not fail the build or the run.
+  - No warnings emitted.

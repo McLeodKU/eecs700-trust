@@ -1,0 +1,95 @@
+file:     /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c
+sha256:   a3d08a6ffa5847194195d2aa998b07dc537d87423730e4b1b6005285d7d8fd75
+date:     2026-12-09T20:42:53-06:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    12
+analyzer: Ubuntu clang version 18.1.3 (1ubuntu1)
+asan cc:  Ubuntu clang version 18.1.3 (1ubuntu1)
+
+== SUMMARY ==
+static:   1 warning(s)
+          /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:48:9: warning: Memory copy function overflows the destination buffer [alpha.unix.cstring.OutOfBounds]
+asan:     AddressSanitizer: heap-buffer-overflow (WRITE of size 11)  at __asan_memmove (/tmp/tmp.240SX7al7w/asan+0xc5668) (BuildId: 441a74692bf76feb8e75dd8269901047b14b3078)
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:48:9: warning: Memory copy function overflows the destination buffer [alpha.unix.cstring.OutOfBounds]
+   48 |         memmove(data, source, (strlen(source) + 1) * sizeof(char));
+      |         ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:132:5: note: Calling 'CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07_bad'
+  132 |     CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07_bad();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:38:8: note: 'staticFive' is equal to 5
+   38 |     if(staticFive==5)
+      |        ^~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:38:5: note: Taking true branch
+   38 |     if(staticFive==5)
+      |     ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:42:13: note: Assuming 'data' is not equal to NULL
+   42 |         if (data == NULL) {exit(-1);}
+      |             ^~~~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:42:9: note: Taking false branch
+   42 |         if (data == NULL) {exit(-1);}
+      |         ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:48:9: note: Memory copy function overflows the destination buffer
+   48 |         memmove(data, source, (strlen(source) + 1) * sizeof(char));
+      |         ^       ~~~~
+1 warning generated.
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==43083==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50200000001a at pc 0x5a990e11a669 bp 0x7ffeba8c95b0 sp 0x7ffeba8c8d70
+WRITE of size 11 at 0x50200000001a thread T0
+    #0 0x5a990e11a668 in __asan_memmove (/tmp/tmp.240SX7al7w/asan+0xc5668) (BuildId: 441a74692bf76feb8e75dd8269901047b14b3078)
+    #1 0x5a990e15a8df in CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07_bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:48:9
+    #2 0x5a990e15a986 in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:132:5
+    #3 0x77041222a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x77041222a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x5a990e0813b4 in _start (/tmp/tmp.240SX7al7w/asan+0x2c3b4) (BuildId: 441a74692bf76feb8e75dd8269901047b14b3078)
+
+0x50200000001a is located 0 bytes after 10-byte region [0x502000000010,0x50200000001a)
+allocated by thread T0 here:
+    #0 0x5a990e11c203 in malloc (/tmp/tmp.240SX7al7w/asan+0xc7203) (BuildId: 441a74692bf76feb8e75dd8269901047b14b3078)
+    #1 0x5a990e15a874 in CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07_bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:41:24
+    #2 0x5a990e15a986 in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:132:5
+    #3 0x77041222a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x77041222a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x5a990e0813b4 in _start (/tmp/tmp.240SX7al7w/asan+0x2c3b4) (BuildId: 441a74692bf76feb8e75dd8269901047b14b3078)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow (/tmp/tmp.240SX7al7w/asan+0xc5668) (BuildId: 441a74692bf76feb8e75dd8269901047b14b3078) in __asan_memmove
+Shadow bytes around the buggy address:
+  0x501ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x502000000000: fa fa 00[02]fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==43083==ABORTING

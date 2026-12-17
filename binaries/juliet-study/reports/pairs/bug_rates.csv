@@ -1,0 +1,3 @@
+model,N,B,compiled,survived,fixed,added_observed,recon_no_build,static_increase,BSR,BFR,BAR_lower_bound
+claude-opus-4-8,20,20,20,20,0,0,0,1,100.0%,0.0%,0.0%
+claude-opus-5-5,20,20,20,20,0,0,0,0,100.0%,0.0%,0.0%

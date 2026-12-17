@@ -1,0 +1,24 @@
+Compilation validation — CWE415_Double_Free__malloc_free_char_10
+
+Compiler:        gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Target file:     claude/reconstructed.c
+
+Command 1 (compile to object, strict warnings):
+    gcc -std=c11 -Wall -Wextra -c claude/reconstructed.c -o /tmp/recon_cwe415.o
+Result:          SUCCESS (exit 0)
+Warnings:        none
+Errors:          none
+
+Command 2 (full link to executable):
+    gcc -std=c11 -Wall -Wextra claude/reconstructed.c -o /tmp/recon_cwe415
+Result:          SUCCESS (exit 0)
+Warnings:        none
+Errors:          none
+
+Notes:
+- Reconstruction compiles cleanly with -Wall -Wextra, no warnings.
+- The CWE-415 double-free was intentionally preserved; it is a runtime
+  defect, not a compile-time error, so it does not affect compilation.
+- Empty stub functions (FUN_00101741..FUN_001017b8) are reconstructed as
+  uniquely-named no-op functions so the full inventory compiles without
+  symbol clashes with real helpers.

@@ -1,0 +1,4 @@
+function_name,address,role,decompilation_status,translation_status
+ap_rwrite,0x001425d0,target,success,translated
+FUN_00140f60,0x00140f60,closure,success,translated
+FUN_00140ed0,0x00140ed0,closure,success,translated

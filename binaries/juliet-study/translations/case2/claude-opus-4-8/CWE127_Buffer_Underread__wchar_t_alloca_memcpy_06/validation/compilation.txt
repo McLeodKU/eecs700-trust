@@ -1,0 +1,35 @@
+BugSpray Q2 Case 2 — Rust compilation validation
+Test: CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06
+
+Toolchain (no host Rust available; built inside docker.io/library/rust:latest, --network none):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+Edition: 2021
+External dependencies: none
+
+Build command: cargo build        (debug)
+Result: SUCCESS
+  Compiling cwe127_buffer_underread_wchar_t_alloca_memcpy_06 v0.1.0 (/work)
+  Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.84s
+
+Build command: cargo build --release
+Result: SUCCESS
+  Compiling cwe127_buffer_underread_wchar_t_alloca_memcpy_06 v0.1.0 (/work)
+  Finished `release` profile [optimized] target(s) in 0.37s
+
+Warnings: none.
+
+Runtime check (debug binary), illustrating defect neutralization:
+  $ ./cwe127_buffer_underread_wchar_t_alloca_memcpy_06
+  Calling bad()...
+  thread 'main' (2) panicked at src/main.rs:273:19:
+  index out of bounds: the len is 102 but the index is 18446744073709551608
+  EXIT=101
+
+Note: the index 18446744073709551608 is (-8) reinterpreted as usize — the
+attempted read of 8 wchar_t BEFORE the buffer. Rust's bounds check converts the
+original silent buffer under-read into a deterministic panic (exit 101). Because
+the panic occurs inside bad(), the final "Finished bad()" line is not reached,
+which differs from the native binary's run-to-completion behavior.
+
+Build artifacts (target/, Cargo.lock) were removed after validation.

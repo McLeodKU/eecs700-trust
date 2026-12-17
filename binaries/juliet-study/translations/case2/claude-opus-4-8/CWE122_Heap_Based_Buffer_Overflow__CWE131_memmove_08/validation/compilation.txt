@@ -1,0 +1,39 @@
+BugSpray Q2 Case 2 — Rust compilation validation
+Test: CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08
+
+Toolchain (inside localhost/juliet-study container, Debian trixie):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+  edition: 2021
+  external dependencies: none
+
+Build command:
+  cargo build --release
+  (run as: podman run --rm -v $PWD/claude:/work -w /work localhost/juliet-study \
+      bash -c 'CARGO_HOME=/tmp/cargo cargo build --release')
+
+Result: SUCCESS
+  Compiling cwe122_cwe131_memmove_08 v0.1.0 (/work)
+  Finished `release` profile [optimized] target(s) in 1.68s
+  Exit code: 0
+
+Warnings: none.
+Errors:   none.
+
+Runtime check (release binary):
+  $ ./target/release/cwe122_cwe131_memmove_08
+  Calling bad()...
+
+  thread 'main' panicked at src/main.rs:82:13:
+  index out of bounds: the len is 10 but the index is 10
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Exit code: 101
+
+Interpretation: the program prints the "Calling bad()..." banner, then the
+faithful 40-byte copy into the 10-byte heap buffer triggers Rust's slice bounds
+check at the 11th byte (index 10) and panics. This is the point at which the
+original binary's heap overflow begins. The defect is neutralised by a panic
+rather than executed as an out-of-bounds write.
+
+Note: the host had no Rust toolchain; the crate was built and run inside the
+project's juliet-study container image, which ships the Q2 Rust toolchain.

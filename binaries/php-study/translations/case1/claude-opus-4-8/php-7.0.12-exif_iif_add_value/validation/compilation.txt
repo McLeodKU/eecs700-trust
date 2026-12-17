@@ -1,0 +1,36 @@
+BugSpray Q2 Case 1 — Rust compilation validation
+=================================================
+
+Build command (intended):
+    cd claude/ && cargo build && cargo build --release
+
+Result: NOT EXECUTED — no Rust toolchain available in this environment.
+
+Toolchain probe:
+    $ command -v cargo rustc rustup   -> none found (exit 2)
+    $ ls ~/.cargo/bin                  -> absent
+    $ ls ~/.rustup                     -> absent
+    host arch: x86_64
+
+No `cargo`, `rustc`, or `rustup` is installed on the host. The study's usual
+Rust build path uses a local podman rust image, but this run's isolation
+constraints explicitly forbid running podman and forbid network access, so the
+toolchain cannot be installed or invoked here. The build was therefore not run
+rather than silently worked around.
+
+Rust/cargo version: unknown (toolchain not present)
+
+Manual review in lieu of compilation:
+  - Crate is edition 2021, std-only, zero external dependencies.
+  - Single binary target claude/src/main.rs.
+  - Public surface uses only std (Vec, slices, u*/i* casts, from_le_bytes,
+    swap_bytes, process::exit). No nightly features.
+  - Format codes are declared as `const i32` and used as constant match
+    patterns (valid stable Rust).
+  - Includes a self-checking `main` and `#[cfg(test)]` unit tests; the overlong
+    read test is annotated `#[should_panic]` to document the neutralized
+    over-read.
+
+Status: COMPILATION UNVERIFIED (environment lacks a Rust toolchain; build
+blocked by run isolation, not by the code). Re-run `cargo build` in an
+environment with stable Rust to confirm.

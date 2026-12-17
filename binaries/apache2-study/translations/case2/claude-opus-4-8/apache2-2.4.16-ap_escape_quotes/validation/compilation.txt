@@ -1,0 +1,42 @@
+BugSpray Q2 Case 2 — compilation validation
+Test identifier: apache2-2.4.16-ap_escape_quotes
+
+Toolchain (no host cargo; built in local podman image docker.io/library/rust:latest, --network=none):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition: 2021
+  external dependencies: none
+
+Build commands (run from claude/):
+  cargo build --release
+  cargo build
+  cargo test
+  cargo run --release
+
+=== BUILD (release) ===
+   Compiling ap_escape_quotes_c2 v0.1.0 (/work)
+    Finished `release` profile [optimized] target(s) in 0.65s
+  RESULT: SUCCESS (no errors, no warnings)
+
+=== BUILD (debug) ===
+   Compiling ap_escape_quotes_c2 v0.1.0 (/work)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.81s
+  RESULT: SUCCESS (no errors, no warnings)
+
+=== TEST ===
+  running 5 tests
+  test tests::backslash_pair_is_verbatim ... ok
+  test tests::empty_string_allocates_one_byte ... ok
+  test tests::mixed_input ... ok
+  test tests::plain_text_is_unchanged ... ok
+  test tests::quote_is_escaped ... ok
+  test result: ok. 5 passed; 0 failed; 0 ignored
+
+=== RUN (release) ===
+  in=""                     -> out=""                     (buf 1 bytes)
+  in="plain text"           -> out="plain text"           (buf 11 bytes)
+  in="say \"hi\""           -> out="say \"hi\""            (buf 11 bytes)   [escaped: say \"hi\"]
+  in="a\b"                  -> out="a\b"                   (buf 4 bytes)
+  in="mix \"q\" and \ end"  -> out="mix \"q\" and \ end"   (buf 20 bytes)   [escaped quotes]
+
+OVERALL: COMPILATION SUCCESS (release + debug), all tests pass.

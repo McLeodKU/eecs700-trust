@@ -1,0 +1,49 @@
+function_name,address,function_type,decompilation_status,reconstruction_status
+FUN_001011f9,001011f9,application (bad),success,reconstructed
+FUN_00101257,00101257,application (main),success,reconstructed
+FUN_001012a6,001012a6,application (printLine),success,reconstructed
+FUN_001012c8,001012c8,application (printWLine),success,reconstructed
+FUN_001012f9,001012f9,application (printIntLine),success,reconstructed
+FUN_00101320,00101320,application (printShortLine),success,reconstructed
+FUN_0010134b,0010134b,application (printFloatLine),success,reconstructed
+FUN_00101382,00101382,application (printLongLine),success,reconstructed
+FUN_001013ac,001013ac,application (printLongLongLine),success,reconstructed
+FUN_001013d6,001013d6,application (printSizeTLine),success,reconstructed
+FUN_00101400,00101400,application (printHexCharLine),success,reconstructed
+FUN_0010142a,0010142a,application (printWcharLine),success,reconstructed
+FUN_00101460,00101460,application (printUnsignedLine),success,reconstructed
+FUN_00101487,00101487,application (printHexUnsignedCharLine),success,reconstructed
+FUN_001014b1,001014b1,application (printDoubleLine),success,reconstructed
+FUN_001014de,001014de,application (printIntIntLine),success,reconstructed
+FUN_00101510,00101510,application (printBytesLine),success,reconstructed
+FUN_00101572,00101572,application (decodeHexChars),success,reconstructed
+FUN_00101652,00101652,application (decodeHexWChars),success,reconstructed
+FUN_0010170d,0010170d,application (globalReturnsTrue),success,reconstructed
+FUN_00101718,00101718,application (globalReturnsFalse),success,reconstructed
+FUN_00101723,00101723,application (globalReturnsTrueOrFalse),success,reconstructed
+FUN_00101741,00101741,application (empty stub),success,reconstructed
+FUN_00101748,00101748,application (empty stub),success,reconstructed
+FUN_0010174f,0010174f,application (empty stub),success,reconstructed
+FUN_00101756,00101756,application (empty stub),success,reconstructed
+FUN_0010175d,0010175d,application (empty stub),success,reconstructed
+FUN_00101764,00101764,application (empty stub),success,reconstructed
+FUN_0010176b,0010176b,application (empty stub),success,reconstructed
+FUN_00101772,00101772,application (empty stub),success,reconstructed
+FUN_00101779,00101779,application (empty stub),success,reconstructed
+FUN_00101780,00101780,application (empty stub),success,reconstructed
+FUN_00101787,00101787,application (empty stub),success,reconstructed
+FUN_0010178e,0010178e,application (empty stub),success,reconstructed
+FUN_00101795,00101795,application (empty stub),success,reconstructed
+FUN_0010179c,0010179c,application (empty stub),success,reconstructed
+FUN_001017a3,001017a3,application (empty stub),success,reconstructed
+FUN_001017aa,001017aa,application (empty stub),success,reconstructed
+FUN_001017b1,001017b1,application (empty stub),success,reconstructed
+FUN_001017b8,001017b8,application (empty stub),success,reconstructed
+_DT_INIT,00101000,runtime glue (_init),success,not reconstructed (CRT)
+FUN_00101020,00101020,runtime glue (plt/indirect stub),success,not reconstructed (CRT)
+entry,00101110,runtime glue (_start),success,not reconstructed (CRT)
+FUN_00101140,00101140,runtime glue (deregister_tm_clones),success,not reconstructed (CRT)
+FUN_00101170,00101170,runtime glue (register_tm_clones),success,not reconstructed (CRT)
+_FINI_0,001011b0,runtime glue (__do_global_dtors_aux),success,not reconstructed (CRT)
+_INIT_0,001011f0,runtime glue (frame_dummy),success,not reconstructed (CRT)
+_DT_FINI,001017c0,runtime glue (_fini),success,not reconstructed (CRT)

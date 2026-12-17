@@ -1,0 +1,22 @@
+Compilation Validation — CWE126_Buffer_Overread__malloc_char_memcpy_31
+=======================================================================
+
+Compiler:        gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Source:          claude/reconstructed.c
+Command:         gcc -std=c11 -Wall -Wextra -O0 -o /tmp/recon_cwe126 claude/reconstructed.c
+Result:          SUCCESS (exit code 0)
+Errors:          0
+Warnings:        37
+
+Warning summary:
+  - All 37 warnings are [-Wunused-function].
+  - They cover the std_testcase I/O/helper functions and the 18 empty stub
+    functions. These are defined (present in the binary) but not called in this
+    bad-only build, so GCC reports them as unused. This is expected and does
+    not affect correctness or behavior.
+
+Output binary:   /tmp/recon_cwe126 (ELF 64-bit, 18152 bytes)
+
+Notes:
+  - No source behavior was altered to make the code compile.
+  - The CWE-126 buffer over-read in bad() is preserved as-is.

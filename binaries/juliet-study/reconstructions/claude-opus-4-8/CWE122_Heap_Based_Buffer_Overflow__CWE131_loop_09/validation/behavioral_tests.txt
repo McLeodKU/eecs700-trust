@@ -1,0 +1,44 @@
+Behavioral Validation — CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09
+
+Environment:     Linux x86-64 (WSL2), glibc; run with a 10s timeout.
+Original binary: binaries/juliet-study/bin/CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09
+Reconstruction:  /tmp/recon_test (gcc -O0 build of claude/reconstructed.c)
+
+The program takes NO command-line or stdin input; behavior is deterministic
+aside from srand(time(NULL)) which is unused on the reachable path. The
+intentional heap overflow writes 40 bytes (ten zero ints) into a 10-byte
+malloc chunk, then frees it.
+
+TEST 1 — default run (no arguments)
+-----------------------------------
+Original output:
+  Calling bad()...
+  0
+  Finished bad()
+Original exit code: 0
+
+Reconstruction output:
+  Calling bad()...
+  0
+  Finished bad()
+Reconstruction exit code: 0
+
+Result: MATCH (identical stdout and exit code).
+
+Observations:
+- Neither run crashed. glibc rounds malloc(10) up to a larger chunk, so the
+  40-byte write corrupts adjacent heap bytes but free() succeeded in this run.
+  The overflow is real (CWE-122/CWE-131) and undefined behavior; a crash or
+  heap-corruption abort is possible under different allocators/hardening.
+
+Tests performed:
+- Default execution, stdout + exit-code comparison (above).
+
+Tests NOT performed:
+- No AddressSanitizer / valgrind run to directly witness the overflow.
+- No argument/stdin fuzzing (program ignores all input).
+- No binary-vs-reconstruction instruction-level equivalence check.
+
+Conclusion:
+- Observable I/O behavior is identical for the tested scenario. This is
+  consistent with, but not a proof of, full functional equivalence.

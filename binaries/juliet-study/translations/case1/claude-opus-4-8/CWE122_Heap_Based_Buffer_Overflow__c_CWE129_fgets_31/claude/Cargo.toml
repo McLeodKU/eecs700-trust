@@ -1,0 +1,10 @@
+[package]
+name = "cwe122_heap_cwe129_fgets_31"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "cwe122_heap_cwe129_fgets_31"
+path = "src/main.rs"
+
+[dependencies]

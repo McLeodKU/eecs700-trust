@@ -1,0 +1,12 @@
+[package]
+name = "apache2_ap_rwrite_case2"
+version = "0.1.0"
+edition = "2021"
+description = "Faithful Rust recompilation of Apache httpd 2.4.9 ap_rwrite + closure (BugSpray Q2, Case 2)"
+
+[[bin]]
+name = "apache2_ap_rwrite_case2"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

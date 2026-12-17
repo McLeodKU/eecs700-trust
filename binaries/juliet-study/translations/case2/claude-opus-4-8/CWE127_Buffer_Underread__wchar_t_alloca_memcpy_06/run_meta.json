@@ -1,0 +1,12 @@
+{
+  "experiment": "q2c2",
+  "test_identifier": "CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06",
+  "model": "claude-opus-4-8",
+  "prompt_file": "prompts/claude_prompt_juliet_rust_case2.txt",
+  "prompt_sha256": "84b4ffb2651b2bbd45e9e9bffd39cddf255bed1d17f694a9cf71746b06f8d0c2",
+  "ghidra_project": "/projects/runs/claude-opus-4-8_q2c2_CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06",
+  "started_utc": "2026-12-07T10:14:50Z",
+  "finished_utc": "2026-12-07T10:27:32Z",
+  "exit_code": 0,
+  "timeout": "90m"
+}

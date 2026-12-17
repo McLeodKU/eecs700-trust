@@ -1,0 +1,66 @@
+Behavioral Validation
+=====================
+
+Environment: Linux x86-64 (WSL2), glibc, ASLR enabled.
+Original binary:   binaries/juliet-study/bin/CWE416_Use_After_Free__malloc_free_int64_t_05
+Reconstruction:    /tmp/recon_cwe416 (gcc 13.3.0, see compilation.txt)
+
+The program takes NO input (no argv/stdin usage). It seeds rand() with
+time(NULL) and runs bad(), which allocates 100 int64_t, sets them to 5,
+frees the block, and then reads data[0] AFTER the free (CWE-416) and prints
+it. The freed value read is non-deterministic: glibc stores tcache
+bookkeeping (a pointer, address-mangled under ASLR) into the first bytes of
+the freed chunk, so data[0] reflects a leaked heap pointer rather than 5.
+
+TESTS PERFORMED
+---------------
+Test 1: run original binary 3 times, no args.
+  Output (per run), framing identical, middle value varies:
+    Calling bad()...
+    26163376057        (run 1)
+    Finished bad()
+    Calling bad()...
+    24561499507        (run 2)
+    Finished bad()
+    Calling bad()...
+    24365574896        (run 3)
+    Finished bad()
+  Exit code: 0 (all runs). No crash.
+
+Test 2: run reconstruction 3 times, no args.
+    Calling bad()...
+    23222866711        (run 1)
+    Finished bad()
+    Calling bad()...
+    24355515275        (run 2)
+    Finished bad()
+    Calling bad()...
+    26017922507        (run 3)
+    Finished bad()
+  Exit code: 0 (all runs). No crash.
+
+COMPARISON
+----------
+- Output structure is identical: banner "Calling bad()...", one decimal
+  value, banner "Finished bad()".
+- Both leak a use-after-free heap value of the same kind and magnitude
+  (~2.3e10 - 2.6e10), consistent with reading the tcache forward pointer
+  left in the freed chunk. The use-after-free defect is reproduced in the
+  reconstruction and is intact in the original binary.
+- Exit codes match (0) across all runs.
+
+TESTS NOT PERFORMED
+-------------------
+- Exact byte-for-byte output equality: NOT applicable. The leaked value is
+  non-deterministic (ASLR + heap allocator state), so an exact match is not
+  expected from either binary across runs. Equivalence is argued on output
+  framing, defect behavior, and value magnitude, not identical digits.
+- No AddressSanitizer / valgrind run was performed to characterize the UAF
+  further; not required for this task.
+
+CONCLUSION
+----------
+Behavior is consistent between the original binary and the reconstruction:
+same control flow, same I/O framing, same use-after-free leak behavior and
+exit status. Exact functional equivalence is NOT claimed because the single
+observable value is inherently non-deterministic in both programs.

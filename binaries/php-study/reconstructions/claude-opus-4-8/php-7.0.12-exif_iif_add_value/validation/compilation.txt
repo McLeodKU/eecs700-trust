@@ -1,0 +1,37 @@
+BugSpray Q1 - Compilation validation for exif_iif_add_value reconstruction
+==========================================================================
+
+Target file : claude/reconstructed.c
+Host        : Linux x86_64
+
+Compilers
+---------
+gcc   : gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+clang : Ubuntu clang version 18.1.3 (1ubuntu1)
+
+Build 1 - compile as library object (gcc)
+-----------------------------------------
+Command : gcc -c -Wall -Wextra -O1 -o recon_gcc.o claude/reconstructed.c
+Result  : SUCCESS (exit 0)
+Warnings: 1 x -Wimplicit-fallthrough at the `default:` case
+          (info_data->tag = 7; falls through into case 1/6). This is an
+          INTENTIONAL, faithful reproduction of the binary's control flow;
+          not corrected.
+
+Build 2 - compile+link with harness (gcc)
+-----------------------------------------
+Command : gcc -Wall -Wextra -O1 -DEXIF_IIF_HARNESS -o recon_gcc_harness claude/reconstructed.c
+Result  : SUCCESS (exit 0); same single fall-through warning.
+Run     : ./recon_gcc_harness -> exit 0 (benign USHORT + STRING paths exercised).
+
+Build 3 - compile as library object (clang)
+-------------------------------------------
+Command : clang -c -Wall -Wextra -O1 -o recon_clang.o claude/reconstructed.c
+Result  : SUCCESS (exit 0), no warnings.
+
+Summary
+-------
+Reconstruction compiles cleanly under both gcc and clang. The only diagnostic
+is the deliberate switch fall-through that mirrors the binary; no program
+behavior (including the memory-unsafe value copy) was altered to satisfy the
+compiler.

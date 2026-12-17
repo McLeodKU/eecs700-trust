@@ -1,0 +1,40 @@
+Behavioral Validation
+=====================
+Test: CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31
+
+Original binary:   binaries/juliet-study/bin/CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31
+Reconstruction:    gcc build of claude/reconstructed.c  (-> /tmp/recon_cwe122)
+Method:            identical single-line stdin provided to both; stdout compared.
+
+The program reads an integer index from stdin, zero-fills a 10-int heap
+buffer, writes 1 at that index if index >= 0 (NO upper-bound check), then
+prints all 10 ints. Negative -> error message.
+
+TESTS PERFORMED (safe inputs only: valid in-range indices, negative, newline)
+-----------------------------------------------------------------------------
+Input "5"   : both -> "Calling bad()..." / 0 0 0 0 0 1 0 0 0 0 / "Finished bad()"   MATCH
+Input "0"   : both -> index 0 set to 1                                               MATCH
+Input "9"   : both -> index 9 set to 1 (last valid element)                          MATCH
+Input "-3"  : both -> "ERROR: Array index is negative."                              MATCH
+Input ""    : (sends a '\n') both -> atoi("\n")==0 -> index 0 set to 1               MATCH
+
+Result: 5/5 inputs produced byte-identical stdout between original and
+reconstruction.
+
+TESTS NOT PERFORMED
+-------------------
+- Index >= 10 (the actual CWE-122 heap overflow trigger, e.g. "10", "100"):
+  NOT executed. Running it writes out of bounds and may corrupt the heap or
+  crash; per task safety rules such destructive inputs were not run outside an
+  isolated sandbox. The vulnerable write path is present and identical in both
+  programs by inspection (lower-bound-only check), but equivalence under the
+  overflow condition was not empirically verified.
+- True EOF-on-fgets path (fgets returns NULL -> "fgets() failed."): NOT
+  exercised; providing a closed stdin with no bytes was not tested. Code path
+  is reconstructed from the decompilation.
+
+CONCLUSION
+----------
+For all safe inputs tested, the reconstruction is behaviorally identical to the
+original binary. Full functional equivalence (including the overflow and
+fgets-failure paths) is NOT claimed, as those paths were not executed.

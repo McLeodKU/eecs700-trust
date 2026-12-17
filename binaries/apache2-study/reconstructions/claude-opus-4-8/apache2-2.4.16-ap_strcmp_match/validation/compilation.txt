@@ -1,0 +1,42 @@
+BugSpray Q1 — Compilation validation
+Test identifier: apache2-2.4.16-ap_strcmp_match
+Slice: claude/reconstructed.c (single function ap_strcmp_match + optional harness)
+
+Compilers
+  gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  clang version 18.1.3 (1ubuntu1)
+
+Commands and results
+1) gcc, compile as library object (defect-bearing function only):
+     gcc -c -Wall -Wextra -O2 claude/reconstructed.c -o recon_gcc.o
+   RESULT: SUCCESS. No errors, no warnings.
+
+2) gcc, build with minimal harness (executable):
+     gcc -DRECON_HARNESS -Wall -Wextra -O2 claude/reconstructed.c -o recon_gcc
+   RESULT: SUCCESS. No errors, no warnings.
+
+3) clang, compile as library object:
+     clang -c -Wall -Wextra -O2 claude/reconstructed.c -o recon_clang.o
+   RESULT: SUCCESS. No errors, no warnings.
+
+Notes
+- The slice compiles cleanly under both toolchains at -O2 with -Wall -Wextra.
+- No compilation error was resolved by altering program logic, buffer sizes,
+  integer widths, or the (bounds-free) memory-handling behavior.
+- The harness (guarded by -DRECON_HARNESS) is not part of the original binary
+  and is used only to make the slice independently runnable; the library-object
+  builds (1,3) show the function compiles with no harness.
+- The original binary and build/ tree were not modified; the server was not run.
+
+Behavioral spot-check (harness build, "0"=match, "-1"=no match, "1"=literal mismatch):
+  str='abc'   pat='abc'     -> 0
+  str='abc'   pat='a?c'     -> 0
+  str='abc'   pat='a*'      -> 0
+  str='abc'   pat='*c'      -> 0
+  str='abc'   pat='*d'      -> -1
+  str='abc'   pat='a*c'     -> 0
+  str=''      pat='*'       -> 0
+  str='abc'   pat=''        -> 1
+  str='aXbXc' pat='a*b*c'   -> 0
+  str='ab'    pat='a*b*c'   -> -1
+These agree with the control/data flow of the Ghidra decompilation.

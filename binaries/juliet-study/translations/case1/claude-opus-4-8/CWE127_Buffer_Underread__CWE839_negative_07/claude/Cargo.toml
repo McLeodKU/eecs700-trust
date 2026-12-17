@@ -1,0 +1,10 @@
+[package]
+name = "cwe127_buffer_underread_cwe839_negative_07"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "cwe127_buffer_underread_cwe839_negative_07"
+path = "src/main.rs"
+
+[dependencies]

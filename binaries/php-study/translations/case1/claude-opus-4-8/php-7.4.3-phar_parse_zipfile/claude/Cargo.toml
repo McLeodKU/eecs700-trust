@@ -1,0 +1,15 @@
+[package]
+name = "phar_parse_zipfile"
+version = "0.1.0"
+edition = "2021"
+description = "BugSpray Q2 Case 1 - faithful Rust port of phar_parse_zipfile (FUN_00112d10) from phar.so (PHP 7.4.3)"
+
+# No external dependencies: the slice is expressed entirely in safe std Rust.
+[dependencies]
+
+[[bin]]
+name = "phar_parse_zipfile"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

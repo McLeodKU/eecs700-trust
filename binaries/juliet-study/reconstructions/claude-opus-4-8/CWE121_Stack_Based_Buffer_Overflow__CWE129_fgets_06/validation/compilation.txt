@@ -1,0 +1,21 @@
+Compilation validation
+=======================
+
+Compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Command:  gcc -O0 -g -Wall -Wextra -o /tmp/recon_fgets06 claude/reconstructed.c
+Result:   SUCCESS (exit code 0)
+
+Errors:   none
+Warnings: 37x [-Wunused-function]
+
+Notes on warnings:
+  All warnings are "defined but not used" for the io.c-style support
+  helpers (printWLine, printShortLine, ... printBytesLine), the
+  decodeHex* helpers, globalReturnsTrue/False/TrueOrFalse, and the 18
+  empty stub functions. These functions exist in the original binary but
+  are not referenced by the exercised code path (only main -> bad ->
+  printLine/printIntLine are reached). They were kept as static functions
+  for structural fidelity rather than removed. Defining the macro
+  RECONSTRUCTION_REFERENCE_UNUSED pulls them into a (never-reached)
+  reference function and silences the warnings. No errors, no behavior
+  change.

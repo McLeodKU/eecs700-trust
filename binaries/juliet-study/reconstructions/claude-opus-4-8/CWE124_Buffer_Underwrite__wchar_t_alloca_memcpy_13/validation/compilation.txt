@@ -1,0 +1,25 @@
+Compilation validation
+=======================
+
+Compiler:        gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Command:         gcc -Wall -Wextra -o /tmp/recon_cwe124 claude/reconstructed.c
+Result:          SUCCESS (exit 0)
+
+Notes
+-----
+- The reconstruction compiles and links cleanly to an executable.
+- Warnings are informational only; none prevented compilation:
+
+  * [-Wunused-function] for the std_testcase io/global helper functions
+    (printIntLine, decodeHexChars, globalReturnsTrue, etc.). These are
+    present in the binary but not reached on the bad-only call path, so the
+    reconstruction defines them (for fidelity) without calling them.
+
+  * [-Wstringop-overflow=] at the memcpy in bad():
+        "writing 400 bytes into a region of size 0 overflows the destination"
+        "at offset -32 into destination object of size 400"
+    This warning is EXPECTED and desirable: it confirms the CWE-124 buffer
+    underwrite was preserved (destination pointer moved 8 wchar_t = 32 bytes
+    before the allocated buffer, then a 100-wchar_t memcpy).
+
+- No changes were made to program behavior to silence warnings.

@@ -1,0 +1,90 @@
+file:     src/CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08.c
+sha256:   84ed0d1e4c3a4b441001ad00fa15d60c1c0913c5966a52dca3fffaf95ae0406f
+date:     2026-11-06T02:50:04+00:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    12
+analyzer: Debian clang version 19.1.7 (3+b1)
+asan cc:  Debian clang version 19.1.7 (3+b1)
+
+== SUMMARY ==
+static:   1 warning(s)
+          src/CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08.c:48:9: warning: Memory copy function overflows the destination buffer [alpha.unix.cstring.OutOfBounds]
+asan:     AddressSanitizer: heap-buffer-overflow (WRITE of size 40)  at __asan_memmove (/tmp/tmp.fsXJ2WG7cI/asan+0xca519) (BuildId: ca1c3be15bf1491873801036455b5efbd64ffc82)
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08.c:48:9: warning: Memory copy function overflows the destination buffer [alpha.unix.cstring.OutOfBounds]
+   48 |         memmove(data, source, 10*sizeof(int));
+      |         ^
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08.c:130:5: note: Calling 'CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08_bad'
+  130 |     CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08_bad();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08.c:39:5: note: Taking true branch
+   39 |     if(staticReturnsTrue())
+      |     ^
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08.c:43:13: note: Assuming 'data' is not equal to NULL
+   43 |         if (data == NULL) {exit(-1);}
+      |             ^~~~~~~~~~~~
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08.c:43:9: note: Taking false branch
+   43 |         if (data == NULL) {exit(-1);}
+      |         ^
+src/CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08.c:48:9: note: Memory copy function overflows the destination buffer
+   48 |         memmove(data, source, 10*sizeof(int));
+      |         ^       ~~~~
+1 warning generated.
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==383==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50200000001a at pc 0x5632d72aa51a bp 0x7fff9c2f9e70 sp 0x7fff9c2f9630
+WRITE of size 40 at 0x50200000001a thread T0
+    #0 0x5632d72aa519 in __asan_memmove (/tmp/tmp.fsXJ2WG7cI/asan+0xca519) (BuildId: ca1c3be15bf1491873801036455b5efbd64ffc82)
+    #1 0x5632d72ed951 in CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08_bad /work/src/CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08.c:48:9
+    #2 0x5632d72ed9e6 in main /work/src/CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08.c:130:5
+    #3 0x7f83fe5d0ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #4 0x7f83fe5d0d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #5 0x5632d720c3c0 in _start (/tmp/tmp.fsXJ2WG7cI/asan+0x2c3c0) (BuildId: ca1c3be15bf1491873801036455b5efbd64ffc82)
+
+0x50200000001a is located 0 bytes after 10-byte region [0x502000000010,0x50200000001a)
+allocated by thread T0 here:
+    #0 0x5632d72ac1f3 in malloc (/tmp/tmp.fsXJ2WG7cI/asan+0xcc1f3) (BuildId: ca1c3be15bf1491873801036455b5efbd64ffc82)
+    #1 0x5632d72ed913 in CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08_bad /work/src/CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08.c:42:23
+    #2 0x5632d72ed9e6 in main /work/src/CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08.c:130:5
+    #3 0x7f83fe5d0ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow (/tmp/tmp.fsXJ2WG7cI/asan+0xca519) (BuildId: ca1c3be15bf1491873801036455b5efbd64ffc82) in __asan_memmove
+Shadow bytes around the buggy address:
+  0x501ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x502000000000: fa fa 00[02]fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==383==ABORTING

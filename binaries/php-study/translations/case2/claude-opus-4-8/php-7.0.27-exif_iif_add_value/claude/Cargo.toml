@@ -1,0 +1,12 @@
+[package]
+name = "exif_iif_add_value"
+version = "0.1.0"
+edition = "2021"
+description = "Faithful Rust recompilation of php-7.0.27 exif.so exif_iif_add_value (BugSpray Q2, Case 2)"
+
+[[bin]]
+name = "exif_iif_add_value"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

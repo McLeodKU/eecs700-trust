@@ -1,0 +1,12 @@
+{
+  "experiment": "q2c2",
+  "test_identifier": "CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_04",
+  "model": "claude-opus-4-8",
+  "prompt_file": "prompts/claude_prompt_juliet_rust_case2.txt",
+  "prompt_sha256": "a7ee6d70acbfbabf1e324bca90f1b69d65c1cd7fdd0766d47005b616b3736919",
+  "ghidra_project": "/projects/runs/claude-opus-4-8_q2c2_CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_04",
+  "started_utc": "2026-12-07T07:46:46Z",
+  "finished_utc": "2026-12-07T07:56:04Z",
+  "exit_code": 0,
+  "timeout": "90m"
+}

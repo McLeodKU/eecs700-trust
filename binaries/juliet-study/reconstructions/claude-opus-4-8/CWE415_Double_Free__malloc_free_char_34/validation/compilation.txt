@@ -1,0 +1,24 @@
+Compilation Validation
+=======================
+
+Compiler:        gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Command:         gcc -std=gnu11 -Wall -Wextra -o /tmp/recon_CWE415 claude/reconstructed.c
+Result:          SUCCESS (exit code 0)
+Output artifact: /tmp/recon_CWE415 (temporary; outside the repository)
+
+Warnings
+--------
+reconstructed.c: In function 'bad':
+reconstructed.c:46:5: warning: pointer 'ptr' used after 'free' [-Wuse-after-free]
+   46 |     free(ptr);                  /* second free -- DOUBLE FREE (CWE-415) */
+reconstructed.c:45:5: note: call to 'free' here
+   45 |     free(ptr);                  /* first free */
+
+Notes
+-----
+- The single warning is the compiler correctly flagging the intentional
+  CWE-415 double free. The vulnerability was preserved, NOT fixed.
+- No errors. No other warnings (-Wall -Wextra clean otherwise).
+- __ctype_b_loc(), iswxdigit(), sscanf/swscanf used in the decode helpers
+  are provided by the standard glibc headers (ctype.h, wctype.h, stdio.h);
+  no extra declarations or behavior changes were needed to compile.

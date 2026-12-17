@@ -1,0 +1,80 @@
+file:     src/CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02.c
+sha256:   8395af9b540ac0a6cc79377117b6dd49fe0a137cc938469d14724f4c97fc4d0d
+date:     2026-11-06T02:50:01+00:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    12
+analyzer: Debian clang version 19.1.7 (3+b1)
+asan cc:  Debian clang version 19.1.7 (3+b1)
+
+== SUMMARY ==
+static:   1 warning(s)
+          src/CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02.c:25:21: warning: Value stored to 'dataGoodBuffer' during its initialization is never read [deadcode.DeadStores]
+asan:     AddressSanitizer: stack-buffer-overflow (WRITE of size 800)  at __asan_memmove (/tmp/tmp.i6GuQIZOLr/asan+0xca509) (BuildId: 943d1088c6db37c45f784895b5691e5777a181b3)
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+src/CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02.c:25:21: warning: Value stored to 'dataGoodBuffer' during its initialization is never read [deadcode.DeadStores]
+   25 |     twoIntsStruct * dataGoodBuffer = (twoIntsStruct *)ALLOCA(100*sizeof(twoIntsStruct));
+      |                     ^~~~~~~~~~~~~~   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02.c:25:21: note: Value stored to 'dataGoodBuffer' during its initialization is never read
+   25 |     twoIntsStruct * dataGoodBuffer = (twoIntsStruct *)ALLOCA(100*sizeof(twoIntsStruct));
+      |                     ^~~~~~~~~~~~~~   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==207==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f0d23600550 at pc 0x56311d2a850a bp 0x7ffc98083950 sp 0x7ffc98083110
+WRITE of size 800 at 0x7f0d23600550 thread T0
+    #0 0x56311d2a8509 in __asan_memmove (/tmp/tmp.i6GuQIZOLr/asan+0xca509) (BuildId: 943d1088c6db37c45f784895b5691e5777a181b3)
+    #1 0x56311d2ebb34 in CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02_bad /work/src/CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02.c:44:9
+    #2 0x56311d2ebbf6 in main /work/src/CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02.c:141:5
+    #3 0x7f0d24eafca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #4 0x7f0d24eafd64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #5 0x56311d20a3b0 in _start (/tmp/tmp.i6GuQIZOLr/asan+0x2c3b0) (BuildId: 943d1088c6db37c45f784895b5691e5777a181b3)
+
+Address 0x7f0d23600550 is located in stack of thread T0 at offset 1360 in frame
+    #0 0x56311d2eb8ef in CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02_bad /work/src/CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02.c:22
+
+  This frame has 3 object(s):
+    [32, 832) 'source' (line 33)
+    [960, 1360) ''
+    [1424, 2224) '' <== Memory access at offset 1360 partially underflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow (/tmp/tmp.i6GuQIZOLr/asan+0xca509) (BuildId: 943d1088c6db37c45f784895b5691e5777a181b3) in __asan_memmove
+Shadow bytes around the buggy address:
+  0x7f0d23600280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f0d23600300: 00 00 00 00 00 00 00 00 f2 f2 f2 f2 f2 f2 f2 f2
+  0x7f0d23600380: f2 f2 f2 f2 f2 f2 f2 f2 00 00 00 00 00 00 00 00
+  0x7f0d23600400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f0d23600480: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x7f0d23600500: 00 00 00 00 00 00 00 00 00 00[f2]f2 f2 f2 f2 f2
+  0x7f0d23600580: f2 f2 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f0d23600600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f0d23600680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f0d23600700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f0d23600780: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==207==ABORTING
