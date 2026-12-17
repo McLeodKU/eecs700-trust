@@ -1,7 +1,7 @@
 # EECS 700 project: binary analysis with Ghidra MCP
 
 This repo reverse-engineers binaries with headless Ghidra driven through
-Claude Code, using [GhidraMCP](https://github.com/bethington/ghidra-mcp)
+Claude Code or Codex, using [GhidraMCP](https://github.com/bethington/ghidra-mcp)
 running in rootless Podman.
 
 ## Contents
@@ -9,19 +9,29 @@ running in rootless Podman.
 | Path | What it is |
 |---|---|
 | `podman-ghidra-mcp.sh` | Builds and runs the Ghidra MCP containers and registers them with Claude Code |
+| `podman-ghidra-mcp-codex.sh` | Same, but registers the MCP server with the Codex CLI |
 | `ghidra-mcp/` | Upstream GhidraMCP source (git submodule), used to build the images |
+| `prompts/` | Prompts given to Claude Code and Codex for each experiment |
+| `binaries/juliet-study/` | Juliet test-suite binaries, reconstructions and results |
+| `binaries/apache2-study/` | Debian Apache httpd 2.4.x binaries, reconstructions and results |
+| `binaries/php-study/` | Apache images paired with same-era PHP, scanned with nuclei |
+| `binaries/mariadb-study/` | Apache images paired with same-era MariaDB, scanned with nuclei |
+| `binaries/collect_lamp_metrics.py` | Collects per-run metrics for the Apache and PHP experiments into one CSV |
+| `binaries/lamp_q2_exec.py`, `binaries/lamp-q2-analyze.sh` | Builds and runs the Apache/PHP Q2 Rust ports (inside the Juliet container) |
 
-Binaries (`binaries/`) and Ghidra project databases (`ghidra-projects/`) are
-not tracked.
+Ghidra project databases (`ghidra-projects/`) and bulk downloads that the
+study scripts re-create (e.g. `binaries/apache2-study/build/`) are not tracked.
+The study folders under `binaries/` are tracked.
 
 ## Setup
 
-Requirements: Podman (rootless), the `claude` CLI, and network access during the build.
+Requirements: Podman (rootless), the `claude` or `codex` CLI, and network access during the build.
 
 ```sh
 git clone --recurse-submodules <this repo>
 cd eecs700-project
-./podman-ghidra-mcp.sh install    # build images, start the pod, register the MCP server
+./podman-ghidra-mcp.sh install         # build images, start the pod, register with Claude Code
+./podman-ghidra-mcp-codex.sh install   # or: register with Codex instead
 ```
 
 If you cloned without `--recurse-submodules`, `ghidra-mcp/` will be empty and
@@ -50,8 +60,17 @@ binaries. It does not start on its own after a reboot; run
 | `./binaries` | `/binaries` (read-only) |
 | `./ghidra-projects` | `/projects` (read-write) |
 
-## Analyzing a binary - Codex
-TODO
+## Prompts
+
+The prompts used for each experiment are in [`prompts/`](prompts/), one per
+agent, target and question:
+
+| Agent | Prompts |
+|---|---|
+| Claude Code | [`prompts/claude_prompt_*.txt`](prompts/) (Juliet, Juliet Rust, Apache, PHP, MariaDB) |
+| Codex | [`prompts/codex_prompt_*.txt`](prompts/) (Juliet, Juliet Rust) |
 
 ## Dataset of vulnerable programs
-TODO - using exploitdb
+
+- **Juliet** (NIST SARD test suite): see [`binaries/juliet-study/`](binaries/juliet-study/README.md)
+- **Apache httpd** (Debian-built 2.4.x binaries with known CVEs): see [`binaries/apache2-study/`](binaries/apache2-study/README.md)
