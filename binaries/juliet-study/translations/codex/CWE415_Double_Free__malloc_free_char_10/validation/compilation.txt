@@ -1,0 +1,5 @@
+Rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+Cargo: cargo 1.100.1 (3acc79c0c 2026-11-05)
+Command: cargo build
+Result: success (exit code 0)
+Warnings: 88 warnings, primarily dead_code and non_snake_case warnings from retaining Ghidra function names; no errors.

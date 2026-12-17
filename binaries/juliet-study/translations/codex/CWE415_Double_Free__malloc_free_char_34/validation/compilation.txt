@@ -1,0 +1,4 @@
+Rust/cargo version: cargo 1.100.1 (3acc79c0c 2026-11-05); rustc 1.100.1 (20ddd0171 2026-11-25)
+Build command: cargo build --manifest-path codex/Cargo.toml
+Status: success (exit code 0).
+Warnings: 43 dead_code warnings for recovered but uncalled helper/scaffolding functions; no errors.

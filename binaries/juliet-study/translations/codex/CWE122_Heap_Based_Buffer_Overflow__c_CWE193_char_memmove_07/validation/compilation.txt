@@ -1,0 +1,15 @@
+Rust/cargo version:
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+Build command:
+cargo build
+Working directory:
+binaries/juliet-study/translations/codex/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07/codex
+
+Result:
+SUCCESS (exit code 0)
+
+Diagnostics:
+The debug build finished successfully. Cargo emitted 87 warnings, primarily dead_code for recovered functions that are not reached from main and non_snake_case for names preserved from Ghidra. No compilation errors occurred.
+

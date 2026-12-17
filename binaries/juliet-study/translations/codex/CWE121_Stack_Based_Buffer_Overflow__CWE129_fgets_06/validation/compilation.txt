@@ -1,0 +1,4 @@
+Rust/cargo version: unavailable; rustc and cargo are not installed on the host PATH.
+Build command: cargo build (from codex/)
+Result: not run; compilation could not be attempted because the Rust toolchain executable is unavailable.
+Errors/warnings: PowerShell reported that rustc and cargo were not recognized commands.
