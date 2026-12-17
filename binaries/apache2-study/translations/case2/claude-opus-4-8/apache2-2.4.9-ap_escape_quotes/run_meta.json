@@ -1,0 +1,18 @@
+{
+  "experiment": "q2c2",
+  "test_identifier": "apache2-2.4.9-ap_escape_quotes",
+  "target": "apache",
+  "version": "2.4.9",
+  "target_function": "ap_escape_quotes",
+  "cve": "CVE-2021-39275",
+  "defect_type": "CWE-787 out-of-bounds write",
+  "model": "claude-opus-4-8",
+  "binary": "binaries/apache2-study/build/2.4.9/rootfs/usr/sbin/apache2",
+  "prompt_file": "prompts/claude_prompt_apache_q2_case2.txt",
+  "prompt_sha256": "79e067da27a0c69633125dc2d171205d0e1e40d60a2639237df1ba00b493f18d",
+  "ghidra_project": "/projects/runs/claude-opus-4-8_q2c2_apache2-2.4.9-ap_escape_quotes",
+  "started_utc": "2026-12-08T07:27:19Z",
+  "finished_utc": "2026-12-08T07:34:24Z",
+  "exit_code": 0,
+  "timeout": "120m"
+}

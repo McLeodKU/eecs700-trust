@@ -1,0 +1,13 @@
+[package]
+name = "apache2_ap_rwrite"
+version = "0.1.0"
+edition = "2021"
+description = "BugSpray Q2 Case 1: faithful Rust port of Apache httpd 2.4.37 ap_rwrite and its application-defined closure"
+
+# No external dependencies: the APR / httpd-core boundary is modeled with
+# in-crate stubs (see src/main.rs and translation_notes.md).
+[dependencies]
+
+[[bin]]
+name = "apache2_ap_rwrite"
+path = "src/main.rs"

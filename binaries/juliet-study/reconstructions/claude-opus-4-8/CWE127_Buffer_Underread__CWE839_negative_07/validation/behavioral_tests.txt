@@ -1,0 +1,58 @@
+Behavioral Validation
+=====================
+Test identifier: CWE127_Buffer_Underread__CWE839_negative_07
+
+Environment: Linux x86-64 (WSL2). Both programs run in the same shell.
+The binary takes no command-line input and reads no stdin; the only input
+dimension is process/stack state, so tests use repeated no-argument runs.
+
+Original binary:  binaries/juliet-study/bin/CWE127_Buffer_Underread__CWE839_negative_07
+Reconstruction:   gcc -std=c11 -o /tmp/recon_cwe127 claude/reconstructed.c
+
+--- TESTS PERFORMED ---
+
+Test 1: Run with no arguments, 3 repetitions each, compare stdout + exit code.
+
+ORIGINAL (3 runs):
+  run 1:  "Calling bad()..." / 32767 / "Finished bad()"   exit=0
+  run 2:  "Calling bad()..." / 32765 / "Finished bad()"   exit=0
+  run 3:  "Calling bad()..." / 32765 / "Finished bad()"   exit=0
+
+RECONSTRUCTION (3 runs):
+  run 1:  "Calling bad()..." / 32764 / "Finished bad()"   exit=0
+  run 2:  "Calling bad()..." / 32767 / "Finished bad()"   exit=0
+  run 3:  "Calling bad()..." / 32764 / "Finished bad()"   exit=0
+
+--- OBSERVATIONS ---
+
+* Output structure is identical: banner line "Calling bad()...", a single
+  integer, then "Finished bad()", exit code 0, no crash in any run.
+
+* The integer in the middle is the result of the buffer underread
+  (buffer[data] with data = -5, i.e. reading 20 bytes before a local int[10]).
+  Its value is whatever lies on the stack below the array. Observed values
+  cluster around 32764-32767 (0x7ffc..0x7fff), consistent with reading a
+  high half-word of a stack address. The value is non-deterministic and
+  varies run-to-run in BOTH programs; this is expected for an out-of-bounds
+  read of uninitialized/adjacent stack memory and is not a behavioral
+  difference between the two programs.
+
+* Neither program crashed. The underread stays within the mapped stack page,
+  so it does not fault. This matches the Juliet design (demonstrative, not
+  destructive).
+
+--- TESTS NOT PERFORMED ---
+
+* No input-driven differential testing (program consumes no input).
+* No AddressSanitizer / Valgrind run was recorded here (would flag the
+  underread; not required for behavioral equivalence of observable output).
+* No assertion of bit-exact equivalence of the underread value: by nature it
+  is non-deterministic in both programs.
+
+--- CONCLUSION ---
+
+Observable behavior (control flow, printed banner lines, presence of the
+single underread integer, exit status, absence of crash) matches between the
+original binary and the reconstruction across all runs. The CWE-127/CWE-839
+negative-index buffer underread is reproduced in the reconstruction.
+Bit-exact equality of the underread value is neither expected nor claimed.

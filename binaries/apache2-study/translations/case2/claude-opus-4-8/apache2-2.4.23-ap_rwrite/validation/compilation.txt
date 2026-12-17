@@ -1,0 +1,34 @@
+BugSpray Q2 Case 2 — Rust compilation validation
+Target: apache2-2.4.23-ap_rwrite
+
+Toolchain (no host cargo; built in pinned container, no network):
+  container image : docker.io/library/rust:latest
+  rustc           : rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo           : cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition         : 2021
+  dependencies    : none (std only)
+
+Build command (debug):
+  podman run --rm --network=none -v "$PWD":/work:Z -w /work \
+    docker.io/library/rust:latest cargo build
+Result: SUCCESS
+  Compiling apache2_2_4_23_ap_rwrite v0.1.0 (/work)
+  Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.11s
+Warnings: none
+
+Build command (release):
+  podman run --rm --network=none -v "$PWD":/work:Z -w /work \
+    docker.io/library/rust:latest cargo build --release
+Result: SUCCESS
+  Finished `release` profile [optimized] target(s) in 0.44s
+Warnings: none
+
+Harness execution (./target/release/apache2_2_4_23_ap_rwrite):
+  ap_rwrite("hello", 5) = 5 ; buffered = 5 bytes
+  ap_rwrite(" world", 6) = 6 ; buffered = 11 bytes
+  ap_rwrite on aborted connection = -1
+  ap_rwrite("", 0) = 0
+  all checks passed
+
+Overall compilation status: PASS (debug + release, zero warnings, harness assertions pass)
+Note: the build target/ directory was removed after validation; no artifacts committed.

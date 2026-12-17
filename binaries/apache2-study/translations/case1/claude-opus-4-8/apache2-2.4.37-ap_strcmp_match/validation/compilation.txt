@@ -1,0 +1,43 @@
+ap_strcmp_match — Rust crate compilation validation
+===================================================
+
+Toolchain: Rust/cargo 1.100.1 (stable), run inside docker.io/library/rust:latest
+  via rootless podman with --network=none (no host cargo; no network access).
+Edition: 2021. External dependencies: none.
+
+Commands (run from claude/):
+  cargo build --offline            # debug
+  cargo build --release --offline  # release
+  cargo test  --offline            # unit tests
+  cargo run   --offline            # demo harness
+
+Result: SUCCESS — debug build, release build, and tests all pass; 0 warnings.
+
+----- captured output -----
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+=== cargo build (debug) ===
+   Compiling ap_strcmp_match v0.1.0 (/work)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.61s
+=== cargo build --release ===
+   Compiling ap_strcmp_match v0.1.0 (/work)
+    Finished `release` profile [optimized] target(s) in 0.34s
+=== cargo test ===
+   Compiling ap_strcmp_match v0.1.0 (/work)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.90s
+     Running unittests src/main.rs (target/debug/build/ap_strcmp_match/efe604a282196c16/out/ap_strcmp_match-efe604a282196c16)
+
+running 2 tests
+test tests::exact_and_wildcards ... ok
+test tests::non_matches ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+=== run demo ===
+ap_strcmp_match("abc", "abc") = 0
+ap_strcmp_match("abc", "a?c") = 0
+ap_strcmp_match("abcdef", "a*f") = 0
+ap_strcmp_match("abc", "abd") = 1
+ap_strcmp_match("abc", "ab") = 1
+ap_strcmp_match("ab", "abc") = -1
+ap_strcmp_match("anything", "*") = 0

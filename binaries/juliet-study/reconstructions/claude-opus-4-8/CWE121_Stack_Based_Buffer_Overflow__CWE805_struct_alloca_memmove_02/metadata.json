@@ -1,0 +1,29 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02",
+  "original_binary_filename": "CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02",
+  "binary_sha256": "5101801f6ccd8dd9f64d7dcf9677772184a9c999d0441a3ae562ee2b4cb10830",
+  "binary_md5": "ce213b2f6fd41c38751ade7dd1999f97",
+  "executable_format": "ELF 64-bit LSB PIE (shared object)",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "0x001010f0",
+  "total_function_count": 92,
+  "application_defined_function_count": 40,
+  "successfully_decompiled_function_count": 40,
+  "failed_decompilation_count": 0,
+  "original_compiler": "GCC (Debian 14.2.0-19) 14.2.0",
+  "original_compiler_flags": "unknown (overflow observed to not trip a stack canary; consistent with -fno-stack-protector)",
+  "ghidra_version": "12.1.3",
+  "claude_model": "claude-opus-4-8",
+  "reconstruction_status": "complete (all 40 application-defined functions reconstructed; 18 are empty do-nothing stubs of unknown original purpose)",
+  "compilation_status": "success (gcc 13.3.0, exit 0, expected -Wstringop-overflow warning on the preserved overflow)",
+  "behavioral_validation_status": "output equivalent to original under matching build flags (-fno-stack-protector); default-flag build segfaults due to the preserved overflow tripping -fstack-protector-strong",
+  "notes": {
+    "stripped": true,
+    "build_id": "4a97663d77d92d811377c6e4af9cfb49aea53a85",
+    "required_library": "libc.so.6",
+    "cwe": ["CWE-121 Stack-based Buffer Overflow", "CWE-805 Buffer Access with Incorrect Length Value"],
+    "ghidra_mcp_project_note": "The Ghidra MCP import_file tool does not accept a project name/location; the requested project naming (claude-opus-4-8_q1_...) could not be set explicitly via MCP. The binary was imported with the container path and standard auto-analysis."
+  }
+}

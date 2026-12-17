@@ -1,0 +1,12 @@
+[package]
+name = "phar_parse_zipfile"
+version = "0.1.0"
+edition = "2021"
+description = "Faithful Rust recompilation of phar.so FUN_00112d10 (phar_parse_zipfile) from PHP 7.4.3, BugSpray Q2 Case 2. No external dependencies."
+
+[[bin]]
+name = "phar_parse_zipfile"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

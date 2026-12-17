@@ -1,0 +1,3 @@
+function_name,address,role,disassembly_status,translation_status
+ap_escape_quotes,0013bef0,target,success,translated
+apr_palloc,00134850,closure,success,modeled_stub

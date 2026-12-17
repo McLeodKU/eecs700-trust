@@ -1,0 +1,32 @@
+Compilation Validation
+======================
+
+Compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Host:     x86-64 GNU/Linux
+
+Primary compile command:
+    gcc -std=c11 -Wall -Wextra -o /tmp/recon_cwe805 claude/reconstructed.c
+
+Result: SUCCESS (exit code 0), compiled with one expected warning.
+
+Relevant diagnostics:
+    claude/reconstructed.c: In function 'bad':
+    claude/reconstructed.c:90:9: warning: 'memmove' writing 800 bytes into a
+        region of size 400 overflows the destination [-Wstringop-overflow=]
+       90 |   memmove(data, source, 100 * sizeof(twoIntsStruct));
+    note: destination object of size 400 allocated by '__builtin_alloca'
+
+Interpretation:
+    The warning is the intended/preserved CWE-121/CWE-805 vulnerability: a
+    100-element (800-byte) source is memmove'd into a 50-element (400-byte)
+    alloca destination. The reconstruction intentionally retains the overflow
+    and was NOT "fixed" to silence the warning.
+
+Secondary diagnostic compile (for behavioral characterization only, not the
+delivered artifact):
+    gcc -std=c11 -fno-stack-protector -o /tmp/recon_nosp claude/reconstructed.c
+    Result: SUCCESS (exit code 0), no warnings besides the above suppressed by
+    omitting -Wextra.
+
+No source or binary files were modified. Program behavior was not altered to
+resolve any compilation error (none occurred).

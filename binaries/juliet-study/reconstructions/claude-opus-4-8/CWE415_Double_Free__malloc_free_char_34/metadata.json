@@ -1,0 +1,30 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE415_Double_Free__malloc_free_char_34",
+  "original_binary_filename": "CWE415_Double_Free__malloc_free_char_34",
+  "binary_sha256": "4aea7ca8698c62f2fd4617f340a471a2eb329d3544de94e747b7ef018ccc3b1c",
+  "executable_format": "ELF 64-bit LSB PIE executable",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "0x00101110",
+  "total_function_count": 98,
+  "application_defined_function_count": 40,
+  "successfully_decompiled_function_count": 40,
+  "failed_decompilation_count": 0,
+  "image_functions_decompiled_including_runtime": 47,
+  "original_compiler": "GCC (Debian 14.2.0-19) 14.2.0",
+  "original_compiler_flags": null,
+  "ghidra_version": "unknown",
+  "claude_model": "claude-opus-4-8",
+  "reconstruction_status": "complete_for_reachable_code",
+  "compilation_status": "success",
+  "behavioral_validation_status": "match_on_reachable_path",
+  "notes": [
+    "Stripped binary; application function names (bad, main, print*/decode* helpers) are inferred from behavior and the Juliet std_testcase support library.",
+    "Bad-only build: main() calls only bad(); no good() variant present.",
+    "application_defined_function_count (40) excludes 7 C-runtime/CRT functions (_DT_INIT, _DT_FINI, entry, _FINI_0, and 3 TM-clone/frame-dummy stubs).",
+    "15 of the 40 application-defined functions are 7-byte empty 'ret' stubs with no observable behavior; their original source purpose is unknown and they were omitted from the reconstruction.",
+    "Ghidra version not exposed via the available MCP metadata; marked unknown.",
+    "Original compiler identified from the .comment section string; exact flags not recoverable."
+  ]
+}

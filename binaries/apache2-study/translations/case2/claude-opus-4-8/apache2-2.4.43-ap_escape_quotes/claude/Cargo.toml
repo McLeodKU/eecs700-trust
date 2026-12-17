@@ -1,0 +1,12 @@
+[package]
+name = "ap_escape_quotes_port"
+version = "0.1.0"
+edition = "2021"
+description = "Direct binary-to-Rust recompilation of Apache httpd 2.4.43 ap_escape_quotes (BugSpray Q2, Case 2)"
+
+[[bin]]
+name = "ap_escape_quotes_port"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

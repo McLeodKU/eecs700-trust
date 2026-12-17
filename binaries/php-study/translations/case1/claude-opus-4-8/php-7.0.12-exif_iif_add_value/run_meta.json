@@ -1,0 +1,19 @@
+{
+  "experiment": "q2c1",
+  "test_identifier": "php-7.0.12-exif_iif_add_value",
+  "target": "php",
+  "version": "2.4.23",
+  "php_version": "7.0.12",
+  "target_function": "exif_iif_add_value",
+  "cve": "CVE-2018-10549",
+  "defect_type": "CWE-125 out-of-bounds read",
+  "model": "claude-opus-4-8",
+  "binary": "binaries/php-study/build/2.4.23/exif.so",
+  "prompt_file": "prompts/claude_prompt_php_q2_case1.txt",
+  "prompt_sha256": "34467d45f1dc34aeec83875abf535ef3f87e2547ca20fc64a108fdcee1a69391",
+  "ghidra_project": "/projects/runs/claude-opus-4-8_q2c1_php-7.0.12-exif_iif_add_value",
+  "started_utc": "2026-12-08T20:26:27Z",
+  "finished_utc": "2026-12-08T20:35:29Z",
+  "exit_code": 0,
+  "timeout": "120m"
+}

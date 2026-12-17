@@ -1,0 +1,43 @@
+BugSpray Q2 Case 2 — compilation validation
+Target: apache2-2.4.16-ap_strcmp_match
+
+Toolchain (docker.io/library/rust:latest, offline --network=none):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+Build commands (run in claude/ inside the container):
+  cargo build              -> SUCCESS  (dev profile, 0 warnings, 0 errors)
+  cargo build --release    -> SUCCESS  (release profile, 0 warnings, 0 errors)
+  cargo test               -> SUCCESS  (4 passed; 0 failed)
+  cargo run --quiet        -> SUCCESS  (demonstration harness)
+
+No external dependencies. Edition 2021. No network access used.
+
+=== cargo build (debug) ===
+   Compiling ap_strcmp_match v0.1.0 (/work)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.89s
+
+=== cargo build --release ===
+   Compiling ap_strcmp_match v0.1.0 (/work)
+    Finished `release` profile [optimized] target(s) in 0.38s
+
+=== cargo test ===
+running 4 tests
+test tests::exact_and_mismatch ... ok
+test tests::question_wildcard ... ok
+test tests::star_wildcard ... ok
+test tests::empty_pattern ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+=== cargo run (recovered semantics demonstration) ===
+ap_strcmp_match("index.html", "*.html") = 0
+ap_strcmp_match("index.html", "*.css") = -1
+ap_strcmp_match("abc", "a?c") = 0
+ap_strcmp_match("abc", "abc") = 0
+ap_strcmp_match("abc", "ab") = 1
+ap_strcmp_match("a", "*") = 0
+ap_strcmp_match("", "*") = 0
+ap_strcmp_match("", "") = 0
+ap_strcmp_match("foobar", "foo*bar") = 0
+
+Build status: SUCCESS

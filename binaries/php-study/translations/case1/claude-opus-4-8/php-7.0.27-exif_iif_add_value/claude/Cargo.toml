@@ -1,0 +1,12 @@
+[package]
+name = "exif_iif_add_value"
+version = "0.1.0"
+edition = "2021"
+description = "Faithful Rust port of PHP 7.0.27 exif extension exif_iif_add_value (FUN_00106520) and its minimal closure, from Ghidra decompilation of exif.so (BugSpray Q2, Case 1)."
+
+[[bin]]
+name = "exif_iif_add_value"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

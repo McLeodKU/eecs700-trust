@@ -1,0 +1,12 @@
+[package]
+name = "exif_iif_add_value"
+version = "0.1.0"
+edition = "2021"
+description = "BugSpray Q2 Case 1: Rust port of PHP 7.0.12 exif.so exif_iif_add_value (FUN_00105df0) and its closure"
+
+[[bin]]
+name = "exif_iif_add_value"
+path = "src/main.rs"
+
+[dependencies]
+# None. Pure std, no external crates.

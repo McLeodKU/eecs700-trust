@@ -1,0 +1,33 @@
+BugSpray Q2 (Apache, Case 1) — Rust compilation validation
+Test identifier: apache2-2.4.16-ap_rwrite
+
+Toolchain (no host cargo; built in an isolated, offline container):
+  Image:  docker.io/library/rust:latest
+  rustc:  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo:  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition: 2021
+  dependencies: none
+
+Build command (run from claude/, network disabled):
+  podman run --rm --network=none -v "$PWD":/work:Z -w /work \
+      docker.io/library/rust:latest \
+      sh -c 'cargo build && cargo build --release && cargo test'
+
+Result: SUCCESS
+
+  cargo build            -> Finished `dev` profile [unoptimized + debuginfo]
+  cargo build --release  -> Finished `release` profile [optimized]
+  cargo test             -> 4 passed; 0 failed; 0 ignored
+
+Warnings: none.
+
+Test summary:
+  tests::normal_write_returns_nbyte ................ ok
+  tests::aborted_returns_error ..................... ok
+  tests::zero_length_is_success_and_returns_nbyte .. ok
+  tests::negative_nbyte_is_neutralized_by_bounds_check (should panic) ... ok
+
+Note: the final `#[should_panic]` test confirms that a negative `nbyte`
+(sign-extended to a huge apr_size_t, the original over-read trigger) is turned
+into a bounds-checked panic in safe Rust rather than an out-of-bounds read.
+The target/ build directory produced in the container was removed after the run.

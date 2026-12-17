@@ -1,0 +1,9 @@
+function_name,address,role,decompilation_status,translation_status
+exif_iif_add_value (FUN_00106520),0x00106520,target,success,translated
+exif_strnlen (FUN_00105630),0x00105630,closure,success,translated
+php_ifd_get32 (FUN_00105670),0x00105670,closure,success,translated
+_safe_erealloc,EXTERNAL,closure,not_decompiled_extern,modeled (Vec growth)
+_safe_emalloc,EXTERNAL,closure,not_decompiled_extern,modeled (Vec alloc)
+_estrdup,EXTERNAL,closure,not_decompiled_extern,modeled (String)
+_estrndup,EXTERNAL,closure,not_decompiled_extern,modeled (Vec slice copy)
+strlen,EXTERNAL,closure,not_decompiled_extern,modeled (c_strlen)

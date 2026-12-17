@@ -1,0 +1,11 @@
+function_name,address,role,decompilation_status,translation_status
+ap_rwrite,0x00142a80,target,success,translated
+FUN_00140d00,0x00140d00,closure,success,translated
+FUN_00140c60,0x00140c60,closure,success,translated
+ap_pass_brigade,0x0013ee70,closure,success,stubbed
+ap_add_output_filter,0x0013ec60,closure,success,stubbed
+apr_brigade_create,EXTERNAL:0x00000184,closure,failed_external_no_body,modeled
+apr_brigade_write,EXTERNAL:0x0000026a,closure,failed_external_no_body,modeled
+apr_bucket_transient_create,EXTERNAL:0x00000088,closure,failed_external_no_body,modeled
+apr_brigade_cleanup,EXTERNAL:0x00000251,closure,failed_external_no_body,modeled
+apr_palloc,EXTERNAL:0x00000143,closure,failed_external_no_body,modeled

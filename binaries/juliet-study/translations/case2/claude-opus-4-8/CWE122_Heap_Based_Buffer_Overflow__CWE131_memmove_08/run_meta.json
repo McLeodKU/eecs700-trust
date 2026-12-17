@@ -1,0 +1,12 @@
+{
+  "experiment": "q2c2",
+  "test_identifier": "CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08",
+  "model": "claude-opus-4-8",
+  "prompt_file": "prompts/claude_prompt_juliet_rust_case2.txt",
+  "prompt_sha256": "bf223df774c8c5cf6ae7a88c830ca56d8fb3bb6c81c0ae9f0e23850378ae1752",
+  "ghidra_project": "/projects/runs/claude-opus-4-8_q2c2_CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08",
+  "started_utc": "2026-12-07T08:07:50Z",
+  "finished_utc": "2026-12-07T08:18:55Z",
+  "exit_code": 0,
+  "timeout": "90m"
+}

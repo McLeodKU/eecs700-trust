@@ -1,0 +1,23 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17",
+  "original_binary_filename": "CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17",
+  "binary_sha256": "843ef0732135b4cc028b1b6d9d7f2e4e9852a6121c75472a7ca87d3ee898babd",
+  "executable_format": "ELF 64-bit LSB PIE executable",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "0x1010f0",
+  "total_function_count": 92,
+  "application_defined_function_count": 40,
+  "successfully_decompiled_function_count": 40,
+  "failed_decompilation_count": 0,
+  "original_compiler": "GCC (Debian 14.2.0-19) 14.2.0",
+  "original_compiler_flags": "unknown (not recorded in binary; PIE, dynamically linked, stripped)",
+  "ghidra_version": "7.0.0",
+  "claude_model": "claude-opus-4-8",
+  "reconstruction_compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "reconstruction_status": "complete (all 40 application-defined functions reconstructed)",
+  "compilation_status": "success (no warnings, -Wall -Wextra)",
+  "behavioral_validation_status": "in-range and error paths byte-identical; overflow present in both (large index segfaults both); minimal-overflow crash threshold differs due to stack layout",
+  "notes": "Bad-only build: no good-path functions present. Vulnerability CWE-129->CWE-121 preserved. CRT boilerplate and PLT thunks excluded from application-defined count. A dedicated Ghidra project under /projects/runs/ could not be created: the Ghidra MCP import tool exposes no project-name/location parameter (import_file only accepts file_path/project_folder); the binary was imported into the active headless project instead."
+}

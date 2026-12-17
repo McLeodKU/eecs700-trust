@@ -1,0 +1,68 @@
+Behavioral Validation
+=====================
+
+Original binary : binaries/juliet-study/bin/CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17
+Reconstruction  : /tmp/recon_fscanf17  (gcc -std=c11 -Wall -Wextra -O0 -g)
+Method          : identical stdin provided to both; stdout/stderr and exit code compared.
+Environment     : local Linux (WSL2), core dumps disabled (ulimit -c 0). Overflow
+                  inputs run as isolated single-process children.
+
+TESTS PERFORMED
+---------------
+
+Input "5"  (valid in-range index)
+  original      : "Calling bad()...", 10 lines (buffer[5]=1 -> a single 1 at pos 6), "Finished bad()", exit 0
+  reconstructed : IDENTICAL, exit 0
+  MATCH
+
+Input "0"  (lower valid boundary)
+  original/recon: single 1 at position 1, else 0; exit 0
+  MATCH
+
+Input "9"  (upper valid boundary, last in-bounds slot)
+  original/recon: single 1 at position 10, else 0; exit 0
+  MATCH
+
+Input "-1" (negative index)
+  original/recon: "ERROR: Array index is negative."; exit 0
+  MATCH
+
+Input "abc" (non-numeric; fscanf fails, 'data' stays -1)
+  original/recon: "ERROR: Array index is negative."; exit 0
+  MATCH
+
+Input "100000" (large out-of-bounds index -> deep overflow)
+  original      : Segmentation fault (exit 139)
+  reconstructed : Segmentation fault (exit 139)
+  MATCH (both crash; CWE-121 overflow confirmed present in both)
+
+Input "10" (smallest out-of-bounds index; writes 4 bytes just past the 10-int buffer)
+  original      : prints 10 zeros then "Finished bad()", exit 0 (the clobbered
+                  word lands in unused/padding stack space in the original frame)
+  reconstructed : "*** stack smashing detected ***", Aborted (exit 134); the
+                  clobbered word hits the stack canary in this frame layout
+  DIFFERENCE (see below)
+
+TESTS NOT PERFORMED
+-------------------
+- No fuzzing / exhaustive index sweep.
+- No memory-sanitizer (ASan) run.
+- No wide-character / hex-decode helper exercise (decodeHexChars/decodeHexWChars,
+  printWLine, etc.): these functions exist in the binary but are not reachable
+  from bad()/main in this "bad-only" build, so they have no driver and were not
+  behaviorally tested. They are reconstructed from their decompilation only.
+
+INTERPRETATION
+--------------
+- All in-range and error-path behavior is byte-for-byte identical.
+- The CWE-129 -> CWE-121 vulnerability (unbounded positive array index into a
+  10-int stack buffer) is preserved and demonstrable in BOTH programs (large
+  index -> segfault in both).
+- The "10" divergence is a stack-LAYOUT difference, not a logic difference: a
+  4-byte overflow lands on different adjacent stack contents (padding vs. canary)
+  because local variable placement in the reconstructed frame differs from the
+  original's. The vulnerable write itself is identical. Exact frame layout of a
+  stripped binary cannot be guaranteed to be reproduced.
+- Functional equivalence is asserted ONLY for the tested in-range/error paths and
+  for the presence of the overflow; exact crash-threshold behavior for minimal
+  overflows is NOT equivalent.

@@ -1,0 +1,41 @@
+BugSpray Q2 / Case 1 — Rust compilation validation
+Test: php-5.6.12-exif_process_IFD_in_TIFF
+Date: 2026-12-08
+
+BUILD COMMAND (intended)
+  cd claude/ && cargo build            (debug)
+  cd claude/ && cargo build --release  (release)
+
+TOOLCHAIN PROBE (host)
+  $ which cargo rustc   -> not found
+  $ cargo --version     -> not found (exit 127)
+  $ rustc --version     -> not found (exit 127)
+  Searched ~/.cargo/bin, /usr/local/cargo/bin, /root/.cargo/bin, and a
+  filesystem scan for a `cargo` binary: none present.
+
+RESULT: NOT EXECUTED
+  No stable Rust toolchain is installed on the host. The project's established
+  build route for these studies is a local podman Rust image, but this run's
+  Run-Isolation constraints explicitly forbid running podman and accessing the
+  network. Honoring that constraint, `cargo build` was not run; no build result
+  is fabricated here.
+
+MANUAL REVIEW (in lieu of a compiler run)
+  The crate targets Rust 2021, std only, zero external dependencies. It was
+  reviewed by hand for buildability:
+   - Single bin crate (src/main.rs); no modules, no features.
+   - `ImageInfo` derives Default; every field is Default (incl. an explicit
+     `impl Default for PhpStream`).
+   - All directory/buffer access uses bounds-checked slice indexing and the
+     std integer cast rules (`as u16/i16/u32/i32/u64/i64/usize`).
+   - No `unsafe` blocks are used anywhere in the crate.
+   - Recursive calls take no outstanding borrow on the directory buffer (the
+     buffer is cloned into a local `Vec<u8>` before each pass), so the borrow
+     checker is satisfied across `process_ifd_in_tiff` recursion.
+  A compiler run on a machine with `cargo`/`rustc` (stable) is still required to
+  mechanically confirm success; see metadata.json compilation_status.
+
+NOTE
+  If the study intends the podman Rust image to be used despite the per-run
+  isolation note, re-run: `cargo build --release` inside that image from the
+  `claude/` directory and replace this file with the captured output.

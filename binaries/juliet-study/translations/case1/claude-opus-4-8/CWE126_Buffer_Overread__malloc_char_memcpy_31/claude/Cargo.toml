@@ -1,0 +1,14 @@
+[package]
+name = "cwe126_buffer_overread_malloc_char_memcpy_31"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "cwe126_buffer_overread_malloc_char_memcpy_31"
+path = "src/main.rs"
+
+[dependencies]
+# No external dependencies: faithful port uses only std.
+
+[profile.release]
+opt-level = 3

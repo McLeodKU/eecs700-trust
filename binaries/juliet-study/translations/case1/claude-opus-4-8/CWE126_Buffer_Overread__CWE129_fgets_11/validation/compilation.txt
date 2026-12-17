@@ -1,0 +1,30 @@
+BugSpray Q2 (Case 1) - Rust compilation validation
+Test: CWE126_Buffer_Overread__CWE129_fgets_11
+
+Toolchain (run inside localhost/juliet-study:latest container; host has no Rust):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+  edition = 2021, no external dependencies
+
+Build commands (from claude/, CARGO_HOME=/tmp/cargo):
+  cargo build            -> SUCCESS
+  cargo build --release  -> SUCCESS
+
+Output:
+  Compiling cwe126_buffer_overread_cwe129_fgets_11 v0.1.0 (/work)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.87s
+  Compiling cwe126_buffer_overread_cwe129_fgets_11 v0.1.0 (/work)
+    Finished `release` profile [optimized] target(s) in 1.42s
+
+Warnings: none. (Unreachable io.c helpers are covered by #![allow(dead_code)].)
+
+COMPILATION STATUS: SUCCESS (debug and release)
+
+Behavioral spot-check vs. original binary (same stdin):
+  input "5"   : both print "0"                               (identical)
+  input "-3"  : both print "ERROR: Array index is negative"  (identical)
+  input "100" : original prints "0" and exits 0 (out-of-bounds read of
+                adjacent stack);
+                Rust panics "index out of bounds: the len is 10 but the
+                index is 100" and exits 101 (defect neutralized by the
+                safe-indexing bounds check).

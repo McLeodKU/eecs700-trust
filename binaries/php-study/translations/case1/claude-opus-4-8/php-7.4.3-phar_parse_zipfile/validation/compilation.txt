@@ -1,0 +1,47 @@
+BugSpray Q2 (PHP, Case 1) - Rust compilation validation
+Target: phar_parse_zipfile (FUN_00112d10) from phar.so (PHP 7.4.3)
+Crate : claude/  (edition 2021, no external dependencies)
+
+========================================================================
+BUILD COMMAND (to reproduce)
+========================================================================
+    cd claude/
+    cargo build            # debug
+    cargo build --release  # release
+    cargo test             # runs the two harness unit tests
+
+========================================================================
+BUILD RESULT: NOT EXECUTED IN THIS ENVIRONMENT
+========================================================================
+The crate could NOT be compiled inside this run because:
+
+  1. No Rust toolchain is installed on the host:
+         $ cargo --version   ->  command not found (exit 127)
+         $ rustc --version   ->  not found
+       No toolchain was found under ~/.cargo/bin, /usr/local/cargo/bin,
+       /usr/bin, /snap/bin, or any other searched location.
+
+  2. This case's RUN ISOLATION constraints explicitly state
+     "Do not run podman or access the network." The project's normal
+     Rust build path (a local podman Rust image, since there is no host
+     cargo) and any network fetch of a toolchain are therefore both
+     disallowed for this run.
+
+Consequently the compiler was not invoked. Rust/cargo version: UNKNOWN
+(no toolchain available). No actual compiler errors or warnings can be
+reported, because no compiler was run. This is recorded as an
+environmental limitation, not as a build success or failure.
+
+========================================================================
+STATIC REVIEW (in lieu of an executed build)
+========================================================================
+The crate was written to compile on a stable Rust 2021 toolchain with no
+external dependencies (std only: HashMap/HashSet, Vec, slices). The whole
+slice is expressible in SAFE Rust; it contains NO `unsafe` blocks. A manual
+review covered: module/item visibility, trait-object reborrows at call
+sites, bounds-checked slice indexing, integer casts/widths, the derived
+Default/Debug/Clone impls, and the Metadata enum's #[default] unit variant.
+No type or borrow error was identified by inspection, but this is NOT a
+substitute for an executed `cargo build`; the user should run the command
+above in an environment with a Rust toolchain (or with podman permitted) to
+obtain the authoritative result.

@@ -1,0 +1,27 @@
+BugSpray Q2 Case 2 — compilation validation
+Target: apache2-2.4.37-ap_rwrite
+Build environment: podman image docker.io/library/rust:1-slim (no host cargo), --network=none
+Build commands: cargo build ; cargo build --release ; cargo test
+Result: SUCCESS (debug + release compile; 4/4 tests pass; 0 warnings)
+
+===== Full output =====
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+--- cargo build ---
+   Compiling ap_rwrite_port v0.1.0 (/work)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.57s
+--- cargo build --release ---
+   Compiling ap_rwrite_port v0.1.0 (/work)
+    Finished `release` profile [optimized] target(s) in 0.35s
+--- cargo test ---
+   Compiling ap_rwrite_port v0.1.0 (/work)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.11s
+     Running unittests src/main.rs (target/debug/build/ap_rwrite_port/863f07941b7721cf/out/ap_rwrite_port-863f07941b7721cf)
+
+running 4 tests
+test tests::zero_length_is_noop_success ... ok
+test tests::aborted_returns_minus_one ... ok
+test tests::writes_bytes_and_returns_count ... ok
+test tests::negative_length_is_neutralized_by_bounds_check - should panic ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

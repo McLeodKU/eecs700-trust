@@ -1,0 +1,30 @@
+BugSpray Q2 (Case 2) - Rust compilation validation
+Test: CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07
+
+Toolchain (no host toolchain available; built in docker.io/library/rust:latest via podman):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition: 2021, no external dependencies.
+
+Build command (run from claude/):
+  cargo build            (debug)
+  cargo build --release  (release)
+
+Result: SUCCESS (both profiles)
+  Compiling cwe122_cwe193_char_memmove_07 v0.1.0 (/work)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.25s
+    Finished `release` profile [optimized] target(s) in 0.46s
+
+Warnings: none.
+
+Runtime (debug binary), demonstrating defect neutralization:
+  $ ./target/debug/cwe122_cwe193_char_memmove_07; echo EXIT=$?
+  Calling bad()...
+  thread 'main' panicked at src/main.rs:112:9:
+  range end index 11 out of range for slice of length 10
+  EXIT=101
+
+The 11-byte copy into the 10-byte heap buffer (strlen(source)+1 == 11) triggers a
+safe-Rust bounds-check panic instead of the heap overflow present in the original
+binary. No source files or the original binary were modified; program logic was not
+altered to force compilation.

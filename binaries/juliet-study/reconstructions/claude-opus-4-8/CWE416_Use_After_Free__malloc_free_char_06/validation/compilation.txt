@@ -1,0 +1,19 @@
+Compilation validation
+=======================
+
+Compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Command:  gcc -Wall -Wextra -o /tmp/recon_cwe416 claude/reconstructed.c
+Result:   SUCCESS (exit code 0)
+
+Warnings (expected / intentional):
+  claude/reconstructed.c:78: warning: 'printWLine' defined but not used
+      [-Wunused-function]
+      -> helper included for completeness; not reached in this bad-only build.
+
+  claude/reconstructed.c:45: warning: pointer 'data' used after 'free'
+      [-Wuse-after-free]
+      -> This is the CWE-416 vulnerability, intentionally preserved. The
+         compiler diagnostic confirms the use-after-free is present in the
+         reconstruction, matching the original binary's bad() behavior.
+
+No errors. No program behavior was altered to satisfy the compiler.

@@ -1,0 +1,11 @@
+function_name,address,role,decompilation_status,translation_status
+ap_rwrite,0x0013f9e0,target,success,translated
+FUN_0013e230,0x0013e230,closure,success,translated
+FUN_0013e190,0x0013e190,closure,success,translated
+apr_brigade_create,0x00131f90,closure,not_decompiled_library_api,modeled
+apr_brigade_write,0x00132300,closure,not_decompiled_library_api,modeled
+apr_brigade_cleanup,0x00132280,closure,not_decompiled_library_api,modeled
+apr_bucket_transient_create,0x00131ae0,closure,not_decompiled_library_api,modeled
+ap_pass_brigade,0x0013c390,closure,not_decompiled_library_api,modeled
+apr_palloc,0x00131e20,closure,not_decompiled_library_api,modeled
+ap_add_output_filter,0x0013c180,closure,not_decompiled_library_api,modeled

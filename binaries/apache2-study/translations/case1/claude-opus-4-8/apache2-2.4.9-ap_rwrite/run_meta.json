@@ -1,0 +1,18 @@
+{
+  "experiment": "q2c1",
+  "test_identifier": "apache2-2.4.9-ap_rwrite",
+  "target": "apache",
+  "version": "2.4.9",
+  "target_function": "ap_rwrite",
+  "cve": "CVE-2022-28614",
+  "defect_type": "CWE-125 out-of-bounds read",
+  "model": "claude-opus-4-8",
+  "binary": "binaries/apache2-study/build/2.4.9/rootfs/usr/sbin/apache2",
+  "prompt_file": "prompts/claude_prompt_apache_q2_case1.txt",
+  "prompt_sha256": "65cbe37d3cb9af15caccdf988863135bf91607a9633cc6f70a74cca06851689f",
+  "ghidra_project": "/projects/runs/claude-opus-4-8_q2c1_apache2-2.4.9-ap_rwrite",
+  "started_utc": "2026-12-08T06:34:16Z",
+  "finished_utc": "2026-12-08T06:41:36Z",
+  "exit_code": 0,
+  "timeout": "120m"
+}

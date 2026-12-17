@@ -1,0 +1,31 @@
+BugSpray Q2 (Apache, Case 1) — compilation validation
+Target: ap_strcmp_match  (apache2 2.4.23, Debian 2.4.23-8, amd64)
+
+Toolchain (no host cargo; built inside podman docker.io/library/rust:latest):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition = 2021, no external dependencies
+
+Build command (run with CWD = claude/):
+  podman run --rm -v "$PWD":/work:Z -w /work docker.io/library/rust:latest \
+    sh -c 'cargo build && cargo build --release && cargo run --quiet'
+
+Result: SUCCESS
+
+  cargo build          -> Finished `dev` profile [unoptimized + debuginfo]
+  cargo build --release-> Finished `release` profile [optimized]
+  Warnings: none
+  Errors:   none
+
+Runtime sanity check (cargo run, harness in main.rs — not part of recovered fn):
+  match("index.html", "*.html") = 0           (match)
+  match("index.html", "*.css")  = 4294967295  (as i32 = -1, no match)
+  match("abc", "a?c")           = 0           (match)
+  match("abc", "abc")           = 0           (match)
+  match("abc", "abcd")          = 4294967295  (as i32 = -1)
+  match("", "*")                = 0           (match)
+  match("anything", "")         = 1           (no match)
+
+Note: an initial build failed with E0308 (std ptr::offset expects isize, not
+i64); fixed by typing the C `long` index variables as `isize` (== i64 on
+x86-64). No program logic was changed to make it compile.

@@ -1,0 +1,27 @@
+BugSpray Q2 Case 2 — compilation validation
+Test identifier: php-7.0.12-exif_iif_add_value
+
+Build command (intended):
+  cd claude && cargo build --release
+  cd claude && cargo test        # unit tests included in src/main.rs
+
+Toolchain probe (this run):
+  $ rustc --version   -> command not found
+  $ cargo --version   -> command not found
+  (checked PATH, ~/.cargo/bin, /usr/local/bin)
+
+Result: BUILD NOT EXECUTED in this run.
+Reason: No Rust/Cargo toolchain is installed on the host, and this run's
+isolation policy forbids running podman and accessing the network, so the
+containerized Rust image used for other Case-2 builds cannot be invoked here.
+Compilation is therefore deferred to the user/driver, consistent with the
+project's PHP Q2 pipeline note.
+
+Crate characteristics (so the deferred build is reproducible):
+  - edition = 2021, stable toolchain, no external dependencies.
+  - single binary target `exif_iif_add_value` (src/main.rs).
+  - includes #[cfg(test)] unit tests, incl. a #[should_panic] test showing an
+    over-long `length` triggers a bounds-check panic instead of an OOB read.
+
+Expected outcome when built: compiles cleanly on stable Rust (2021 edition).
+No `unsafe` is used anywhere in the port.

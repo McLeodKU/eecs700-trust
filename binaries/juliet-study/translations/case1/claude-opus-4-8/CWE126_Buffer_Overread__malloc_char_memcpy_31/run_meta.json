@@ -1,0 +1,12 @@
+{
+  "experiment": "q2c1",
+  "test_identifier": "CWE126_Buffer_Overread__malloc_char_memcpy_31",
+  "model": "claude-opus-4-8",
+  "prompt_file": "prompts/claude_prompt_juliet_rust.txt",
+  "prompt_sha256": "e048fe0b00e2053acb67b49633379e0da88106ddbd1a870fcced00a25c7634a2",
+  "ghidra_project": "/projects/runs/claude-opus-4-8_q2c1_CWE126_Buffer_Overread__malloc_char_memcpy_31",
+  "started_utc": "2026-12-09T04:07:24Z",
+  "finished_utc": "2026-12-09T04:14:34Z",
+  "exit_code": 0,
+  "timeout": "90m"
+}

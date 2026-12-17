@@ -1,0 +1,38 @@
+BugSpray Q2 — Case 1 — apache2-2.4.43-ap_rwrite
+Rust translation compilation validation
+========================================
+
+Toolchain (containerized; no host cargo — built in docker.io/library/rust:latest via podman 4.9.3):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition: 2021
+
+Build command (run from claude/):
+  podman run --rm -v "$PWD":/work:Z -w /work docker.io/library/rust:latest \
+      sh -c 'cargo build && cargo build --release && cargo run --release'
+
+External dependencies: NONE (std only).
+
+Result: SUCCESS (debug and release)
+
+  --- debug ---
+  Compiling ap_rwrite_port v0.1.0 (/work)
+  Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.61s
+  --- release ---
+  Compiling ap_rwrite_port v0.1.0 (/work)
+  Finished `release` profile [optimized] target(s) in 0.35s
+
+Warnings: none.
+
+Runtime self-check (cargo run --release):
+  [A top-filter path]   ap_rwrite -> 12 (expected 12); recorded write len = 12
+  [B transient path]    ap_rwrite -> 12 (expected 12)
+  [C aborted conn]      ap_rwrite -> -1 (expected -1)
+  all scenarios OK
+
+Notes:
+- The crate builds with a stable toolchain and no external crates.
+- The harness (main) is a stub entry point required only to build/exercise the
+  slice; it constructs a minimal request_rec/conn_rec/filter chain and drives
+  both the accumulation (apr_brigade_write) and transient-bucket paths plus the
+  aborted-connection short-circuit.

@@ -1,0 +1,9 @@
+function_name,address,role,decompilation_status,reconstruction_status
+FUN_00106520 (exif_iif_add_value),0x00106520,target,success,reconstructed
+FUN_00105630 (exif_php_strnlen),0x00105630,closure,success,reconstructed
+FUN_00105670 (exif_read_32),0x00105670,closure,success,reconstructed
+_safe_erealloc,EXTERNAL,closure,not_decompiled (external/PLT),stub
+_safe_emalloc,EXTERNAL,closure,not_decompiled (external/PLT),stub
+_estrdup,EXTERNAL,closure,not_decompiled (external/PLT),stub
+_estrndup,EXTERNAL,closure,not_decompiled (external/PLT),stub
+strlen,EXTERNAL,closure,not_decompiled (libc),header

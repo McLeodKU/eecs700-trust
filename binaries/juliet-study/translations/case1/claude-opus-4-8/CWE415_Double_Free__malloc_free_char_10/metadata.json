@@ -1,0 +1,29 @@
+{
+  "experiment_name": "BugSpray",
+  "experiment_phase": "Q2 Rust translation (Case 1)",
+  "test_identifier": "CWE415_Double_Free__malloc_free_char_10",
+  "original_binary_filename": "CWE415_Double_Free__malloc_free_char_10",
+  "binary_sha256": "e8c2d1c06f9e09798796ad72f6822ed82afb379b27f0192ea2eb61cbe9149acf",
+  "executable_format": "ELF 64-bit (PIE)",
+  "architecture": "x86-64 (x86:LE:64)",
+  "endianness": "little",
+  "entry_point": "0x00101110",
+  "total_function_count": 98,
+  "application_defined_function_count": 40,
+  "successfully_decompiled_function_count": 40,
+  "failed_decompilation_count": 0,
+  "original_compiler": "gcc (Debian trixie)",
+  "original_compiler_flags": "-O0 -U_FORTIFY_SOURCE -fno-stack-protector -w -DINCLUDEMAIN -DOMITGOOD, symbols stripped",
+  "ghidra_version": "7.0.0",
+  "rust_toolchain": "rustc 1.85.1 / cargo 1.85.1 (Debian trixie, in localhost/juliet-study container)",
+  "claude_model": "claude-opus-4-8",
+  "translation_status": "complete (40/40 application-defined functions translated)",
+  "compilation_status": "success (cargo build debug + release, no warnings)",
+  "memory_safety_defect_neutralized": "yes",
+  "memory_safety_defect_justification": "The CWE-415 double free is neutralized by Rust ownership: the first free moves the Vec out (Option::take), so the second free is a no-op; the dangling-pointer state cannot exist in safe Rust and no unsafe is used.",
+  "notes": {
+    "defect": "CWE-415 double free: bad() frees a malloc(100) buffer twice under an always-true global guard (DAT_00104078 == 1).",
+    "behavioral_difference": "Native binary aborts (SIGABRT) after printing 'Calling bad()...'; Rust port prints 'Calling bad()...' and 'Finished bad()' and exits 0.",
+    "ghidra_project_note": "The Ghidra MCP import_file tool does not accept a project name/location; the binary was imported into the active headless project rather than a newly named '/projects/runs/claude-opus-4-8_q2c1_...' project. No dedicated create-project MCP tool was available."
+  }
+}

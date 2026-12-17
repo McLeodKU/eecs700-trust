@@ -1,0 +1,101 @@
+file:     /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c
+sha256:   2b2c641e2ff0a6d3264fa4385567e074c7d2f3402c5ac0a162af6becde7900ab
+date:     2026-12-09T20:41:58-06:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    12
+analyzer: Ubuntu clang version 18.1.3 (1ubuntu1)
+asan cc:  Ubuntu clang version 18.1.3 (1ubuntu1)
+
+== SUMMARY ==
+static:   2 warning(s)
+          /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:32:12: warning: Value stored to 'dataGoodBuffer' during its initialization is never read [deadcode.DeadStores]
+          /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:48:21: warning: Array access (from variable 'data') results in an undefined pointer dereference [core.NullDereference]
+asan:     AddressSanitizer: stack-buffer-overflow (WRITE of size 1)  at CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13_bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:48:21
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:32:12: warning: Value stored to 'dataGoodBuffer' during its initialization is never read [deadcode.DeadStores]
+   32 |     char * dataGoodBuffer = (char *)ALLOCA((10+1)*sizeof(char));
+      |            ^~~~~~~~~~~~~~   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:32:12: note: Value stored to 'dataGoodBuffer' during its initialization is never read
+   32 |     char * dataGoodBuffer = (char *)ALLOCA((10+1)*sizeof(char));
+      |            ^~~~~~~~~~~~~~   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:48:21: warning: Array access (from variable 'data') results in an undefined pointer dereference [core.NullDereference]
+   48 |             data[i] = source[i];
+      |                     ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:144:5: note: Calling 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13_bad'
+  144 |     CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13_bad();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:30:5: note: 'data' declared without an initial value
+   30 |     char * data;
+      |     ^~~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:33:8: note: Assuming 'GLOBAL_CONST_FIVE' is not equal to 5
+   33 |     if(GLOBAL_CONST_FIVE==5)
+      |        ^~~~~~~~~~~~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:33:5: note: Taking false branch
+   33 |     if(GLOBAL_CONST_FIVE==5)
+      |     ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:46:9: note: Loop condition is true.  Entering loop body
+   46 |         for (i = 0; i < sourceLen + 1; i++)
+      |         ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:48:21: note: Array access (from variable 'data') results in an undefined pointer dereference
+   48 |             data[i] = source[i];
+      |             ~~~~    ^
+2 warnings generated.
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==36630==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x73bb5580004a at pc 0x605f72b01a03 bp 0x7ffeecfabdf0 sp 0x7ffeecfabde8
+WRITE of size 1 at 0x73bb5580004a thread T0
+    #0 0x605f72b01a02 in CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13_bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:48:21
+    #1 0x605f72b01ae6 in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:144:5
+    #2 0x73bb5762a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #3 0x73bb5762a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x605f72a283a4 in _start (/tmp/tmp.xXM08xTxnJ/asan+0x2c3a4) (BuildId: 648efa18917326523b278b5914bb5d840bff1c7c)
+
+Address 0x73bb5580004a is located in stack of thread T0 at offset 74 in frame
+    #0 0x605f72b0179f in CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13_bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:29
+
+  This frame has 3 object(s):
+    [32, 43) 'source' (line 41)
+    [64, 74) '' <== Memory access at offset 74 overflows this variable
+    [96, 107) ''
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13.c:48:21 in CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13_bad
+Shadow bytes around the buggy address:
+  0x73bb557ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73bb557ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73bb557ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73bb557fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73bb557fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x73bb55800000: f1 f1 f1 f1 00 03 f2 f2 00[02]f2 f2 00 03 f3 f3
+  0x73bb55800080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73bb55800100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73bb55800180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73bb55800200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73bb55800280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==36630==ABORTING

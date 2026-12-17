@@ -1,0 +1,36 @@
+BugSpray Q2 (Apache, Case 1) — Rust compilation validation
+Test identifier: apache2-2.4.37-ap_rwrite
+
+Toolchain (no host cargo; built inside docker.io/library/rust:latest via podman, --network=none):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition: 2021
+  external dependencies: none
+
+Build commands (run from claude/, offline):
+  cargo build --offline
+  cargo build --release --offline
+  cargo test --offline
+
+Result: SUCCESS
+
+--- cargo build (debug) ---
+   Compiling apache2_ap_rwrite v0.1.0 (/work)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.84s
+
+--- cargo build --release ---
+   Compiling apache2_ap_rwrite v0.1.0 (/work)
+    Finished `release` profile [optimized] target(s) in 0.40s
+
+--- cargo test ---
+running 4 tests
+test tests::aborted_returns_minus_one ... ok
+test tests::negative_length_panics_instead_of_overread - should panic ... ok
+test tests::success_returns_nbyte ... ok
+test tests::zero_length_is_success_and_returns_nbyte ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+--- run (debug binary) ---
+ap_rwrite -> 12 (expected 12); aborted-path -> -1
+
+Warnings: none.

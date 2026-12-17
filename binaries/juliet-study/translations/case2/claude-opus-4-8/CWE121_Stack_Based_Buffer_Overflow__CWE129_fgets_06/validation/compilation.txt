@@ -1,0 +1,32 @@
+BugSpray Q2 Case 2 - Rust compilation validation
+=================================================
+Test identifier: CWE121_Stack_Based_Buffer_Overflow__CWE129_fgets_06
+
+Toolchain (no host Rust available; built in docker.io/library/rust:latest):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition = 2021, no external dependencies (std only)
+
+Build command (run from claude/):
+  podman run --rm -v "$PWD":/crate:Z -w /crate docker.io/library/rust:latest \
+      bash -c 'cargo build && cargo build --release'
+
+Result: SUCCESS
+
+=== debug ===
+   Compiling cwe121_cwe129_fgets_06 v0.1.0 (/crate)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.09s
+
+=== release ===
+   Compiling cwe121_cwe129_fgets_06 v0.1.0 (/crate)
+    Finished `release` profile [optimized] target(s) in 0.48s
+
+Warnings: none.
+Errors:   none.
+
+Behavioral spot-check (release/debug, cargo run):
+  input "3"   -> "Calling bad()..." then buffer printed with buffer[3]=1
+                 (0 0 0 1 0 0 0 0 0 0) then "Finished bad()" ; exit 0
+  input "-5"  -> "ERROR: Array index is negative." ; exit 0
+  input "20"  -> panic: "index out of bounds: the len is 10 but the index is 20"
+                 (safe-Rust bounds check neutralizes the out-of-bounds write)

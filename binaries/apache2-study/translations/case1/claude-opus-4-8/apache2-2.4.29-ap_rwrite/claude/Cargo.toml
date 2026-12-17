@@ -1,0 +1,12 @@
+[package]
+name = "apache2_ap_rwrite"
+version = "0.1.0"
+edition = "2021"
+description = "BugSpray Q2 Case 1: faithful Rust port of apache2 2.4.29 ap_rwrite + minimal closure"
+
+[[bin]]
+name = "apache2_ap_rwrite"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

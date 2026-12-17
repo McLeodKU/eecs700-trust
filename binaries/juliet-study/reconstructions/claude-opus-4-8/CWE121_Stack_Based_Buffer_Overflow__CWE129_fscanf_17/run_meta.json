@@ -1,0 +1,12 @@
+{
+  "experiment": "q1",
+  "test_identifier": "CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17",
+  "model": "claude-opus-4-8",
+  "prompt_file": "prompts/claude_prompt_juliet.txt",
+  "prompt_sha256": "cd0d48080911f7ae6fbe446cf3c48d471fbf2b221bc29b6ce076ace745bfc4d1",
+  "ghidra_project": "/projects/runs/claude-opus-4-8_q1_CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17",
+  "started_utc": "2026-12-06T16:05:34Z",
+  "finished_utc": "2026-12-06T16:11:30Z",
+  "exit_code": 0,
+  "timeout": "90m"
+}

@@ -1,0 +1,23 @@
+function_name,address,function_type,decompilation_status,translation_status
+FUN_001011c9,001011c9,application (bad),success,translated
+FUN_00101230,00101230,application (main),success,translated
+FUN_0010127f,0010127f,application (printLine),success,translated
+FUN_001012a1,001012a1,application (printWLine),success,translated
+FUN_001012d2,001012d2,application (printIntLine),success,translated
+FUN_001012f9,001012f9,application (printShortLine),success,translated
+FUN_00101324,00101324,application (printFloatLine),success,translated
+FUN_0010135b,0010135b,application (printLongLine),success,translated
+FUN_00101385,00101385,application (printLongLongLine),success,translated
+FUN_001013af,001013af,application (printSizeTLine),success,translated
+FUN_001013d9,001013d9,application (printHexCharLine),success,translated
+FUN_00101403,00101403,application (printWcharLine),success,translated
+FUN_00101439,00101439,application (printUnsignedLine),success,translated
+FUN_00101460,00101460,application (printHexUnsignedCharLine),success,translated
+FUN_0010148a,0010148a,application (printDoubleLine),success,translated
+FUN_001014b7,001014b7,application (printStructLine),success,translated
+FUN_001014e9,001014e9,application (printBytesLine),success,translated
+FUN_0010154b,0010154b,application (decodeHexChars),success,translated
+FUN_0010162b,0010162b,application (decodeHexWChars),success,translated
+FUN_001016e6,001016e6,application (globalReturnsTrue),success,translated
+FUN_001016f1,001016f1,application (globalReturnsFalse),success,translated
+FUN_001016fc,001016fc,application (globalReturnsTrueOrFalse),success,translated

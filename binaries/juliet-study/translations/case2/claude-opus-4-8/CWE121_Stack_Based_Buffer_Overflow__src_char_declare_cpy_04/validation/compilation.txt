@@ -1,0 +1,33 @@
+BugSpray Q2 Case 2 — Rust compilation validation
+Test: CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_04
+
+Toolchain (container localhost/juliet-study:latest; no Rust on host):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+Edition: 2021
+
+Build commands (run in /crate = claude/):
+  cargo build            -> SUCCESS
+  cargo build --release  -> SUCCESS
+
+Output:
+  === cargo build (debug) ===
+     Compiling cwe121_src_char_declare_cpy_04 v0.1.0 (/crate)
+      Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.77s
+  === cargo build --release ===
+     Compiling cwe121_src_char_declare_cpy_04 v0.1.0 (/crate)
+      Finished `release` profile [optimized] target(s) in 1.28s
+
+Warnings: none.
+External dependencies: none (std only).
+
+Runtime check (informational, not required by step 5):
+  $ ./target/release/cwe121_src_char_declare_cpy_04
+  Calling bad()...
+  thread 'main' panicked at src/main.rs:72:9:
+  index out of bounds: the len is 50 but the index is 50
+  exit=101
+
+  The panic occurs exactly at the strcpy-equivalent copy loop when the write
+  index reaches 50 (the dest buffer length). This is the safe-Rust bounds check
+  converting the original stack buffer overflow into a controlled panic.

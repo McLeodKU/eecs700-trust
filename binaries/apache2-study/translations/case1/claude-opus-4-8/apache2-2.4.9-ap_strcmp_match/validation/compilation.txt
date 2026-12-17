@@ -1,0 +1,37 @@
+BugSpray Q2 (Apache httpd 2.4.9, Case 1) -- compilation validation
+===================================================================
+Target: ap_strcmp_match @ 0x1397e0
+
+Toolchain (no host Rust toolchain available; built inside the locally cached
+docker.io/library/rust:latest image with podman, --network=none):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition = 2021, no external dependencies
+
+Build commands (run from claude/):
+  cargo build             -> SUCCESS
+  cargo build --release   -> SUCCESS
+  cargo test              -> SUCCESS (1 passed; 0 failed)
+
+Result: COMPILATION SUCCESS (both debug and release).
+
+Warnings: none.
+
+Tests (behavioural sanity checks, benign wildcard inputs only; expected values
+derived from the decompiled control flow, confirmed by execution):
+  ap_strcmp_match("index.html", "index.html") = 0   (exact match)
+  ap_strcmp_match("index.html", "*.html")     = 0   (leading star)
+  ap_strcmp_match("index.html", "index.??ml") = 0   ('?' single-char)
+  ap_strcmp_match("index.html", "*.css")      = -1  (abort: '.' never reached before end)
+  ap_strcmp_match("foo", "bar")               = 1   (literal mismatch)
+  ap_strcmp_match("abc", "a*")                = 0   (trailing star)
+  ap_strcmp_match("", "")                     = 0   (both empty)
+  ap_strcmp_match("x", "")                    = 1   (empty pattern, non-empty subject)
+  ap_strcmp_match("", "*")                    = 0   (empty subject, star)
+  ap_strcmp_match("", "a")                    = -1  (empty subject, pending pattern)
+
+  test tests::behaviour ... ok
+  test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+Note: return convention is 0 = match, 1 = no match, -1 = abort/error, matching
+the decompiled binary (0xffffffff -> -1 as c_int).

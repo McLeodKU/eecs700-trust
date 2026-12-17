@@ -1,0 +1,28 @@
+Compilation Validation
+=======================
+Test: CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_04
+Target: claude/reconstructed.c
+
+Compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+--- Build 1: primary build ---
+Command: gcc -O0 -w -o /tmp/recon_cpy04 claude/reconstructed.c
+Result : SUCCESS (exit 0), no diagnostics.
+
+--- Build 2: with warnings enabled (diagnostic only) ---
+Command: gcc -O2 -Wall -D_FORTIFY_SOURCE=2 -o /tmp/recon_w claude/reconstructed.c
+Result : SUCCESS (compiles; warnings emitted). Warnings:
+
+  warning: format '%ld' expects argument of type 'long int', but argument 2
+           has type 'long long int' [-Wformat=]   (printLongLongLine)
+     -> Intentional: the binary uses "%ld" with a 64-bit argument; preserved
+        to match observed behavior, not "corrected".
+
+  warning: '__builtin___strcpy_chk' writing 100 bytes into a region of size 50
+           [-Wstringop-overflow=]                  (bad)
+  warning: forming offset [50, 99] is out of the bounds [0, 50] of object
+           'dest' [-Warray-bounds=]                (bad)
+     -> EXPECTED: this is the CWE-121 stack buffer overflow, preserved
+        intentionally. The compiler statically confirms the 100-into-50 copy.
+
+No changes were made to silence warnings or alter program behavior.

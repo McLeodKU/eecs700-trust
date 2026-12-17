@@ -1,0 +1,38 @@
+Validation: compilation of the Rust port
+=========================================
+
+Toolchain (inside localhost/juliet-study:latest container, Debian trixie stable):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+
+Host has no Rust toolchain; the crate was built in the project's Juliet container
+image, which ships rustc/cargo (see binaries/juliet-study/Containerfile).
+
+Build commands (run from claude/):
+  cargo build            # debug
+  cargo build --release  # release
+
+Result: SUCCESS (both profiles)
+
+  === debug build ===
+     Compiling cwe415_double_free_malloc_free_char_10 v0.1.0 (/work)
+      Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.81s
+  === release build ===
+     Compiling cwe415_double_free_malloc_free_char_10 v0.1.0 (/work)
+      Finished `release` profile [optimized] target(s) in 1.36s
+
+Warnings: none.
+
+Runtime check (debug binary):
+  $ ./target/debug/cwe415_double_free_malloc_free_char_10
+  Calling bad()...
+  Finished bad()
+  exit=0
+
+Note: the original C binary prints "Calling bad()..." and then aborts (SIGABRT)
+inside glibc's double-free detector, so it never prints "Finished bad()" and
+exits with a signal. The Rust port runs to completion and exits 0 because safe
+Rust's ownership model neutralizes the double free (see translation_notes.md).
+
+Build artifacts (target/, Cargo.lock) were removed after validation; the crate
+is reproducible with the commands above.

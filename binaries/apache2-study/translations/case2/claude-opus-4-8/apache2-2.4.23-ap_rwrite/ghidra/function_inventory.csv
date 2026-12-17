@@ -1,0 +1,12 @@
+function_name,address,role,disassembly_status,translation_status
+ap_rwrite,0013f9e0,target,success,translated
+buffer_output,0013e230,closure,success,translated
+insert_old_write_filter,0013e190,closure,success,translated
+ap_filter_flush,0013c3f0,closure,success,translated
+apr_bucket_transient_create,00131ae0,closure,not_disassembled,stubbed
+apr_brigade_write,00132300,closure,not_disassembled,stubbed
+apr_brigade_create,00131f90,closure,not_disassembled,stubbed
+apr_brigade_cleanup,00132280,closure,not_disassembled,stubbed
+ap_pass_brigade,0013c390,closure,not_disassembled,stubbed
+ap_add_output_filter,0013c180,closure,not_disassembled,stubbed
+apr_palloc,00131e20,closure,not_disassembled,stubbed

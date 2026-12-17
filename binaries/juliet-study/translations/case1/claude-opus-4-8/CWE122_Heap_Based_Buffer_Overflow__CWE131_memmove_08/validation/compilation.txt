@@ -1,0 +1,30 @@
+BugSpray Q2 (Case 1) — Rust compilation validation
+Test: CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08
+
+Toolchain (inside localhost/juliet-study container; host has no rustc/cargo):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+  edition: 2021
+
+Build commands (run from claude/):
+  cargo build            # debug
+  cargo build --release  # release (overflow-checks = true pinned in Cargo.toml)
+
+Result: SUCCESS (both profiles)
+  Compiling cwe122_memmove_08 v0.1.0 (/work)
+   Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.98s
+   Finished `release` profile [optimized] target(s) in 1.40s
+
+Warnings: none.
+Errors: none.
+
+Runtime check (debug binary):
+  $ ./target/debug/cwe122_memmove_08
+  Calling bad()...
+  thread 'main' panicked at src/main.rs:250:9:
+  range end index 40 out of range for slice of length 10
+  exit=101
+
+The panic is the expected, faithful outcome: the 40-byte copy into the
+10-byte buffer is bounds-checked by safe Rust (see translation_notes.md).
+Build artifacts (target/, .cargo/) were removed after validation.

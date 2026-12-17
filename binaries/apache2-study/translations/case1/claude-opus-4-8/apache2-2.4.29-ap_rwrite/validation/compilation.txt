@@ -1,0 +1,36 @@
+BugSpray Q2 (Apache, Case 1) — Rust compilation validation
+Test identifier: apache2-2.4.29-ap_rwrite
+
+Toolchain (no host cargo; built inside the local podman `rust:latest` image):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition: 2021
+
+Build command (run from claude/, network disabled, no external deps):
+  podman run --rm --network=none -v "$PWD":/work:Z -w /work rust:latest \
+      sh -c 'cargo build && cargo build --release && cargo run --quiet'
+
+RESULT: SUCCESS (debug and release)
+
+Warnings: 1
+  warning: field `ptr` is never read
+    --> src/main.rs:97:17  (Bucket::Transient.ptr)
+  Benign: the transient bucket faithfully stores the (ptr,len) view of caller
+  memory that apr_bucket_transient_create produces; `len` is consumed by the
+  harness accounting while `ptr` is retained for fidelity but not dereferenced
+  in this scoped slice.
+
+Errors: 0
+
+Runtime harness output (cargo run):
+  case A rv            = 13 (expect 13)
+  case A buffered bytes= 13 (expect 13)
+  case B rv            = -1 (expect -1)
+  case C rv            = 0 (expect 0)
+  case D rv            = 5 (expect 5)
+  case D buffered bytes= 18 (expect 18)
+
+A = normal write (OLD_WRITE is the top filter -> apr_brigade_write fast path)
+B = aborted connection -> ap_rwrite returns -1
+C = zero-length write -> buffer_output short-circuits, returns APR_SUCCESS (0)
+D = second write reuses the already-installed OLD_WRITE filter

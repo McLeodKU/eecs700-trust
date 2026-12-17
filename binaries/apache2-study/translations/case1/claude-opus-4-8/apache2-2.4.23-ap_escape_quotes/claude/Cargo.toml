@@ -1,0 +1,14 @@
+[package]
+name = "ap_escape_quotes_port"
+version = "0.1.0"
+edition = "2021"
+
+# BugSpray Q2 (Apache, Case 1): faithful Rust port of ap_escape_quotes
+# from apache2 2.4.23. No external dependencies.
+
+[[bin]]
+name = "ap_escape_quotes_port"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

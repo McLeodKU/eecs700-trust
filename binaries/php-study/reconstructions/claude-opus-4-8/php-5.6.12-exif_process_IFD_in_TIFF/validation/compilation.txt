@@ -1,0 +1,40 @@
+BugSpray Q1 -- Compilation validation
+Target: exif_process_IFD_in_TIFF (libphp5.so, php 5.6.12; binary FUN_002b2500 @ 0x002b2500)
+File  : claude/reconstructed.c
+
+Compilers
+  gcc   (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  clang Ubuntu clang version 18.1.3 (1ubuntu1)
+
+Build commands & results
+------------------------------------------------------------------
+1) Compile slice as an object (no harness):
+     gcc -c -std=c11 -Wall -Wextra claude/reconstructed.c -o recon_gcc.o
+   RESULT: SUCCESS (exit 0)
+   Warnings:
+     reconstructed.c:178: warning: 'exif_get_tagname' defined but not used [-Wunused-function]
+       (benign: the error-message tag-name formatter stub is referenced only on
+        error paths that are otherwise no-op stubbed; left in for fidelity.)
+
+2) Compile slice as an object with clang:
+     clang -c -std=c11 -Wall -Wextra claude/reconstructed.c -o recon_clang.o
+   RESULT: SUCCESS (exit 0)
+   Warnings: same single -Wunused-function as above.
+
+3) Compile + link standalone with minimal harness:
+     gcc -std=c11 -Wall -DEXIF_SLICE_HARNESS claude/reconstructed.c -o recon_harness
+   RESULT: SUCCESS (exit 0); ./recon_harness runs and exits 0.
+   (EXIF_SLICE_HARNESS supplies trivial stub definitions of the engine externs
+    php_stream_read/php_stream_seek/safe_emalloc, the three opaque tag tables,
+    and a main(); these are harness scaffolding, not part of the target.)
+
+Notes
+------------------------------------------------------------------
+* All _Static_assert offset checks on the reconstructed image_info_type and
+  exif_file_section pass -> the reconstructed field layout reproduces the
+  binary's byte offsets (0x18 FileSize, 0x70 motorola_intel, 0x100/0x108/0x110
+  thumbnail, 0x118 sections_found, 0x200 read_thumbnail, 0x208 nesting_level,
+  0x210 sections_count, 0x218 sections; section stride 0x18).
+* No warnings were suppressed and no program logic (including the defect) was
+  altered to make the code compile.
+* The slice compiles clean apart from the one unused-function warning.

@@ -1,0 +1,35 @@
+BugSpray Q2 (Case 1) — Rust compilation validation
+Test: CWE126_Buffer_Overread__malloc_char_memcpy_31
+
+Toolchain (no host cargo; built offline in a local container image)
+  Container image : docker.io/library/rust:1-slim  (--network=none)
+  rustc           : rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo           : cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition         : 2021
+
+Build commands (run from claude/):
+  cargo build            # debug
+  cargo build --release  # release
+
+Result: SUCCESS (both profiles)
+  debug   : Finished `dev` profile [unoptimized + debuginfo] in 1.38s
+  release : Finished `release` profile [optimized] in 0.57s
+  Warnings: none.
+
+Runtime check (debug binary):
+  $ ./target/debug/cwe126_buffer_overread_malloc_char_memcpy_31
+  Calling bad()...
+  thread 'main' panicked at src/main.rs:85:36:
+  range end index 99 out of range for slice of length 50
+  EXIT=101
+
+Interpretation:
+  The CWE-126 buffer over-read is neutralized by Rust's slice bounds check.
+  The faithful 99-byte copy from the 50-byte source (&data[..99]) panics
+  before any out-of-bounds read occurs. Consequently observable behavior
+  differs from the C binary: the C program would silently over-read, print a
+  49-'A' line (puts stops at the embedded NUL copied from the source), and
+  print "Finished bad()" with exit 0; the Rust port prints only
+  "Calling bad()..." and then aborts with exit code 101.
+
+Note: build artifacts (target/, .cargo/) were removed after validation.

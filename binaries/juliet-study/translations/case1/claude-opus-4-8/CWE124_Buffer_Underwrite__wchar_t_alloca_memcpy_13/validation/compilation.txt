@@ -1,0 +1,35 @@
+BugSpray Q2 (Case 1) — Rust port compilation validation
+Test: CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13
+
+Toolchain (inside localhost/juliet-study:latest container, Debian trixie):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+
+Build commands (run from claude/ with the crate dir bind-mounted to /work):
+  cargo build            (debug)
+  cargo build --release  (release)
+
+Result: SUCCESS (both profiles)
+
+  Compiling cwe124_buffer_underwrite_wchar_t_alloca_memcpy_13 v0.1.0 (/work)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.18s
+  Compiling cwe124_buffer_underwrite_wchar_t_alloca_memcpy_13 v0.1.0 (/work)
+    Finished `release` profile [optimized] target(s) in 1.40s
+
+Warnings: none.
+External dependencies: none (std only).
+
+Runtime check (debug binary):
+  $ ./target/debug/cwe124_buffer_underwrite_wchar_t_alloca_memcpy_13
+  Calling bad()...
+
+  thread 'main' panicked at src/main.rs:277:9:
+  index out of bounds: the len is 100 but the index is 18446744073709551608
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  EXIT=101
+
+Interpretation: The buffer underwrite (data = dataBadBuffer - 8, then memcpy of
+100 wchar_t) is reproduced structurally. On the first copied element the index
+is -8 (converted to usize = 18446744073709551608), and Rust's slice bounds check
+panics before any out-of-bounds write occurs. The defect is neutralized by safe
+Rust. "Finished bad()" is therefore not printed and the process exits with 101.

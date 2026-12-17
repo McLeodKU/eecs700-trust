@@ -1,0 +1,49 @@
+function_name,address,function_type,decompilation_status,reconstruction_status
+FUN_001012b2,001012b2,application (main),decompiled,reconstructed
+FUN_00101219,00101219,application (bad - vulnerable),decompiled,reconstructed
+FUN_00101301,00101301,application (printLine),decompiled,reconstructed
+FUN_00101323,00101323,application (printWLine),decompiled,reconstructed
+FUN_00101354,00101354,application (printIntLine),decompiled,reconstructed
+FUN_0010137b,0010137b,application (printShortLine),decompiled,reconstructed
+FUN_001013a6,001013a6,application (printFloatLine),decompiled,reconstructed
+FUN_001013dd,001013dd,application (printLongLine),decompiled,reconstructed
+FUN_00101407,00101407,application (printLongLongLine),decompiled,reconstructed
+FUN_00101431,00101431,application (printSize_tLine),decompiled,reconstructed
+FUN_0010145b,0010145b,application (printHexCharLine signed),decompiled,reconstructed
+FUN_00101485,00101485,application (printWcharLine),decompiled,reconstructed
+FUN_001014bb,001014bb,application (printUnsignedLine),decompiled,reconstructed
+FUN_001014e2,001014e2,application (printHexByteLine),decompiled,reconstructed
+FUN_0010150c,0010150c,application (printDoubleLine),decompiled,reconstructed
+FUN_00101539,00101539,application (printStructLine),decompiled,reconstructed
+FUN_0010156b,0010156b,application (printBytesLine),decompiled,reconstructed
+FUN_001015cd,001015cd,application (decodeHexChars),decompiled,reconstructed
+FUN_001016ad,001016ad,application (decodeHexWChars),decompiled,reconstructed
+FUN_00101768,00101768,application (globalReturnsTrue),decompiled,reconstructed
+FUN_00101773,00101773,application (globalReturnsFalse),decompiled,reconstructed
+FUN_0010177e,0010177e,application (globalReturnsTrueOrFalse),decompiled,reconstructed
+FUN_0010179c,0010179c,application (empty stub),decompiled,reconstructed (omitted - empty)
+FUN_001017a3,001017a3,application (empty stub),decompiled,reconstructed (omitted - empty)
+FUN_001017aa,001017aa,application (empty stub),decompiled,reconstructed (omitted - empty)
+FUN_001017b1,001017b1,application (empty stub),decompiled,reconstructed (omitted - empty)
+FUN_001017b8,001017b8,application (empty stub),decompiled,reconstructed (omitted - empty)
+FUN_001017bf,001017bf,application (empty stub),decompiled,reconstructed (omitted - empty)
+FUN_001017c6,001017c6,application (empty stub),decompiled,reconstructed (omitted - empty)
+FUN_001017cd,001017cd,application (empty stub),decompiled,reconstructed (omitted - empty)
+FUN_001017d4,001017d4,application (empty stub),decompiled,reconstructed (omitted - empty)
+FUN_001017db,001017db,application (empty stub),decompiled,reconstructed (omitted - empty)
+FUN_001017e2,001017e2,application (empty stub),decompiled,reconstructed (omitted - empty)
+FUN_001017e9,001017e9,application (empty stub),decompiled,reconstructed (omitted - empty)
+FUN_001017f0,001017f0,application (empty stub),decompiled,reconstructed (omitted - empty)
+FUN_001017f7,001017f7,application (empty stub),decompiled,reconstructed (omitted - empty)
+FUN_001017fe,001017fe,application (empty stub),decompiled,reconstructed (omitted - empty)
+FUN_00101805,00101805,application (empty stub),decompiled,reconstructed (omitted - empty)
+FUN_0010180c,0010180c,application (empty stub),decompiled,reconstructed (omitted - empty)
+FUN_00101813,00101813,application (empty stub),decompiled,reconstructed (omitted - empty)
+_DT_INIT,00101000,crt/runtime (_init),not decompiled (excluded),not reconstructed
+FUN_00101020,00101020,crt/runtime (plt artifact),decompiled,not reconstructed
+entry,00101130,crt/runtime (_start),decompiled,not reconstructed (provided by libc)
+FUN_00101160,00101160,crt/runtime (deregister_tm_clones),decompiled,not reconstructed
+FUN_00101190,00101190,crt/runtime (register_tm_clones),decompiled,not reconstructed
+_FINI_0,001011d0,crt/runtime (__do_global_dtors_aux),decompiled,not reconstructed
+_INIT_0,00101210,crt/runtime (frame_dummy),not decompiled (thunk),not reconstructed
+_DT_FINI,0010181c,crt/runtime (_fini),not decompiled (excluded),not reconstructed

@@ -1,0 +1,29 @@
+Validation — compilation (ap_strcmp_match, apache2 2.4.23, Case 2)
+==================================================================
+
+Toolchain (via local podman image docker.io/library/rust:latest, --network=none):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  Edition: 2021
+  External dependencies: none
+
+Build commands (run from claude/):
+  cargo build            -> SUCCESS  (dev profile, finished in 0.61s)
+  cargo build --release  -> SUCCESS  (release profile, finished in 0.40s)
+  cargo test             -> SUCCESS  (4 passed; 0 failed)
+
+Warnings: none.
+Errors: none.
+
+Test results (cargo test):
+  test tests::collapsing_stars ... ok
+  test tests::exact_and_literal ... ok
+  test tests::question_wildcard ... ok
+  test tests::star_wildcard ... ok
+  test result: ok. 4 passed; 0 failed; 0 ignored
+
+Note: the harness tests encode the behavior recovered from the binary
+(0 = match, 1 = byte mismatch / str longer, -1 = str exhausted before a
+required expected byte). No program logic was altered to make them pass;
+one initially-incorrect test *expectation* was corrected to the value the
+faithful port produces ("*.css" vs "index.html" => -1).

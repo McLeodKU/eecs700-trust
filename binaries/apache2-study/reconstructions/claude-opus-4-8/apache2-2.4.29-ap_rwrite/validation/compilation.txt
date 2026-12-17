@@ -1,0 +1,36 @@
+Compilation validation — apache2-2.4.29-ap_rwrite
+===================================================
+
+Target of compilation: claude/reconstructed.c (slice compiled as a library
+object; no harness required — all external APR/httpd APIs are declared).
+
+--- GCC ---
+Compiler:  gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Command:   gcc -c -Wall -Wextra -fPIC claude/reconstructed.c -o recon_gcc.o
+Result:    SUCCESS
+Output:    recon_gcc.o produced (3024 bytes)
+Warnings:  none
+Errors:    none
+
+--- Clang ---
+Compiler:  Ubuntu clang version 18.1.3 (1ubuntu1)
+Command:   clang -c -Wall -Wextra -fPIC claude/reconstructed.c -o recon_clang.o
+Result:    SUCCESS
+Warnings:  none
+Errors:    none
+
+--- Struct-offset verification (independent check) ---
+Command:   gcc off_check.c  (with _Static_assert on offsetof)
+Result:    SUCCESS — all asserts hold:
+             conn_rec.bucket_alloc    == 0x80
+             conn_rec.aborted         == 0x9c
+             request_rec.connection   == 0x08
+             request_rec.output_filters (param_1[0x35]) == 0x1a8
+           Confirms the reconstructed structs dereference the exact byte
+           offsets the binary does.
+
+Notes:
+- No modification was made to the original binary or source.
+- The server was not run.
+- The signed-int length behavior (the preserved defect) was NOT altered to
+  make the slice compile; it compiles as-is.

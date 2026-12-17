@@ -1,0 +1,22 @@
+Compilation Validation
+=======================
+Test: CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31
+
+Compiler:        gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Command:         gcc -O0 -g -Wall -Wextra -o /tmp/recon_cwe122 claude/reconstructed.c
+Working dir:     .../reconstructions/claude-opus-4-8/CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31
+Result:          SUCCESS (exit code 0)
+
+Warnings (1):
+  reconstructed.c: In function 'printWcharLine':
+  reconstructed.c:110:15: warning: format '%ls' expects argument of type
+      'wchar_t *', but argument 2 has type 'char *' [-Wformat=]
+      110 |     printf("%ls\n", (char *)s);
+
+Notes:
+  - The single warning is intentional and faithful to the binary: Ghidra's
+    decompilation of printWcharLine (FUN_00101510) shows a 32-bit local being
+    passed by address to printf("%ls\n", &local). The reconstruction mirrors
+    that (a 2-element wchar_t buffer). This function is unused in the bad-only
+    build and does not affect observable behavior of the test case.
+  - No errors. No behavior was altered to resolve compilation.

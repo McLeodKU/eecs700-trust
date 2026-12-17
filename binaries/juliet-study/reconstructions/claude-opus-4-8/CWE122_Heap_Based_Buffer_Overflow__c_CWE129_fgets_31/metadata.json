@@ -1,0 +1,22 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31",
+  "original_binary_filename": "CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31",
+  "binary_sha256": "36cce5bda2203f411e034d4e675748d9e65b8a39332149bef4d80cc9aa154c6a",
+  "executable_format": "ELF 64-bit LSB PIE",
+  "architecture": "x86-64 (x86:LE:64:default)",
+  "endianness": "little",
+  "entry_point": "0x00101130",
+  "total_function_count": 104,
+  "application_defined_function_count": 48,
+  "successfully_decompiled_function_count": 48,
+  "failed_decompilation_count": 0,
+  "original_compiler": "gcc (inferred from Ghidra compiler spec; version unknown)",
+  "original_compiler_flags": "unknown; build appears to be OMITGOOD (bad-only): main calls only bad()",
+  "ghidra_version": "7.0.0",
+  "claude_model": "claude-opus-4-8",
+  "reconstruction_status": "complete_for_meaningful_functions",
+  "reconstruction_notes": "All 29 behavior-bearing application functions (bad, main, 17 io.c helpers, 3 global* helpers) reconstructed. 8 CRT/runtime scaffolding functions and 18 empty no-op stub functions were decompiled but not reconstructed as source (compiler/linker generated or bodyless).",
+  "compilation_status": "success_with_1_warning",
+  "behavioral_validation_status": "partial_match (5/5 safe inputs byte-identical; overflow and fgets-failure paths not executed)"
+}

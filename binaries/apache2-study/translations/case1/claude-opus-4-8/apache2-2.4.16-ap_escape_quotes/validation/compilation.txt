@@ -1,0 +1,47 @@
+BugSpray Q2 (Apache, Case 1) — compilation validation
+Target: apache2-2.4.16-ap_escape_quotes
+
+Toolchain (no host cargo; built in local podman image docker.io/library/rust:latest):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition = 2021, no external dependencies
+
+Build command(s), run from claude/ inside the container
+(-v $PWD:/work:Z -w /work):
+  cargo build            # debug
+  cargo build --release  # release
+  cargo test             # unit tests
+  cargo run --quiet      # demo harness
+
+Result: SUCCESS
+
+=== cargo build (debug) ===
+   Compiling ap_escape_quotes_port v0.1.0 (/work)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.13s
+
+=== cargo build --release ===
+   Compiling ap_escape_quotes_port v0.1.0 (/work)
+    Finished `release` profile [optimized] target(s) in 0.42s
+
+Warnings: none.
+
+=== cargo test ===
+running 6 tests
+test tests::allocated_length_matches_output ... ok
+test tests::already_escaped_quote_is_preserved ... ok
+test tests::bare_quote_gets_backslash ... ok
+test tests::empty_string_is_just_nul ... ok
+test tests::plain_text_unchanged ... ok
+test tests::trailing_backslash_copied_verbatim ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+=== cargo run (demo harness) ===
+"" -> "" (len 1)
+"plain text" -> "plain text" (len 11)
+"say \"hi\"" -> "say \\\"hi\\\"" (len 11)
+"already \\\" ok" -> "already \\\" ok" (len 14)
+"trailing backslash\\" -> "trailing backslash\\" (len 20)
+"mix \\n and \" end" -> "mix \\n and \\\" end" (len 18)
+
+Note: the build artifact directory (target/) was produced during the build
+and removed afterward; it is not part of the deliverable.

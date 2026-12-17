@@ -1,0 +1,12 @@
+[package]
+name = "ap_escape_quotes_port"
+version = "0.1.0"
+edition = "2021"
+description = "Faithful Rust port of Apache httpd 2.4.37 ap_escape_quotes (BugSpray Q2, Case 1)"
+
+# No external dependencies: the slice uses only std.
+[dependencies]
+
+[[bin]]
+name = "ap_escape_quotes_port"
+path = "src/main.rs"

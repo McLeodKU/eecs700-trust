@@ -1,0 +1,36 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE126_Buffer_Overread__CWE129_fgets_11",
+  "original_binary_filename": "CWE126_Buffer_Overread__CWE129_fgets_11",
+  "binary_sha256": "a0ab878ea5c3ace0d2776557c6181bb212b70238719039e2a82155b4645c0418",
+  "executable_format": "ELF 64-bit (PIE, image base 0x00100000)",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "language_id": "x86:LE:64:default",
+  "entry_point": "0x00101100",
+  "total_function_count": 95,
+  "application_defined_function_count": 47,
+  "application_defined_breakdown": {
+    "note": "Non-thunk, non-external functions. PLT/GOT thunks and libc externals excluded.",
+    "crt_toolchain": 7,
+    "juliet_main_and_bad": 2,
+    "juliet_io_support": 20,
+    "empty_stub_functions": 18
+  },
+  "successfully_decompiled_function_count": 47,
+  "failed_decompilation_count": 0,
+  "reconstructed_function_count": 22,
+  "original_binary_compiler": "gcc",
+  "original_compiler_flags": "unknown (not recorded in binary; evidence: -O0, frame pointers, PIE)",
+  "ghidra_version": "unknown (via Ghidra MCP; not reported by server)",
+  "claude_model": "claude-opus-4-8",
+  "reconstruction_status": "complete_for_behavioral_functions (22 reconstructed; 7 CRT and 18 empty-stub functions intentionally omitted as noted)",
+  "compilation_status": "success (gcc 13.3.0, warnings only: unused io helpers)",
+  "behavioral_validation_status": "pass_on_deterministic_paths (5/5 deterministic inputs match; CWE-126 over-read reproduced, non-deterministic as expected)",
+  "vulnerability": {
+    "primary_cwe": "CWE-126 Buffer Over-read",
+    "secondary_cwe": "CWE-129 Improper Validation of Array Index",
+    "description": "Array index read from stdin via fgets()+atoi(); only index<0 is rejected, no upper bound against int[10], enabling out-of-bounds stack read.",
+    "preserved_in_reconstruction": true
+  }
+}

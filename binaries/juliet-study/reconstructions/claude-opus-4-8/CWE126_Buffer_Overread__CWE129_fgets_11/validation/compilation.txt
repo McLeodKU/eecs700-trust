@@ -1,0 +1,25 @@
+Compilation Validation — CWE126_Buffer_Overread__CWE129_fgets_11
+================================================================
+
+Compiler:        gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Target source:   claude/reconstructed.c
+Command:         gcc -std=c11 -Wall -Wextra -o /tmp/recon_cwe126 claude/reconstructed.c
+Result:          SUCCESS (exit code 0), executable produced.
+
+Errors:          none
+
+Warnings:        only [-Wunused-function] for the io.c support helpers that are
+                 defined but not exercised by the bad-only path, namely:
+                   globalReturnsFalse, globalReturnsTrueOrFalse, printWLine,
+                   printShortLine, printFloatLine, printLongLine,
+                   printLongLongLine, printSizeTLine, printHexCharLine,
+                   printWcharLine, printUnsignedLine, printHexByteLine,
+                   printDoubleLine, printStructLine, printBytesLine,
+                   decodeHexChars, decodeHexWChars
+                 These functions exist in the binary (io.c support library) and
+                 are reconstructed for fidelity; they are simply unreferenced in
+                 this bad-only test case. No code was changed to silence them.
+
+Notes:           No modifications were made to the original binary or any
+                 original source. The reconstruction compiles cleanly to a
+                 working executable without errors.

@@ -1,0 +1,7 @@
+function_name,address,role,decompilation_status,translation_status
+FUN_00112d10,0x00112d10,target,success,translated
+FUN_0010d9f0,0x0010d9f0,closure,success,translated
+FUN_0010bc50,0x0010bc50,closure,success,stubbed
+FUN_0010ce40,0x0010ce40,closure,success,stubbed
+FUN_00122d10,0x00122d10,closure,success,stubbed
+FUN_00122ab0,0x00122ab0,closure,success,modeled_via_rust_drop

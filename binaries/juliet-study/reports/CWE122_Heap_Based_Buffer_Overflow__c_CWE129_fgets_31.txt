@@ -1,0 +1,69 @@
+file:     src/CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31.c
+sha256:   070497bfc64e364e9b875e567666673804daf25f615eeae1bef7fb73050362b5
+date:     2026-11-06T02:50:05+00:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    12
+analyzer: Debian clang version 19.1.7 (3+b1)
+asan cc:  Debian clang version 19.1.7 (3+b1)
+
+== SUMMARY ==
+static:   0 warning(s)
+asan:     AddressSanitizer: heap-buffer-overflow (WRITE of size 4)  at CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31_bad /work/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31.c:58:30
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==442==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x504000000040 at pc 0x5626b0c87b07 bp 0x7ffd0db0d570 sp 0x7ffd0db0d568
+WRITE of size 4 at 0x504000000040 thread T0
+    #0 0x5626b0c87b06 in CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31_bad /work/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31.c:58:30
+    #1 0x5626b0c87c06 in main /work/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31.c:194:5
+    #2 0x7fae68005ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #3 0x7fae68005d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #4 0x5626b0ba63c0 in _start (/tmp/tmp.VnuujobUi6/asan+0x2c3c0) (BuildId: 33ff89cd02dc6b384ed44db919d124ffabdcec2f)
+
+0x504000000040 is located 8 bytes after 40-byte region [0x504000000010,0x504000000038)
+allocated by thread T0 here:
+    #0 0x5626b0c461f3 in malloc (/tmp/tmp.VnuujobUi6/asan+0xcc1f3) (BuildId: 33ff89cd02dc6b384ed44db919d124ffabdcec2f)
+    #1 0x5626b0c87a40 in CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31_bad /work/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31.c:47:35
+    #2 0x5626b0c87c06 in main /work/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31.c:194:5
+    #3 0x7fae68005ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /work/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31.c:58:30 in CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31_bad
+Shadow bytes around the buggy address:
+  0x503ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x503ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x503ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x503fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x503fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x504000000000: fa fa 00 00 00 00 00 fa[fa]fa fa fa fa fa fa fa
+  0x504000000080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x504000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x504000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x504000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x504000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==442==ABORTING

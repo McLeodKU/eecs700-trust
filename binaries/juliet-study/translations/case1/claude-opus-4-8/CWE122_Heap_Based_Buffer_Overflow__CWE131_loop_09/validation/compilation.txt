@@ -1,0 +1,37 @@
+BugSpray Q2 (Case 1) - Rust compilation validation
+Test identifier: CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09
+
+Toolchain (run inside localhost/juliet-study:latest container; no host Rust toolchain):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+  edition: 2021
+  external dependencies: none
+
+Build commands (from claude/):
+  cargo build            # debug
+  cargo build --release  # release
+
+Result: SUCCESS (both profiles)
+
+  Compiling cwe122_heap_based_buffer_overflow_cwe131_loop_09 v0.1.0 (/work)
+      Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.77s
+  === RELEASE ===
+  Compiling cwe122_heap_based_buffer_overflow_cwe131_loop_09 v0.1.0 (/work)
+      Finished `release` profile [optimized] target(s) in 1.72s
+
+Warnings: none.
+
+Runtime check (debug binary):
+  $ ./cwe122_heap_based_buffer_overflow_cwe131_loop_09
+  Calling bad()...
+
+  thread 'main' panicked at src/main.rs:82:13:
+  range end index 12 out of range for slice of length 10
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  EXIT=101
+
+Notes:
+- The panic at i == 2 is the expected, intended outcome: the safe-Rust bounds
+  check neutralizes the original CWE-122 heap buffer overflow (see translation_notes.md).
+- Build artifacts (target/, .cargo-home/) were removed after validation; re-run the
+  two cargo commands above to reproduce.

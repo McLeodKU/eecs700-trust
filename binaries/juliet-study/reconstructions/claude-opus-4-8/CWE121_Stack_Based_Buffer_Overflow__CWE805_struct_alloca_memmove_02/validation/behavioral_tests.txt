@@ -1,0 +1,56 @@
+Behavioral Validation
+=====================
+
+Environment: x86-64 GNU/Linux, outputs captured with a 10s timeout.
+The only entry path is main() -> bad() (binary built with OMITGOOD).
+bad() deliberately overflows a stack buffer, so all runs were time-limited.
+
+Test 1 — original binary, no input
+-----------------------------------
+Command: ./CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02
+Stdout:
+    Calling bad()...
+    0 -- 0
+    Finished bad()
+Exit code: 0 (clean)
+
+Test 2 — reconstruction, default host flags (-fstack-protector-strong)
+----------------------------------------------------------------------
+Build:   gcc -std=c11 -Wall -Wextra -o recon claude/reconstructed.c
+Command: ./recon
+Result:  Segmentation fault (core dumped), exit code 139.
+         No stdout observed (block-buffered stdout lost on crash).
+
+Test 3 — reconstruction, -fno-stack-protector
+----------------------------------------------
+Build:   gcc -std=c11 -fno-stack-protector -o recon_nosp claude/reconstructed.c
+Command: ./recon_nosp
+Stdout:
+    Calling bad()...
+    0 -- 0
+    Finished bad()
+Exit code: 0 (clean)
+=> IDENTICAL to the original binary's output.
+
+Analysis
+--------
+* The intended program output ("Calling bad()...", the "0 -- 0" struct line,
+  "Finished bad()") is reproduced EXACTLY by the reconstruction (Test 3).
+* The difference in Test 2 is not a semantic difference: both the original and
+  the reconstruction perform the same 800-byte memmove into a 400-byte alloca
+  buffer. The original binary was compiled WITHOUT a stack canary (likely
+  -fno-stack-protector, typical for Juliet builds), so the overflow writes past
+  the undersized buffer into otherwise-unused adjacent stack space (the second,
+  larger alloca buffer) and the program exits cleanly. This host's default gcc
+  enables -fstack-protector-strong, which detects the smashed canary and aborts.
+  Thus the segfault is a downstream consequence of the preserved overflow plus a
+  build-flag difference, not a divergence in reconstructed logic.
+
+Tests performed:     no-argument execution of original vs. reconstruction (two
+                     build configurations), stdout and exit-code comparison.
+Tests NOT performed: fuzzing / varied inputs (program reads no input), sanitizer
+                     (ASan) runs, and exhaustive stack-layout equivalence checks.
+
+Conclusion: Observable output is equivalent under matching build flags. Full
+functional equivalence is NOT claimed; the overflow's exact downstream memory
+effects are stack-layout- and compiler-flag-dependent.

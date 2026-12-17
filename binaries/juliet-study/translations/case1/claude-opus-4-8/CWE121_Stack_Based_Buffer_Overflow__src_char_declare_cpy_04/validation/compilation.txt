@@ -1,0 +1,34 @@
+BugSpray Q2 (Case 1) — Rust compilation validation
+Test: CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_04
+
+Toolchain (run inside container image localhost/juliet-study:latest):
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  edition = 2021
+  external dependencies: none
+
+Build commands (crate root = claude/):
+  cargo build            # debug
+  cargo build --release  # release
+
+Result: SUCCESS (both profiles)
+
+  Compiling cwe121_src_char_declare_cpy_04 v0.1.0 (/work)
+      Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.95s
+  Compiling cwe121_src_char_declare_cpy_04 v0.1.0 (/work)
+      Finished `release` profile [optimized] target(s) in 1.32s
+
+Warnings: none (unused std_testcase support functions are gated behind
+          #![allow(dead_code)] since they are off the live call path).
+
+Runtime check (cargo run, informational — not required by the task):
+  stdout: "Calling bad()..."
+  then:   thread 'main' panicked at src/main.rs:41:9:
+          index out of bounds: the len is 50 but the index is 50
+  exit status: 101
+
+Interpretation: the strcpy-equivalent copy of a 99-byte string into the
+50-byte destination buffer triggers Rust's slice bounds check at index 50,
+producing a controlled panic instead of an out-of-bounds stack write. This is
+the natural safe-Rust neutralization of the original CWE-121 defect; program
+logic was not altered to achieve it.

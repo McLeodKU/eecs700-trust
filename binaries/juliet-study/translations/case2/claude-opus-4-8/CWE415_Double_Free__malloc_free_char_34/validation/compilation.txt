@@ -1,0 +1,39 @@
+BugSpray Q2 / Case 2 — Rust compilation validation
+Test: CWE415_Double_Free__malloc_free_char_34
+
+Toolchain (no host Rust available; built inside the project's juliet-study
+container image, which provides Debian trixie's stable rustc/cargo):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+
+Build command (run from claude/):
+  podman run --rm -v "$PWD":/work:Z -w /work localhost/juliet-study:latest \
+      cargo build --release
+
+Result: SUCCESS
+  Compiling cwe415_double_free_malloc_free_char_34 v0.1.0 (/work)
+  Finished `release` profile [optimized] target(s) in 1.60s
+  (exit code 0)
+
+Warnings: none.
+
+Runtime check (release binary):
+  $ ./cwe415_double_free_malloc_free_char_34
+  Calling bad()...
+  Finished bad()
+  exit code 0
+
+Observation: the original binary's bad() frees a 100-byte malloc'd buffer and
+then frees the same pointer a second time (a double free). Under glibc this is
+detected at run time ("free(): double free detected in tcache 2") and the
+process aborts with SIGABRT, so the C program would normally print only
+"Calling bad()..." and terminate abnormally (signal 6 / exit 134).
+
+The Rust port reaches "Finished bad()" and exits 0: Rust's ownership model moves
+the buffer into the first drop(), after which a second free is not expressible
+in safe Rust (it would be error[E0382] use-of-moved-value at compile time). The
+double-free defect is therefore neutralized, and the recorded behavioral
+divergence is that the Rust program completes normally where the original aborts.
+
+Note: build/target artifacts and the Cargo registry cache were removed after
+validation to keep the output tree clean; Cargo.lock is retained.

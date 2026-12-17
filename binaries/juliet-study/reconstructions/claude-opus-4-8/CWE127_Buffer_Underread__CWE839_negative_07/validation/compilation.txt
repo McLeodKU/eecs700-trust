@@ -1,0 +1,27 @@
+Compilation Validation
+=======================
+Test identifier: CWE127_Buffer_Underread__CWE839_negative_07
+Target: claude/reconstructed.c
+
+Compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  (NOTE: the original binary was built with gcc (Debian 14.2.0-19) 14.2.0,
+   per the ELF .comment section; that exact version was not available in the
+   validation environment. GCC 13.3.0 was used instead.)
+
+Command:
+  gcc -std=c11 -Wall -Wextra -o /tmp/recon_cwe127 claude/reconstructed.c
+
+Result: SUCCESS (exit code 0). Executable produced.
+
+Warnings: only -Wunused-function for helper functions that exist in the binary
+but are not reachable from bad()/main() in this bad-only build:
+  printWLine, printShortLine, printFloatLine, printLongLine, printLongLongLine,
+  printSizeTLine, printHexCharLine, printWcharLine, printUnsignedLine,
+  printHexByteLine, printDoubleLine, printStructLine, printBytes,
+  decodeHexChars, decodeHexWChars, globalReturnsTrue, globalReturnsFalse,
+  globalReturnsTrueOrFalse.
+
+These warnings are expected: the functions are reproduced for fidelity to the
+binary's function set and are intentionally retained. No errors. The
+vulnerability (negative-index buffer underread in bad()) was NOT modified to
+resolve any diagnostic.

@@ -1,0 +1,44 @@
+BugSpray Q2 Case 2 — Rust compilation validation
+Target: apache2-2.4.37-ap_escape_quotes
+
+Toolchain (no host cargo/rustc; built inside locally cached rust image):
+  container image: docker.io/library/rust:latest
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition: 2021
+  external dependencies: none
+
+Build command (run from claude/, network disabled):
+  podman run --rm --network=none -v "$PWD":/work:Z -w /work \
+      docker.io/library/rust:latest \
+      sh -c 'cargo build && cargo build --release && cargo test'
+
+Results:
+  cargo build            -> SUCCESS (dev profile, finished in 1.06s)
+  cargo build --release  -> SUCCESS (release profile, finished in 0.38s)
+  cargo test             -> SUCCESS (8 passed; 0 failed; 0 ignored)
+
+Warnings: none.
+Errors:   none.
+
+Unit test summary:
+  backslash_escapes_verbatim ............. ok
+  empty .................................. ok
+  existing_backslash_escape_preserved .... ok
+  length_matches_buffer_no_overflow ...... ok
+  many_quotes ............................ ok
+  quotes_get_escaped ..................... ok
+  trailing_backslash_is_single ........... ok
+  no_special ............................. ok
+
+Harness run (./target/debug/ap_escape_quotes_port):
+  ""            -> ""
+  "plain text"  -> "plain text"
+  "say \"hi\""  -> "say \\\"hi\\\""
+  "a\\\"b"      -> "a\\\"b"       (already-escaped quote preserved)
+  "end\\"       -> "end\\"        (trailing lone backslash copied once)
+  "\\n\\t"      -> "\\n\\t"       (backslash escapes copied verbatim)
+  "\"\"\""      -> "\\\"\\\"\\\"" (each quote escaped)
+
+Post-build cleanup: root-owned target/ removed via a second podman run.
+Original binary, build/ tree, and sources were not modified.

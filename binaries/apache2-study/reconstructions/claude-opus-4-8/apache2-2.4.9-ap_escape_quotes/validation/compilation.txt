@@ -1,0 +1,19 @@
+=== Environment ===
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Ubuntu clang version 18.1.3 (1ubuntu1)
+
+=== 1. Library-slice object (gcc) ===
+cmd: gcc -std=c11 -Wall -Wextra -c claude/reconstructed.c -o /tmp/req_gcc.o
+RESULT: SUCCESS
+
+=== 2. Library-slice object (clang) ===
+cmd: clang -std=c11 -Wall -Wextra -c claude/reconstructed.c -o /tmp/req_clang.o
+RESULT: SUCCESS
+
+=== 3. Harness build + link (gcc) ===
+cmd: gcc -std=c11 -Wall -Wextra -DAP_ESCAPE_QUOTES_HARNESS claude/reconstructed.c -o /tmp/req_harness
+RESULT: SUCCESS
+
+=== 4. Harness functional smoke (not part of defect test) ===
+in =[say "hi" \\ end]
+out=[say \"hi\" \\ end] (len=17)

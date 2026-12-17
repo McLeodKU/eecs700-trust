@@ -1,0 +1,13 @@
+[package]
+name = "cwe124_buffer_underwrite_cwe839_negative_08"
+version = "0.1.0"
+edition = "2021"
+
+# No external dependencies: the whole program is reproducible with std only.
+
+[[bin]]
+name = "cwe124_buffer_underwrite_cwe839_negative_08"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

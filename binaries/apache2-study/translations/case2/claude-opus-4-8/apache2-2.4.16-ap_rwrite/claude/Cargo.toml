@@ -1,0 +1,12 @@
+[package]
+name = "apache2_ap_rwrite"
+version = "0.1.0"
+edition = "2021"
+description = "BugSpray Q2 Case 2: Rust recompilation of Apache httpd 2.4.16 ap_rwrite (function-scoped, from disassembly, no decompiler)"
+
+# No external dependencies: the slice is expressible with std only.
+[dependencies]
+
+[[bin]]
+name = "apache2_ap_rwrite"
+path = "src/main.rs"

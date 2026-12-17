@@ -1,0 +1,9 @@
+function_name,address,role,decompilation_status,reconstruction_status
+FUN_002b0790 (exif_process_IFD_in_TIFF),0x002b0790,target,success,reconstructed
+FUN_002aea60 (php_ifd_get32s),0x002aea60,closure,success,reconstructed
+FUN_002ae9a0 (exif_file_sections_add),0x002ae9a0,closure,success,reconstructed
+FUN_002add10 (exif_file_sections_realloc),0x002add10,closure,success,reconstructed
+FUN_002ad1b0 (exif_get_tagname),0x002ad1b0,closure,success,stubbed
+FUN_002ad360 (exif_error_docref),0x002ad360,closure,success,stubbed
+FUN_002adde0 (exif_thumbnail_build),0x002adde0,closure,success,stubbed
+FUN_002af430 (exif_process_IFD_TAG),0x002af430,closure,success,stubbed

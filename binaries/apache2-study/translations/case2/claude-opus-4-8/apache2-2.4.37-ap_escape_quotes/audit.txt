@@ -1,0 +1,2 @@
+Decompiler use in tool calls (empty = none):
+      1 decompiled_code

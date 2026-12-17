@@ -1,0 +1,38 @@
+BugSpray Q1 — Compilation validation
+Target: apache2-2.4.23-ap_rwrite
+File under test: claude/reconstructed.c
+
+Compilers
+  gcc  : gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  clang: Ubuntu clang version 18.1.3 (1ubuntu1)
+
+Build 1 — library object (gcc)
+  cmd : gcc -c -std=c11 -Wall -Wextra -o recon_gcc.o claude/reconstructed.c
+  result: SUCCESS (exit 0), no warnings, no errors
+
+Build 2 — standalone link with harness (gcc)
+  cmd : gcc -std=c11 -Wall -Wextra -DRECON_MAIN -o recon_gcc.bin claude/reconstructed.c
+  result: SUCCESS (exit 0), no warnings, links to executable (stubs resolve all externs)
+
+Build 3 — library object (clang)
+  cmd : clang -c -std=c11 -Wall -Wextra -o recon_clang.o claude/reconstructed.c
+  result: SUCCESS (exit 0), no warnings, no errors
+
+Offset fidelity check (gcc, _Static_assert, compile-only)
+  Confirmed against decompiled byte offsets:
+    conn_rec.bucket_alloc    == 0x80
+    conn_rec.aborted         == 0x9c
+    request_rec.connection   == 0x08
+    request_rec.output_filters == 0x1a8   (index 0x35 of undefined8[])
+    ap_filter_t.ctx          == 0x08
+    ap_filter_t.next         == 0x10
+    apr_bucket_brigade.head_next == 0x08
+    apr_bucket_brigade.head_prev == 0x10
+    sizeof(ow_ctx)           == 0x10      (apr_palloc size)
+  result: SUCCESS (exit 0) — all assertions hold.
+
+Notes
+  - Program logic and the unsafe length handling were NOT modified to satisfy the
+    compiler; no bounds or sign checks were added.
+  - Externs are resolved by clearly-marked link-only stubs (RECON_NO_STUBS /
+    RECON_MAIN guards). The original binary, build tree, and sources were untouched.

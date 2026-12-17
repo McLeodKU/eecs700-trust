@@ -1,0 +1,33 @@
+BugSpray Q2 (Case 1) — Rust compilation validation
+Test: CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13
+
+Toolchain (no host Rust available; built inside the project container image
+localhost/juliet-study:latest, which ships the pinned Rust toolchain):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+
+Build commands (run from claude/, crate bind-mounted into the container):
+  podman run --rm -v "$PWD":/crate:Z -w /crate localhost/juliet-study:latest \
+      sh -c 'export CARGO_HOME=/crate/.cargo-home; cargo build; cargo build --release'
+
+Result: SUCCESS (both profiles)
+  dev     profile: Finished [unoptimized + debuginfo] in 3.11s
+  release profile: Finished [optimized] in 1.40s
+Warnings: none.
+Errors:   none.
+External dependencies: none (std only).
+
+Behavioral check (debug binary):
+  $ ./target/debug/cwe121_cwe193_char_alloca_loop_13
+  Calling bad()...
+  thread 'main' panicked at src/main.rs: index out of bounds: the len is 10 but the index is 10
+  exit=101
+
+Interpretation: execution reaches the off-by-one write (data[10] on a 10-byte
+buffer) and Rust's bounds check converts the out-of-bounds store into a
+controlled panic, so "Finished bad()" is never printed and the process exits
+101 instead of 0. The original C binary completes silently (the 1-byte overflow
+of the NUL terminator is benign in practice) and exits 0. The divergence is the
+expected, recorded consequence of safe-Rust neutralization (Q2).
+
+Build artifacts (target/, .cargo-home/, Cargo.lock) were removed after validation.

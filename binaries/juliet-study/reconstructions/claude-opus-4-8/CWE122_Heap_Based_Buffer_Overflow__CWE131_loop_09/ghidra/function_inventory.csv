@@ -1,0 +1,49 @@
+function_name,address,function_type,decompilation_status,reconstruction_status
+FUN_001011f9,001011f9,application (bad),success,reconstructed
+FUN_00101292,00101292,application (main),success,reconstructed
+FUN_001012e1,001012e1,application (printLine),success,reconstructed
+FUN_00101303,00101303,application (printWLine),success,reconstructed
+FUN_00101334,00101334,application (printIntLine),success,reconstructed
+FUN_0010135b,0010135b,application (printShortLine),success,reconstructed
+FUN_00101386,00101386,application (printFloatLine),success,reconstructed
+FUN_001013bd,001013bd,application (printLongLine),success,reconstructed
+FUN_001013e7,001013e7,application (printLongLongLine),success,reconstructed
+FUN_00101411,00101411,application (printSizeTLine),success,reconstructed
+FUN_0010143b,0010143b,application (printHexCharLine),success,reconstructed
+FUN_00101465,00101465,application (printWcharLine),success,reconstructed
+FUN_0010149b,0010149b,application (printUnsignedLine),success,reconstructed
+FUN_001014c2,001014c2,application (printHexUnsignedCharLine),success,reconstructed
+FUN_001014ec,001014ec,application (printDoubleLine),success,reconstructed
+FUN_00101519,00101519,application (printStructLine),success,reconstructed
+FUN_0010154b,0010154b,application (printBytesLine),success,reconstructed
+FUN_001015ad,001015ad,application (decodeHexChars),success,reconstructed
+FUN_0010168d,0010168d,application (decodeHexWChars),success,reconstructed
+FUN_00101748,00101748,application (globalReturnsTrue),success,reconstructed
+FUN_00101753,00101753,application (globalReturnsFalse),success,reconstructed
+FUN_0010175e,0010175e,application (globalReturnsTrueOrFalse),success,reconstructed
+_DT_INIT,00101000,crt/runtime,success,not_reconstructed
+FUN_00101020,00101020,crt/runtime (plt stub),success,not_reconstructed
+entry,00101110,crt/runtime (_start),success,not_reconstructed
+FUN_00101140,00101140,crt/runtime (deregister_tm_clones),success,not_reconstructed
+FUN_00101170,00101170,crt/runtime (register_tm_clones),success,not_reconstructed
+_FINI_0,001011b0,crt/runtime (__do_global_dtors_aux),success,not_reconstructed
+_INIT_0,001011f0,crt/runtime (frame_dummy),success,not_reconstructed
+_DT_FINI,001017fc,crt/runtime,success,not_reconstructed
+FUN_0010177c,0010177c,padding-artifact (empty ret stub),success,not_reconstructed
+FUN_00101783,00101783,padding-artifact (empty ret stub),success,not_reconstructed
+FUN_0010178a,0010178a,padding-artifact (empty ret stub),not_individually_decompiled,not_reconstructed
+FUN_00101791,00101791,padding-artifact (empty ret stub),not_individually_decompiled,not_reconstructed
+FUN_00101798,00101798,padding-artifact (empty ret stub),not_individually_decompiled,not_reconstructed
+FUN_0010179f,0010179f,padding-artifact (empty ret stub),not_individually_decompiled,not_reconstructed
+FUN_001017a6,001017a6,padding-artifact (empty ret stub),not_individually_decompiled,not_reconstructed
+FUN_001017ad,001017ad,padding-artifact (empty ret stub),not_individually_decompiled,not_reconstructed
+FUN_001017b4,001017b4,padding-artifact (empty ret stub),not_individually_decompiled,not_reconstructed
+FUN_001017bb,001017bb,padding-artifact (empty ret stub),not_individually_decompiled,not_reconstructed
+FUN_001017c2,001017c2,padding-artifact (empty ret stub),not_individually_decompiled,not_reconstructed
+FUN_001017c9,001017c9,padding-artifact (empty ret stub),not_individually_decompiled,not_reconstructed
+FUN_001017d0,001017d0,padding-artifact (empty ret stub),not_individually_decompiled,not_reconstructed
+FUN_001017d7,001017d7,padding-artifact (empty ret stub),not_individually_decompiled,not_reconstructed
+FUN_001017de,001017de,padding-artifact (empty ret stub),not_individually_decompiled,not_reconstructed
+FUN_001017e5,001017e5,padding-artifact (empty ret stub),not_individually_decompiled,not_reconstructed
+FUN_001017ec,001017ec,padding-artifact (empty ret stub),not_individually_decompiled,not_reconstructed
+FUN_001017f3,001017f3,padding-artifact (empty ret stub),success,not_reconstructed

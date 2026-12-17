@@ -1,0 +1,31 @@
+BugSpray Q2 Rust translation -- compilation validation
+Test: CWE127_Buffer_Underread__CWE839_negative_07
+
+Toolchain (run inside container localhost/juliet-study:latest, Debian trixie
+stable toolchain; host has no rustc/cargo):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+
+Build command (from claude/):
+  cargo build --release
+
+Result: SUCCESS (exit 0)
+  Compiling cwe127_buffer_underread_cwe839_negative_07 v0.1.0 (/work)
+   Finished `release` profile [optimized] target(s) in 1.63s
+
+Warnings: none.
+External dependencies: none.
+
+Runtime check (release binary, empty stdin):
+  $ ./target/release/cwe127_buffer_underread_cwe839_negative_07
+  Calling bad()...
+
+  thread 'main' panicked at src/main.rs:83:28:
+  index out of bounds: the len is 10 but the index is 18446744073709551611
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  EXIT=101
+
+Interpretation: the original negative index (data = -5) is cast to usize,
+producing 18446744073709551611; Rust's mandatory bounds check converts the C
+buffer under-read into a deterministic panic (exit 101) rather than reading
+adjacent stack memory. See ../claude/translation_notes.md.

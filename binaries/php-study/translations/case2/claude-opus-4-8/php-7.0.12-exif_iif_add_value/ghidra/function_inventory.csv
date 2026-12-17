@@ -1,0 +1,9 @@
+function_name,address,role,disassembly_status,translation_status
+exif_iif_add_value (FUN_00105df0),00105df0,target,success,translated
+php_strnlen (FUN_00104f40),00104f40,closure,success,translated
+php_ifd_get32 (FUN_00104f80),00104f80,closure,success,translated
+_safe_erealloc (thunk),00104358,closure,not_disassembled_thunk,modeled_as_vec_growth
+_estrdup (thunk),00104218,closure,not_disassembled_thunk,modeled_std
+_estrndup (thunk),00104338,closure,not_disassembled_thunk,modeled_std
+_safe_emalloc (thunk),00104220,closure,not_disassembled_thunk,modeled_as_vec
+strlen (thunk),00104228,closure,not_disassembled_thunk,modeled_std

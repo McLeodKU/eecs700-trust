@@ -1,0 +1,31 @@
+BugSpray Q2 (Case 1) - Rust translation compilation validation
+Test: CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31
+
+Toolchain (run inside localhost/juliet-study container; no Rust on host):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+  edition = 2021, no external dependencies
+
+Build commands (run from claude/):
+  $ cargo build            # debug
+  $ cargo build --release  # release
+
+Result: SUCCESS (both profiles)
+
+  debug:   Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.22s
+  release: Finished `release` profile [optimized] target(s) in 1.46s
+
+Warnings: none.
+Errors:   none.
+
+Behavioral sanity checks (release binary, stdin -> program):
+  input "5"   -> "Calling bad()...", 10 ints (index 5 == 1), "Finished bad()", exit 0
+  input "-3"  -> "Calling bad()...", "ERROR: Array index is negative.", "Finished bad()", exit 0
+  input "15"  -> "Calling bad()...", then PANIC
+                 "index out of bounds: the len is 10 but the index is 15", exit 101
+
+The index-15 case is exactly the original CWE-122 heap buffer overflow path.
+In the C binary it writes one int past the 40-byte heap allocation; in safe
+Rust the Vec bounds check converts it into a clean panic (no memory
+corruption). The defect is neutralized by safe Rust semantics, not by any
+change to program logic.

@@ -1,0 +1,5 @@
+function_name,address,role,disassembly_status,translation_status
+ap_rwrite,0x00144e00,target,disassembled,translated
+buffer_output (FUN_00142c50),0x00142c50,closure,disassembled,translated
+insert_old_write (FUN_00142bc0),0x00142bc0,closure,disassembled,translated
+ap_filter_flush,0x00140c80,closure,disassembled,translated

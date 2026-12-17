@@ -1,0 +1,35 @@
+BugSpray Q2 Case 2 - Rust recompilation build validation
+=========================================================
+Test: CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13
+
+Toolchain (run inside docker.io/library/rust:latest container via podman):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition = 2021, no external dependencies
+
+Build commands (from claude/, crate mounted at /work):
+  cargo build            -> SUCCESS
+      Compiling cwe124_buffer_underwrite_wchar_t_alloca_memcpy_13 v0.1.0 (/work)
+      Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.21s
+  cargo build --release  -> SUCCESS
+      Compiling cwe124_buffer_underwrite_wchar_t_alloca_memcpy_13 v0.1.0 (/work)
+      Finished `release` profile [optimized] target(s) in 0.44s
+
+Warnings: none.
+Errors:   none.
+
+Runtime observation (release binary):
+  stdout:
+      Calling bad()...
+  then:
+      thread 'main' panicked at src/main.rs:278:
+      index out of bounds: the len is 100 but the index is 18446744073709551608
+  exit status: 101
+
+  This panic is the expected, faithful safe-Rust outcome: the original binary's
+  `data = dataBadBuffer - 8` followed by a 100-element memcpy writes 8 wchar_t
+  BEFORE the buffer. In Rust the destination index (-8, i.e. usize 2^64-8) is
+  bounds-checked by the Vec index and the write is refused via panic rather than
+  silently corrupting adjacent memory. The memory-safety defect is neutralized.
+  Divergence from the original (which silently underwrites and then prints 99
+  'C' characters and "Finished bad()") is the intended demonstration of Q2.

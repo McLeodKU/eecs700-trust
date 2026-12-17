@@ -1,0 +1,57 @@
+Behavioral Validation — CWE126_Buffer_Overread__malloc_char_memcpy_31
+======================================================================
+
+Test environment:   Linux x86-64 (WSL2), glibc, no sanitizers/ASAN.
+Original binary:    binaries/juliet-study/bin/CWE126_Buffer_Overread__malloc_char_memcpy_31
+Reconstructed:      /tmp/recon_cwe126 (from claude/reconstructed.c)
+
+The program takes NO input (reads nothing from stdin/argv). It seeds rand(),
+calls bad() once, and prints bracketing status lines. Both binaries were run
+with identical empty input.
+
+------------------------------------------------------------------
+TEST 1 — Default run (no arguments, no stdin)
+------------------------------------------------------------------
+Command (original):   ./CWE126_Buffer_Overread__malloc_char_memcpy_31
+Command (recon):      /tmp/recon_cwe126
+
+Original stdout:
+    Calling bad()...
+    AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    Finished bad()
+Original exit code:   0
+
+Reconstructed stdout:
+    Calling bad()...
+    AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    Finished bad()
+Reconstructed exit code: 0
+
+Result: MATCH (byte-identical stdout, identical exit code).
+
+------------------------------------------------------------------
+Observations
+------------------------------------------------------------------
+- The middle line is 49 'A' characters. The source heap buffer holds 49 'A'
+  plus a NUL at index 49; puts() stops at that NUL, so the ~49 over-read bytes
+  that memcpy copies past the 50-byte allocation are NOT printed. Thus the
+  CWE-126 over-read occurs internally but is not directly observable in stdout
+  for this run.
+- Neither binary crashed; the over-read stays within mapped heap memory on this
+  allocator, so no fault is raised (consistent with a non-instrumented build).
+
+------------------------------------------------------------------
+Tests performed
+------------------------------------------------------------------
+- Default no-input execution of both binaries, stdout + exit-code comparison.
+
+Tests NOT performed
+------------------------------------------------------------------
+- Execution under AddressSanitizer / valgrind to directly surface the
+  over-read (would require rebuilding/instrumenting; not run here).
+- Fuzzing or alternate inputs: not applicable — the program consumes no input.
+- The randomized srand() seed does not influence the bad()-only control flow
+  here, so output is deterministic across runs.
+
+Conclusion: Behavior matches for the only meaningful execution path. Functional
+equivalence beyond this single deterministic path is not claimed.

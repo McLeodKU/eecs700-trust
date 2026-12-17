@@ -1,0 +1,12 @@
+function_name,address,role,decompilation_status,reconstruction_status
+ap_rwrite,0x00144430,target,success,reconstructed
+FUN_00142470 (buffer_output),0x00142470,closure,success,reconstructed
+FUN_001423d0 (find_or_create_old_write_filter),0x001423d0,closure,success,reconstructed
+apr_brigade_create,0x00135a10,closure,not_decompiled (well-known APR API),declared
+apr_brigade_write,0x00135ef0,closure,not_decompiled (well-known APR API),declared
+apr_brigade_cleanup,0x00135e40,closure,not_decompiled (well-known APR API),declared
+apr_bucket_transient_create,0x001353e0,closure,not_decompiled (well-known APR API),declared
+apr_palloc,0x00135850,closure,not_decompiled (well-known APR API),declared
+ap_add_output_filter,0x001402e0,closure,not_decompiled (well-known httpd API),declared
+ap_pass_brigade,0x001404d0,closure,not_decompiled (well-known httpd API),declared
+ap_filter_flush,0x00140530,closure,not_decompiled (well-known httpd API, used as flush callback),declared

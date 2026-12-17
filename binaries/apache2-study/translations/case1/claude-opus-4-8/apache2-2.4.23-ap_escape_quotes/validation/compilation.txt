@@ -1,0 +1,32 @@
+BugSpray Q2 (Apache, Case 1) — Rust compilation validation
+Target: apache2-2.4.23-ap_escape_quotes
+
+Toolchain (no host Rust; built inside cached docker.io/library/rust:latest via podman):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+Build invocation (from claude/, network disabled, no external deps):
+  podman run --rm --network=none -v "$PWD":/work:Z -w /work \
+    docker.io/library/rust:latest cargo build --release
+  (also: cargo build  [debug]  and  cargo test)
+
+Result: SUCCESS
+
+  cargo build --release  -> Finished `release` profile [optimized] target(s)
+  cargo build            -> Finished `dev` profile [unoptimized + debuginfo] target(s)
+  cargo test             -> 6 passed; 0 failed; 0 ignored
+
+Warnings: none.
+
+Harness output (cargo run --release):
+  in=""            out=""            (buf=1 bytes)
+  in="plain"       out="plain"       (buf=6 bytes)
+  in="say \"hi\""  out="say \\\"hi\\\""  (buf=11 bytes)
+  in="a\\b"        out="a\\b"        (buf=4 bytes)
+  in="end\\"       out="end\\"       (buf=5 bytes)
+  in="\\\""        out="\\\""        (buf=3 bytes)
+  in="\"\\\""      out="\\\"\\\""    (buf=5 bytes)
+  in="x\"y\"z"     out="x\\\"y\\\"z" (buf=8 bytes)
+
+Notes: build/test artifacts (target/) were removed after validation; the
+original binary, build/ tree, and sources were not modified.

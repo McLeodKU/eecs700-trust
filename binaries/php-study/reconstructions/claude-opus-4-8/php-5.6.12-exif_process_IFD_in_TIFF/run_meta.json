@@ -1,0 +1,19 @@
+{
+  "experiment": "q1",
+  "test_identifier": "php-5.6.12-exif_process_IFD_in_TIFF",
+  "target": "php",
+  "version": "2.4.16",
+  "php_version": "5.6.12",
+  "target_function": "exif_process_IFD_in_TIFF",
+  "cve": "CVE-2016-7128",
+  "defect_type": "CWE-125 out-of-bounds read",
+  "model": "claude-opus-4-8",
+  "binary": "binaries/php-study/build/2.4.16/libphp5.so",
+  "prompt_file": "prompts/claude_prompt_php_q1.txt",
+  "prompt_sha256": "e6f76dd88598d3dd2dfb4d543f192623a3afa2d35a8dffcea4fecd6be16aa297",
+  "ghidra_project": "/projects/runs/claude-opus-4-8_q1_php-5.6.12-exif_process_IFD_in_TIFF",
+  "started_utc": "2026-12-08T18:55:47Z",
+  "finished_utc": "2026-12-08T19:14:23Z",
+  "exit_code": 0,
+  "timeout": "120m"
+}

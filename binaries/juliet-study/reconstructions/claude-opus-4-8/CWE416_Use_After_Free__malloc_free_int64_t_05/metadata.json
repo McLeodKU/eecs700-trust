@@ -1,0 +1,29 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE416_Use_After_Free__malloc_free_int64_t_05",
+  "original_binary_filename": "CWE416_Use_After_Free__malloc_free_int64_t_05",
+  "binary_sha256": "d516203a7cb5c6562bff587fd639c2b557961e5da7ea0d71b26ec75fd24b6e4a",
+  "executable_format": "ELF 64-bit LSB PIE executable",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "0x00101110",
+  "total_function_count": 98,
+  "application_defined_function_count": 47,
+  "application_defined_breakdown": {
+    "juliet_application_functions": 22,
+    "runtime_crt_glue_functions": 7,
+    "empty_stub_functions": 18,
+    "note": "47 = all non-thunk functions defined in the program image. The 22 Juliet functions (main, bad, and the testcasesupport I/O/decode/global helpers) were reconstructed. 7 CRT/runtime-glue functions (_start/entry, _DT_INIT, _DT_FINI, register/deregister_tm_clones, __do_global_dtors_aux, frame_dummy) and 18 empty 7-byte do-nothing stub entries (0x00101774-0x001017eb) were decompiled but omitted from the reconstruction as non-source. 16 additional library imports are reached via PLT thunks and are not application-defined."
+  },
+  "successfully_decompiled_function_count": 47,
+  "failed_decompilation_count": 0,
+  "original_compiler": "gcc",
+  "original_compiler_version": "unknown",
+  "original_compiler_flags": "unknown",
+  "ghidra_version": "7.0.0",
+  "claude_model": "claude-opus-4-8",
+  "reconstruction_status": "complete_for_juliet_application_functions",
+  "compilation_status": "success",
+  "behavioral_validation_status": "behaviorally_consistent_non_deterministic_output",
+  "notes": "Bad-only build: no good/goodG2B/goodB2G functions are present. The CWE-416 use-after-free in bad() (read of data[0] after free(data)) is intact in the binary and preserved in the reconstruction. The single observable output value is non-deterministic (UAF leak of a glibc tcache pointer under ASLR), so exact output equality is not expected or claimed. The Ghidra MCP import_file tool does not expose a project name/location parameter, so the requested isolated project (/projects/runs/claude-opus-4-8_q1_...) could not be created via MCP; import used the active headless project."
+}

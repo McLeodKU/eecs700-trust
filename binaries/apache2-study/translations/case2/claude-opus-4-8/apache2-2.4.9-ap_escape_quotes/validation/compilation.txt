@@ -1,0 +1,26 @@
+BugSpray Q2 Case 2 — compilation validation
+Test identifier: apache2-2.4.9-ap_escape_quotes
+
+Toolchain (no host cargo; built in docker.io/library/rust:latest via podman):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+Build commands (run from claude/):
+  cargo build            -> SUCCESS (dev profile, 1.08s)
+  cargo build --release  -> SUCCESS (release profile, 0.41s)
+  cargo test             -> SUCCESS (7 passed; 0 failed)
+
+Warnings: none.
+Errors:   none.
+
+Test results:
+  test tests::backslash_pair_preserved ... ok
+  test tests::backslash_quote_sequence ... ok
+  test tests::empty ... ok
+  test tests::plain ... ok
+  test tests::quote_gets_backslash ... ok
+  test tests::size_exact_and_nul_terminated ... ok
+  test tests::trailing_backslash_single ... ok
+  test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+No external dependencies; Rust 2021 edition; stable toolchain.
