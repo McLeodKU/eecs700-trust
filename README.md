@@ -19,9 +19,8 @@ running in rootless Podman.
 | `binaries/collect_lamp_metrics.py` | Collects per-run metrics for the Apache and PHP experiments into one CSV |
 | `binaries/lamp_q2_exec.py`, `binaries/lamp-q2-analyze.sh` | Builds and runs the Apache/PHP Q2 Rust ports (inside the Juliet container) |
 
-Ghidra project databases (`ghidra-projects/`) and bulk downloads that the
-study scripts re-create (e.g. `binaries/apache2-study/build/`) are not tracked.
-The study folders under `binaries/` are tracked.
+Main binaries/ directories to observe are juliet-study and apache2-study. Each of these have an additional README.md with a brief set of instructions.  
+Note: First run of apache2-study will take a LONG time since the container is being built with buildah. 
 
 ## Setup
 
@@ -49,11 +48,12 @@ The pod has no network access (loopback only), so it is safe for untrusted
 binaries. It does not start on its own after a reboot; run
 `./podman-ghidra-mcp.sh up` again.
 
-## Analyzing a binary - Claude code
+## Analyzing a binary 
 
-1. Copy the file into `binaries/`. (Denote if obfuscation was applied or not)
-2. Start Claude Code from this directory and check that `ghidra` shows as connected in `/mcp`.
+1. Copy the file into `binaries/`. (juliet binaries are stripped)
+2. Start Claude Code or codex from this directory and check that `ghidra` shows as connected.
 3. Import the file by its **container** path, `/binaries/<name>`, not by the host path.
+4. Use one of the prompts provided in `/prompts/<name>`.
 
 | Host | Container |
 |---|---|
@@ -72,5 +72,5 @@ agent, target and question:
 
 ## Dataset of vulnerable programs
 
-- **Juliet** (NIST SARD test suite): see [`binaries/juliet-study/`](binaries/juliet-study/README.md)
+- **Juliet**: see [`binaries/juliet-study/`](binaries/juliet-study/README.md)
 - **Apache httpd** (Debian-built 2.4.x binaries with known CVEs): see [`binaries/apache2-study/`](binaries/apache2-study/README.md)
