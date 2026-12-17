@@ -1,0 +1,2 @@
+function_name,address,role,decompilation_status,translation_status
+ap_strcmp_match,0013a060,target,success,translated

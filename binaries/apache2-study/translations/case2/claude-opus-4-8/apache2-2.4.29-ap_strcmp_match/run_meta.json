@@ -1,0 +1,18 @@
+{
+  "experiment": "q2c2",
+  "test_identifier": "apache2-2.4.29-ap_strcmp_match",
+  "target": "apache",
+  "version": "2.4.29",
+  "target_function": "ap_strcmp_match",
+  "cve": "CVE-2022-28615",
+  "defect_type": "CWE-125 out-of-bounds read",
+  "model": "claude-opus-4-8",
+  "binary": "binaries/apache2-study/build/2.4.29/rootfs/usr/sbin/apache2",
+  "prompt_file": "prompts/claude_prompt_apache_q2_case2.txt",
+  "prompt_sha256": "d8a420b14c0646d824a3b8581e4e36ac69c6cc843838ea4bd6eedac2a3b3c66a",
+  "ghidra_project": "/projects/runs/claude-opus-4-8_q2c2_apache2-2.4.29-ap_strcmp_match",
+  "started_utc": "2026-12-08T17:20:44Z",
+  "finished_utc": "2026-12-08T17:27:16Z",
+  "exit_code": 0,
+  "timeout": "120m"
+}

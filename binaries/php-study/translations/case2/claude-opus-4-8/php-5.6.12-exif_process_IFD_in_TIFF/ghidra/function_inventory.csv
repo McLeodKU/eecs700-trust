@@ -1,0 +1,9 @@
+function_name,address,role,disassembly_status,translation_status
+exif_process_IFD_in_TIFF (FUN_002b2500),0x002b2500,target,success,recompiled
+exif_file_sections_add (FUN_002b0170),0x002b0170,closure,success,recompiled
+exif_file_section_realloc (FUN_002af9d0),0x002af9d0,closure,success,recompiled
+php_ifd_get32u (FUN_002af580),0x002af580,closure,success,recompiled
+exif_get_tagname (FUN_002aeed0),0x002aeed0,closure,success,stub
+exif_error_docref (FUN_002af110),0x002af110,closure,success,stub
+exif_thumbnail_build (FUN_002b0230),0x002b0230,closure,success,stub
+exif_process_IFD_TAG (FUN_002b1160),0x002b1160,closure,success,stub

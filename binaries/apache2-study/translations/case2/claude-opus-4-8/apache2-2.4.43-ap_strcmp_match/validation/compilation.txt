@@ -1,0 +1,38 @@
+BugSpray Q2, Case 2 — compilation validation
+Target: apache2-2.4.43-ap_strcmp_match
+
+Toolchain (podman image docker.io/library/rust:latest; no host cargo available):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+Edition: 2021 (pinned in Cargo.toml)
+External dependencies: none
+
+Build command (run inside container, crate mounted read-write, --network=none):
+  cargo build --release
+
+Result: SUCCESS
+  Compiling ap_strcmp_match v0.1.0 (/work)
+  Finished `release` profile [optimized] target(s) in 0.61s
+
+Warnings: none
+
+Tests command:
+  cargo test
+Result: SUCCESS
+  test tests::literal_and_wildcards ... ok
+  test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+Demonstration run (./target/release/ap_strcmp_match):
+  ap_strcmp_match("index.html", "*.html") = 0
+  ap_strcmp_match("index.html", "*.css") = -1
+  ap_strcmp_match("abc", "a?c") = 0
+  ap_strcmp_match("abc", "a?d") = 1
+  ap_strcmp_match("anything", "*") = 0
+  ap_strcmp_match("", "*") = 0
+  ap_strcmp_match("x", "") = 1
+  ap_strcmp_match("", "") = 0
+  ap_strcmp_match("foobar", "foo*bar") = 0
+  ap_strcmp_match("foobarbar", "foo*bar") = 0
+
+Note: the build target/ directory was removed after validation to keep the
+artifact tree clean; re-run the cargo commands above to reproduce.

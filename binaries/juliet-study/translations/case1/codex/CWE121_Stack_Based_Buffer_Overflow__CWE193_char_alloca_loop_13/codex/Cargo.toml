@@ -1,0 +1,6 @@
+[package]
+name = "cwe121_char_alloca_loop_13"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]

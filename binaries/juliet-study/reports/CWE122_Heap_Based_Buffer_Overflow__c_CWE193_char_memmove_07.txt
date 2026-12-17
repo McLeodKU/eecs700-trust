@@ -1,0 +1,93 @@
+file:     src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c
+sha256:   a3d08a6ffa5847194195d2aa998b07dc537d87423730e4b1b6005285d7d8fd75
+date:     2026-11-06T02:50:05+00:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    12
+analyzer: Debian clang version 19.1.7 (3+b1)
+asan cc:  Debian clang version 19.1.7 (3+b1)
+
+== SUMMARY ==
+static:   1 warning(s)
+          src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:48:9: warning: Memory copy function overflows the destination buffer [alpha.unix.cstring.OutOfBounds]
+asan:     AddressSanitizer: heap-buffer-overflow (WRITE of size 11)  at __asan_memmove (/tmp/tmp.JUkk84NgOs/asan+0xca519) (BuildId: 8c9247862ef8e853b1b596fcc959d063334293a5)
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:48:9: warning: Memory copy function overflows the destination buffer [alpha.unix.cstring.OutOfBounds]
+   48 |         memmove(data, source, (strlen(source) + 1) * sizeof(char));
+      |         ^
+src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:132:5: note: Calling 'CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07_bad'
+  132 |     CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07_bad();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:38:8: note: 'staticFive' is equal to 5
+   38 |     if(staticFive==5)
+      |        ^~~~~~~~~~
+src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:38:5: note: Taking true branch
+   38 |     if(staticFive==5)
+      |     ^
+src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:42:13: note: Assuming 'data' is not equal to NULL
+   42 |         if (data == NULL) {exit(-1);}
+      |             ^~~~~~~~~~~~
+src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:42:9: note: Taking false branch
+   42 |         if (data == NULL) {exit(-1);}
+      |         ^
+src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:48:9: note: Memory copy function overflows the destination buffer
+   48 |         memmove(data, source, (strlen(source) + 1) * sizeof(char));
+      |         ^       ~~~~
+1 warning generated.
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==500==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50200000001a at pc 0x564fded6651a bp 0x7ffefd535670 sp 0x7ffefd534e30
+WRITE of size 11 at 0x50200000001a thread T0
+    #0 0x564fded66519 in __asan_memmove (/tmp/tmp.JUkk84NgOs/asan+0xca519) (BuildId: 8c9247862ef8e853b1b596fcc959d063334293a5)
+    #1 0x564fdeda9a1c in CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07_bad /work/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:48:9
+    #2 0x564fdeda9ab6 in main /work/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:132:5
+    #3 0x7f68f1a1fca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #4 0x7f68f1a1fd64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #5 0x564fdecc83c0 in _start (/tmp/tmp.JUkk84NgOs/asan+0x2c3c0) (BuildId: 8c9247862ef8e853b1b596fcc959d063334293a5)
+
+0x50200000001a is located 0 bytes after 10-byte region [0x502000000010,0x50200000001a)
+allocated by thread T0 here:
+    #0 0x564fded681f3 in malloc (/tmp/tmp.JUkk84NgOs/asan+0xcc1f3) (BuildId: 8c9247862ef8e853b1b596fcc959d063334293a5)
+    #1 0x564fdeda99b8 in CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07_bad /work/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:41:24
+    #2 0x564fdeda9ab6 in main /work/src/CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07.c:132:5
+    #3 0x7f68f1a1fca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow (/tmp/tmp.JUkk84NgOs/asan+0xca519) (BuildId: 8c9247862ef8e853b1b596fcc959d063334293a5) in __asan_memmove
+Shadow bytes around the buggy address:
+  0x501ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x502000000000: fa fa 00[02]fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==500==ABORTING

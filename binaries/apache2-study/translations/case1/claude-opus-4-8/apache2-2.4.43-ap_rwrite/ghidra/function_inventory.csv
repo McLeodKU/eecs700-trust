@@ -1,0 +1,13 @@
+function_name,address,role,decompilation_status,translation_status
+ap_rwrite,0x00144e00,target,success,translated
+FUN_00142c50,0x00142c50,closure,success,translated
+FUN_00142bc0,0x00142bc0,closure,success,translated
+apr_brigade_create,external,closure,not_decompiled_library,stubbed
+apr_brigade_write,external,closure,not_decompiled_library,stubbed
+apr_bucket_transient_create,external,closure,not_decompiled_library,stubbed
+ap_pass_brigade,external,closure,not_decompiled_library,stubbed
+apr_brigade_cleanup,external,closure,not_decompiled_library,stubbed
+apr_palloc,external,closure,not_decompiled_library,stubbed
+ap_add_output_filter,external,closure,not_decompiled_library,stubbed
+ap_filter_flush,0x00140c80,closure,not_decompiled_out_of_scope,stubbed
+ap_old_write_func,0x001aa0a0,closure,global_data_reference,modeled_global

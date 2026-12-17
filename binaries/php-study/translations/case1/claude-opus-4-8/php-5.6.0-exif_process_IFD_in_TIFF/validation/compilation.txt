@@ -1,0 +1,56 @@
+BugSpray Q2 (PHP, Case 1) — Rust compilation validation
+Target: exif_process_IFD_in_TIFF (FUN_002b0790) from libphp5.so
+
+BUILD COMMAND (intended)
+    cd claude/ && cargo build && cargo build --release && cargo test
+
+RESULT: NOT EXECUTED — no Rust toolchain available in the permitted environment.
+
+TOOLCHAIN PROBE
+    command -v cargo        -> not found
+    command -v rustc        -> not found
+    command -v rustup       -> not found
+    ~/.cargo/bin            -> absent
+    /usr/local/bin/{rustc,cargo} -> absent
+    Rust/cargo version      -> unknown (no toolchain installed)
+
+WHY NOT BUILT
+    This run's "Run isolation" rules explicitly forbid running podman and
+    accessing the network. The host has no stable Rust toolchain installed,
+    and the only available ways to obtain one (a local podman Rust image, or
+    a network install via rustup) are both disallowed for this task. Per the
+    experiment's instruction to "report the limitation rather than inventing
+    a tool or silently skipping it," the build was not run rather than
+    circumvented.
+
+MANUAL STATIC REVIEW (in lieu of a compiler run)
+    The crate was reviewed by hand against the Rust 2021 rules most likely to
+    break a first build. Findings and mitigations:
+
+    - Fixed before finalizing: a closure in main() captured `f: Vec<u8>`
+      mutably while `f` was also extended afterwards (borrow conflict).
+      Replaced with a free `fn push_entry(f: &mut Vec<u8>, ...)`.
+    - Default-derivable ImageInfoType: every field is Default-constructible
+      (Vec, Option, integers), so `..Default::default()` literals are valid.
+    - Two-phase borrows: `info.seek(info.thumbnail_offset)` and
+      `info.read(&mut buf, size)` use Copy args / disjoint locals — accepted
+      under NLL two-phase borrow rules.
+    - Recursion (exif_process_IFD_in_TIFF -> itself) operates on an owned
+      local `dir: Vec<u8>` clone, so no &mut ImageInfoType borrow is held
+      across the recursive calls.
+    - Operator precedence checked: `(mask & 0x16c) != 0` (bitwise `&` binds
+      tighter than `!=` in Rust) matches the intended C semantics.
+    - All reads go through bounds-checked slice indexing; no `unsafe`.
+    - `#![allow(dead_code)]` silences the intentionally-unused engine model
+      (PhpStream) and exif_get_tagname helper.
+
+    Expected warnings (non-fatal): unused helper/struct (suppressed via
+    allow). No errors were found by inspection, but this is a manual review,
+    not a verified compiler result — treat compilation status as UNVERIFIED.
+
+HOW TO VERIFY ELSEWHERE
+    On any host with a stable Rust toolchain:
+        cd claude/ && cargo build --release && cargo test
+    The bundled main() parses a minimal in-memory little-endian TIFF IFD and
+    asserts width=640, height=480; three unit tests cover the truncation
+    guard, the 101-level nesting guard, and the format-table bounds accessor.

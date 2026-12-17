@@ -1,0 +1,4 @@
+function_name,address,role,decompilation_status,reconstruction_status
+exif_iif_add_value (FUN_00105df0),0x00105df0,target,success,reconstructed
+php_strnlen (FUN_00104f40),0x00104f40,closure,success,reconstructed
+php_ifd_get32u (FUN_00104f80),0x00104f80,closure,success,reconstructed

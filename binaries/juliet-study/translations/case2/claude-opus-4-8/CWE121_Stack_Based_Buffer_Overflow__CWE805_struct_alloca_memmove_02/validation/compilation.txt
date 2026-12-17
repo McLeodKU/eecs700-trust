@@ -1,0 +1,37 @@
+BugSpray Q2 / Case 2 — Rust compilation validation
+Test: CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memmove_02
+
+Toolchain (no host Rust available; built inside localhost/juliet-study:latest,
+Debian trixie stable toolchain, no network/rustup):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+
+Build command (run from claude/):
+  podman run --rm -v "$PWD":/crate:Z -w /crate localhost/juliet-study:latest \
+      bash -c 'cargo build && cargo build --release'
+
+Result: SUCCESS (both debug and release)
+
+  === debug ===
+  Compiling cwe121_cwe805_struct_alloca_memmove_02 v0.1.0 (/crate)
+  Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.69s
+  === release ===
+  Compiling cwe121_cwe805_struct_alloca_memmove_02 v0.1.0 (/crate)
+  Finished `release` profile [optimized] target(s) in 1.31s
+
+Warnings: none.
+Errors:   none.
+
+Runtime observation (release binary):
+  $ ./target/release/cwe121_cwe805_struct_alloca_memmove_02
+  Calling bad()...
+
+  thread 'main' panicked at src/main.rs:63:9:
+  range end index 100 out of range for slice of length 51
+  EXIT=101
+
+Interpretation: the overflowing memmove (100 structs into a 51-struct stack
+buffer) is turned into a safe-Rust slice bounds check that panics before any
+out-of-bounds write occurs. The original stack-buffer-overflow defect is
+neutralized; exit status becomes 101 (panic) and "Finished bad()" is not
+printed, which is the recorded behavioral divergence.

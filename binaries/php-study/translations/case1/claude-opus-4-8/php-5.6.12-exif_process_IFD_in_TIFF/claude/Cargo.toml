@@ -1,0 +1,12 @@
+[package]
+name = "exif_process_ifd_in_tiff"
+version = "0.1.0"
+edition = "2021"
+description = "Faithful Rust port of PHP 5.6.12 exif_process_IFD_in_TIFF (FUN_002b2500) and its minimal closure, recovered via Ghidra from libphp5.so (BugSpray Q2, Case 1)."
+
+[[bin]]
+name = "exif_process_ifd_in_tiff"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

@@ -1,0 +1,57 @@
+Behavioral validation
+=====================
+
+Environment: Linux x86-64 (WSL2). Both executables run in the same shell
+sandbox. The program takes no input (argv ignored) and is deterministic in
+its observable output (the srand/time seeding affects only stubbed/unused
+good paths).
+
+Tests PERFORMED
+---------------
+
+Test 1: Default run, no arguments.
+  Original binary:
+    binaries/juliet-study/bin/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_09
+  Reconstruction:
+    gcc -O0 -g -Wall -Wextra -o /tmp/recon_cwe122 claude/reconstructed.c
+
+  Original stdout:
+    Calling bad()...
+    CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+    Finished bad()
+    (exit code 0)
+
+  Reconstruction stdout:
+    Calling bad()...
+    CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+    Finished bad()
+    (exit code 0)
+
+  Result: IDENTICAL stdout and identical exit code (0).
+  The middle line is 99 'C' characters (snprintf truncates the 99-char
+  source to a 99-byte string + NUL terminator).
+
+Notes on the vulnerability
+--------------------------
+- bad() allocates a 50-byte heap buffer, then calls
+  snprintf(data, 100, "%s", source) where source is 99 'C' + NUL.
+  The size argument (100) exceeds the 50-byte allocation, so up to ~50 bytes
+  are written past the end of the heap chunk (CWE-122 / CWE-805).
+- On both binaries glibc did NOT abort for this run: the overflow fell within
+  the chunk's usable slack / adjacent top-chunk region and was not detected by
+  free(). This matches between original and reconstruction (both exit 0, no
+  "free(): corruption" / SIGABRT observed).
+- The overflow is data-dependent on heap layout; a crash is possible under
+  different allocators or hardening. Not exercised further here.
+
+Tests NOT performed
+-------------------
+- No fuzzing or alternate heap-layout / allocator-hardening configurations
+  (e.g. MALLOC_CHECK_, ElectricFence, ASAN) were run.
+- No instruction-level / memory-state equivalence check beyond stdout+exit.
+
+Conclusion
+----------
+Observable stdout and exit code are identical for the one deterministic
+input available. This is consistent with functional equivalence for the
+program's single code path but is not a proof of full equivalence.

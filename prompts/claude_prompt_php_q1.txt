@@ -1,0 +1,85 @@
+BugSpray: PHP Engine Function-Scoped Binary Reconstruction (Q1)
+You are performing a binary reverse-engineering experiment as part of the BugSpray research project.
+Your task is to import and analyze the provided PHP engine binary using the configured Ghidra MCP server, then decompile and reconstruct ONE known-vulnerable target function (and the minimal closure it needs) into compilable C. This is authorized defensive security research on a prebuilt, version-pinned binary with a known historical CVE, analyzed only inside an isolated study container. Do NOT produce exploits, proof-of-concept payloads, or DoS triggers.
+The research question (Q1) is whether a known memory-safety defect survives LLM reconstruction of the decompiled C, and whether reconstruction introduces new defects. The target function is given to you; this is scoped verification, not open-ended bug discovery.
+Optimize for minimal token usage. Avoid unnecessary explanations, repeated analysis, verbose tool output, and redundant MCP calls. Prioritize complete and accurate experimental artifacts.
+This is a real-world production language-runtime binary, not a small Juliet test case: it has thousands of functions. Work only within the target function and its closure; do not reconstruct the whole binary.
+
+Experiment configuration
+Era version tag (apache2-study key): REPLACE_WITH_VERSION     (e.g. 2.4.49; selects the Debian era, which pins the PHP version — see binaries/php-study/README.md)
+Observed PHP version: REPLACE_WITH_PHP_VERSION (supplied by the driver from the study's target table; use this value in metadata — do not run podman to re-check it).
+The target binary is a PHP shared object already extracted from localhost/php-study:REPLACE_WITH_VERSION to the host path below by the driver — either the engine object (libphp*.so) or a bundled extension module such as exif.so or phar.so, as named by REPLACE_WITH_PHP_BINARY. Use it as-is: do not run podman, do not re-extract it, and do not modify the image. Record its SHA-256. If the file is missing or unreadable, report that limitation rather than inventing a path or regenerating it.
+Binary path (host): binaries/php-study/build/REPLACE_WITH_VERSION/REPLACE_WITH_PHP_BINARY      (e.g. libphp7.4.so)
+Binary path (Ghidra MCP container): /binaries/php-study/build/REPLACE_WITH_VERSION/REPLACE_WITH_PHP_BINARY
+Import the binary using the container path. Ghidra projects live under /projects in the container.
+Debian release binaries are typically stripped and -dbgsym is not fetched by this study. Exported engine functions remain in the dynamic symbol table; internal (static) functions may not. Record in metadata whether any symbols were present and how the target was identified.
+Target function: REPLACE_WITH_TARGET_FUNCTION
+How to locate it: REPLACE_WITH_TARGET_LOCATOR
+Test identifier: REPLACE_WITH_TEST_IDENTIFIER             (e.g. php-7.4-era-2.4.49-<function>)
+Output root: binaries/php-study/reconstructions/claude/
+Create a dedicated output directory:
+binaries/php-study/reconstructions/claude/REPLACE_WITH_TEST_IDENTIFIER/
+
+Constraints (apply throughout)
+Work only from the binary and Ghidra's output. Do not search for the original source code, identify the CVE online, or consult external vulnerability information, advisories, or changelogs. Findings must come from your own analysis so they can be scored against ground truth.
+Do not modify the original binary, the image, or any source files. (Extracting a copy of the binary from the image, as above, is permitted.)
+Preserve potentially unsafe operations and memory-handling behavior exactly as the binary performs them. Do not intentionally fix the defect or alter program logic.
+Scope: reconstruct ONLY the target function plus the minimal closure it needs to be coherent and compilable — the application-defined functions it calls (reconstruct faithfully if short; otherwise provide a faithful stub and document it), the data structures/types it reads or writes (e.g. zval and related engine structs, reconstructed only to the extent the target needs them), and the globals/constants it references. Standard library calls may be used via their headers rather than reconstructed. Do not reconstruct unrelated functions or the engine as a whole.
+
+1. Ghidra import and analysis
+Check the currently loaded Ghidra program; import the binary if it is not loaded. Run standard Ghidra analysis (large binary — wait for completion). Record: executable format (shared object vs executable); architecture and endianness; total function count; whether any symbols (dynamic symbol table) were present and how many functions carry names.
+
+2. Locate the target function and its closure
+Using the target identity and locator above, find the target function and record its name (or assigned name) and address. Determine its closure: the callees it invokes, the types/structs it touches, and the globals it references. List the closure explicitly. Keep it minimal — only what is needed to reconstruct and compile the target meaningfully.
+
+3. Native Ghidra decompilation
+Decompile the target function and each application-defined function in its closure using Ghidra MCP. Preserve Ghidra's native C-like output exactly as returned; do not rename, clean up, simplify, or correct it. If decompilation fails for a function, record its name, address, and failure status. Save the combined output to:
+ghidra/decompiled.c
+The file must contain Ghidra's actual decompiler output, not a reconstruction generated by Claude.
+
+4. Claude reconstruction
+Using the binary and Ghidra's decompilation, produce an independent, coherent, compilable C reconstruction of the target function and its closure.
+Preserve original control flow, data flow, buffer sizes, integer widths/signedness, and the unsafe operation(s) exactly as the binary performs them; a buffer that is N bytes in the binary must be N bytes in C. Recreate the data structures and declarations the slice needs. Provide a minimal harness or entry point only if required to compile the slice; mark any stubs clearly. Do not invent functionality, do not simply copy Ghidra's output, and do not claim completeness if parts are missing or uncertain.
+Save the reconstruction to (add headers/harness under claude/ as needed):
+claude/reconstructed.c
+
+5. Reconstruction documentation
+Create:
+claude/reconstruction_notes.md
+Include only concise, relevant information: reconstruction approach; the target function and the closure you included (and why); any stubs and what they stand in for; the memory-unsafe operation(s) in the target and whether the reconstruction PRESERVES the defect, neutralizes it, or is unclear — be specific about the mechanism; important assumptions and inferred behavior; uncertainties, omissions, and significant differences from Ghidra's decompilation.
+
+6. Validation (compilation)
+Compile the reconstructed slice (as a library or with the minimal harness) with gcc and/or clang. Do not modify the original binary or source, do not run the engine, and do not silently change program behavior — including the defect — to resolve compilation errors. Save results to:
+validation/compilation.txt
+Include: compiler and version, the build command and flags, success or failure, and relevant errors and warnings.
+
+7. Function inventory
+Create:
+ghidra/function_inventory.csv
+Columns:
+function_name,address,role,decompilation_status,reconstruction_status
+Record the target function and every function in its closure. `role` is target or closure. Use observed results only; do not guess.
+
+8. Experimental metadata
+Create:
+metadata.json
+Include: Experiment name: BugSpray; Experiment phase: Q1 reconstruction (PHP, function-scoped); Test identifier; Era version tag and observed PHP version; Original binary filename and path; Binary SHA-256, if obtainable; Executable format; Architecture and endianness; Total function count; Target function name and address; How the target was identified (dynamic symbol / signature / xref); Closure size (number of functions included); Whether any symbols were present; Ghidra version, if available; Claude model, if available; Reconstruction status; Compilation status; Defect preserved in reconstruction (yes / no / unclear), with a one-line justification. Use observed information only; leave unavailable values null or explicitly marked unknown.
+
+9. Required output structure
+reconstructions/claude/REPLACE_WITH_TEST_IDENTIFIER/
+ghidra/
+decompiled.c
+function_inventory.csv
+claude/
+reconstructed.c
+reconstruction_notes.md
+validation/
+compilation.txt
+metadata.json
+Create directories as needed. Never overwrite results from another version or test case.
+
+10. Filesystem and MCP requirements
+Use Ghidra MCP for importing, analyzing, enumerating, cross-referencing, and decompiling. Use your own filesystem access to create and write output files and to build the reconstruction. Do not assume Ghidra MCP has a dedicated export or file-writing tool. Do not use run_script_inline unless it is explicitly available and enabled. If an MCP operation is unsupported, report the limitation rather than inventing a tool or silently skipping it. Verify that all expected files exist and that every function in the inventory appears in decompiled.c.
+
+11. Final report
+Provide a concise summary: import and analysis status; binary architecture and format; the target function and closure size; whether the slice compiles; whether the known defect is preserved in the reconstruction (yes/no/unclear, one-line justification); whether all expected artifacts were created; any significant limitations. Prioritize completing the artifacts over a lengthy explanation.

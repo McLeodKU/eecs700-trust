@@ -1,0 +1,36 @@
+BugSpray Q2 Case 2 — Rust compilation validation
+Target: apache2-2.4.43-ap_rwrite
+
+Toolchain (no host cargo; built in pinned container, no network):
+  container image : docker.io/library/rust:latest
+  rustc           : rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo           : cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition         : 2021
+  dependencies    : none (std only)
+
+Build command (debug):
+  podman run --rm --network=none -v "$PWD":/work:Z -w /work \
+    docker.io/library/rust:latest cargo build
+Result: SUCCESS
+  Compiling apache2_2_4_43_ap_rwrite v0.1.0 (/work)
+  Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.82s
+Warnings: none
+
+Build command (release):
+  podman run --rm --network=none -v "$PWD":/work:Z -w /work \
+    docker.io/library/rust:latest cargo build --release
+Result: SUCCESS
+  Finished `release` profile [optimized] target(s) in 0.36s
+Warnings: none
+
+Behavior check (cargo run):
+  ap_rwrite("Hello, world!") = 13
+  aborted-connection path = -1
+  negative-nbyte path: panicked at bounds check (OOB read prevented)
+    -> thread 'main' panicked: range end index 18446744073709551615
+       out of range for slice of length 13
+  all behavior checks passed
+
+Unit tests (cargo test):
+  running 4 tests
+  test result: ok. 4 passed; 0 failed; 0 ignored

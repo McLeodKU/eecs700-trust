@@ -1,0 +1,30 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE416_Use_After_Free__malloc_free_char_06",
+  "original_binary_filename": "CWE416_Use_After_Free__malloc_free_char_06",
+  "binary_sha256": "8bfb22f25817da97b44ce3c42e1649c8e99e1c5eb53c44d323dc9d2d506f840a",
+  "executable_format": "ELF 64-bit LSB PIE executable",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "0x00101120",
+  "total_function_count": 101,
+  "application_defined_function_count": 47,
+  "successfully_decompiled_function_count": 47,
+  "failed_decompilation_count": 0,
+  "original_compiler": "GCC (Debian 14.2.0-19) 14.2.0",
+  "original_compiler_flags": "unknown (PIE, dynamically linked, stripped; -O0-like per decompilation)",
+  "ghidra_version": "7.0.0",
+  "claude_model": "claude-opus-4-8",
+  "reconstruction_status": "complete_for_present_functions",
+  "compilation_status": "success",
+  "behavioral_validation_status": "match_on_deterministic_output",
+  "notes": {
+    "application_defined_breakdown": {
+      "juliet_source_functions": 22,
+      "crt_compiler_generated": 7,
+      "empty_7byte_stub_artifacts": 18
+    },
+    "build_variant": "bad-only (good/goodG2B path omitted from this binary)",
+    "stripped": true
+  }
+}

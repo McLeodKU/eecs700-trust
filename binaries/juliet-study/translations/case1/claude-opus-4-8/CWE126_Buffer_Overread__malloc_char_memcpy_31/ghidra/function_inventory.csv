@@ -1,0 +1,41 @@
+function_name,address,function_type,decompilation_status,translation_status
+FUN_00101329,00101329,application (bad sink),success,translated
+FUN_001013e8,001013e8,application (main),success,translated
+FUN_0010143b,0010143b,application (printLine),success,translated
+FUN_00101461,00101461,application (printWLine),success,translated
+FUN_00101496,00101496,application (printIntLine),success,translated
+FUN_001014c1,001014c1,application (printShortLine),success,translated
+FUN_001014f0,001014f0,application (printFloatLine),success,translated
+FUN_0010152b,0010152b,application (printLongLine),success,translated
+FUN_00101559,00101559,application (printLongLongLine),success,translated
+FUN_00101587,00101587,application (printSizeTLine),success,translated
+FUN_001015b5,001015b5,application (printHexCharLine),success,translated
+FUN_001015e3,001015e3,application (printWcharLine),success,translated
+FUN_0010161d,0010161d,application (printUnsignedLine),success,translated
+FUN_00101648,00101648,application (printHexByteLine),success,translated
+FUN_00101676,00101676,application (printDoubleLine),success,translated
+FUN_001016a7,001016a7,application (printStructLine),success,translated
+FUN_001016dd,001016dd,application (printBytesLine),success,translated
+FUN_00101743,00101743,application (decodeHexChars),success,translated
+FUN_00101827,00101827,application (decodeHexWChars),success,translated
+FUN_001018e6,001018e6,application (globalReturnsTrue),success,translated
+FUN_001018f5,001018f5,application (globalReturnsFalse),success,translated
+FUN_00101904,00101904,application (globalReturnsTrueOrFalse),success,translated
+FUN_00101926,00101926,application (empty stub),success,translated
+FUN_00101931,00101931,application (empty stub),success,translated
+FUN_0010193c,0010193c,application (empty stub),success,translated
+FUN_00101947,00101947,application (empty stub),success,translated
+FUN_00101952,00101952,application (empty stub),success,translated
+FUN_0010195d,0010195d,application (empty stub),success,translated
+FUN_00101968,00101968,application (empty stub),success,translated
+FUN_00101973,00101973,application (empty stub),success,translated
+FUN_0010197e,0010197e,application (empty stub),success,translated
+FUN_00101989,00101989,application (empty stub),success,translated
+FUN_00101994,00101994,application (empty stub),success,translated
+FUN_0010199f,0010199f,application (empty stub),success,translated
+FUN_001019aa,001019aa,application (empty stub),success,translated
+FUN_001019b5,001019b5,application (empty stub),success,translated
+FUN_001019c0,001019c0,application (empty stub),success,translated
+FUN_001019cb,001019cb,application (empty stub),success,translated
+FUN_001019d6,001019d6,application (empty stub),success,translated
+FUN_001019e1,001019e1,application (empty stub),success,translated

@@ -1,0 +1,23 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08",
+  "original_binary_filename": "CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_08",
+  "binary_sha256": "1aee5ab5d5d324341ea300cc50bf18f8aa7f12f82bb511cc314c39dcc9d4420c",
+  "executable_format": "ELF 64-bit LSB PIE executable",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "00101120",
+  "total_function_count": 103,
+  "application_defined_function_count": 42,
+  "successfully_decompiled_function_count": 42,
+  "failed_decompilation_count": 0,
+  "original_compiler": "gcc (inferred; Ghidra compiler spec = gcc)",
+  "original_compiler_version": "unknown",
+  "original_compiler_flags": "unknown",
+  "ghidra_version": "unknown",
+  "claude_model": "claude-opus-4-8",
+  "reconstruction_status": "complete (bad-only build; all application-defined functions reconstructed)",
+  "compilation_status": "success (gcc 13.3.0, exit 0, 1 benign -Wformat warning)",
+  "behavioral_validation_status": "match (identical stdout and exit code on the single no-argument input path)",
+  "notes": "Binary is stripped; Ghidra assigned FUN_<addr> names. total_function_count (103) includes PLT thunks and external references; 42 application-defined functions span FUN_00101209..FUN_00101802. MCP import_file has no project-naming parameter, so the requested project name under /projects/runs/ could not be set via MCP; binary loaded into the active Ghidra project."
+}

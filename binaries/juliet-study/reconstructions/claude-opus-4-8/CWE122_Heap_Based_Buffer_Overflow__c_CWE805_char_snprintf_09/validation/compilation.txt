@@ -1,0 +1,18 @@
+Compilation validation
+=======================
+
+Compiler:        gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Source file:     claude/reconstructed.c
+Command:         gcc -O0 -g -Wall -Wextra -o /tmp/recon_cwe122 claude/reconstructed.c
+Exit status:     0 (SUCCESS)
+
+Warnings:        none
+Errors:          none
+
+Notes:
+- The reconstruction compiles cleanly with -Wall -Wextra and no warnings.
+- No compiler flags were used to suppress or alter the intentional
+  heap-based buffer overflow; the flaw is preserved as written.
+- The original binary was built with GCC 14.2.0 (Debian 14.2.0-19), per the
+  ".comment" string in the binary. A GCC 13.3.0 host toolchain was used for
+  validation; the generated code is behaviorally equivalent for this program.

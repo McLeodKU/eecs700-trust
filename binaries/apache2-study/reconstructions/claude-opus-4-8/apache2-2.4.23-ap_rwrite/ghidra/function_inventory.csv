@@ -1,0 +1,4 @@
+function_name,address,role,decompilation_status,reconstruction_status
+ap_rwrite,0x0013f9e0,target,success,reconstructed
+FUN_0013e230,0x0013e230,closure,success,reconstructed
+FUN_0013e190,0x0013e190,closure,success,reconstructed

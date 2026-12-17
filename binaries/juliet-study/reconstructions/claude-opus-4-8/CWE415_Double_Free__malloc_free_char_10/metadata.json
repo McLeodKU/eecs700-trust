@@ -1,0 +1,21 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE415_Double_Free__malloc_free_char_10",
+  "original_binary_filename": "CWE415_Double_Free__malloc_free_char_10",
+  "binary_sha256": "e8c2d1c06f9e09798796ad72f6822ed82afb379b27f0192ea2eb61cbe9149acf",
+  "executable_format": "ELF 64-bit LSB PIE",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "0x00101110",
+  "total_function_count": 98,
+  "application_defined_function_count": 40,
+  "successfully_decompiled_function_count": 40,
+  "failed_decompilation_count": 0,
+  "original_compiler": "gcc (identified by Ghidra; exact version unknown)",
+  "original_compiler_flags": null,
+  "ghidra_version": "7.0.0",
+  "claude_model": "claude-opus-4-8",
+  "reconstruction_status": "complete (40/40 application-defined functions; 18 empty-stub identities uncertain)",
+  "compilation_status": "success (gcc 13.3.0, -std=c11 -Wall -Wextra, no warnings)",
+  "behavioral_validation_status": "match (original and reconstruction both abort with 'free(): double free detected in tcache 2', SIGABRT, exit 134)"
+}

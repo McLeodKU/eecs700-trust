@@ -1,0 +1,30 @@
+BugSpray Q2 (Apache httpd 2.4.9, Case 1) — compilation validation
+===================================================================
+
+Toolchain (no host Rust toolchain available; built inside the locally cached
+docker.io/library/rust:latest image with podman, --network=none):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition = 2021, no external dependencies
+
+Build commands (run from claude/):
+  cargo build             -> SUCCESS
+  cargo build --release   -> SUCCESS
+  cargo test              -> SUCCESS (6 passed; 0 failed)
+
+Result: COMPILATION SUCCESS (both debug and release).
+
+Warnings (2, non-fatal — benign `unused_assignments`):
+  src/main.rs:77  value assigned to `tentative` is never read
+  src/main.rs:113 value assigned to `o4` is never read
+  Both are explicit `= 0` initializers kept for clarity/defensiveness on
+  variables that are reassigned before first read. No behavioral impact.
+
+Tests (sanity checks of escaping behavior, benign inputs only):
+  test tests::backslash_pair_passthrough ... ok
+  test tests::backslash_then_quote ... ok
+  test tests::empty ... ok
+  test tests::plain ... ok
+  test tests::quote_is_escaped ... ok
+  test tests::trailing_backslash_literal ... ok
+  test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out

@@ -1,0 +1,9 @@
+function_name,address,role,decompilation_status,translation_status
+exif_iif_add_value (FUN_00105df0),00105df0,target,decompiled,translated
+php_strnlen (FUN_00104f40),00104f40,closure,decompiled,translated
+php_ifd_get32u (FUN_00104f80),00104f80,closure,decompiled,translated
+_safe_erealloc,EXTERNAL,closure,external_thunk_not_decompiled,modeled_as_vec_push
+_estrdup,EXTERNAL,closure,external_thunk_not_decompiled,modeled_as_vec_clone
+_estrndup,EXTERNAL,closure,external_thunk_not_decompiled,modeled_as_slice_copy
+_safe_emalloc,EXTERNAL,closure,external_thunk_not_decompiled,modeled_as_vec_alloc
+strlen,EXTERNAL,closure,external_thunk_not_decompiled,modeled_as_c_strlen

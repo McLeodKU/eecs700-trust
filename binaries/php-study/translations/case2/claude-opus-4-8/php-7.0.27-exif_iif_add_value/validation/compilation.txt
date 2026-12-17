@@ -1,0 +1,27 @@
+BugSpray Q2 Case 2 — Rust compilation record
+=============================================
+Crate: claude/ (exif_iif_add_value)
+Build command (intended): cargo build --release ; cargo test
+
+Rust/cargo version: UNAVAILABLE in this run.
+  - `rustc --version` -> command not found
+  - `cargo --version` -> command not found
+  - No ~/.cargo/bin, /usr/local/cargo/bin, or PATH toolchain present.
+
+Run isolation for this experiment forbids podman and network access, so the
+study's containerized Rust toolchain (local rust image) could not be invoked
+either. The build is therefore DEFERRED to the user/driver, consistent with the
+PHP Q2 pipeline note.
+
+Build status: NOT RUN (no toolchain).
+Static review: the crate was checked by inspection for the stable 2021 edition:
+  - no external dependencies (std only);
+  - array-ref arguments passed through Some(..) use explicit slice coercion
+    (&x[..]) so Option<&[u8]> type-checks;
+  - all derives satisfied (Clone/Default/PartialEq);
+  - every declared FMT_* constant and helper is used (no dead-code errors).
+Expected result once a stable toolchain is available: clean build; the six
+unit tests (incl. the OOB-read panic test) pass.
+
+To build later (host with cargo, or the study rust container):
+  cd claude && cargo build --release && cargo test

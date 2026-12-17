@@ -1,0 +1,36 @@
+BugSpray Q2 Case 2 - compilation validation
+Test identifier: apache2-2.4.23-ap_escape_quotes
+
+Toolchain (containerized; no host cargo per project convention):
+  image:  docker.io/library/rust:latest
+  rustc:  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo:  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition: 2021
+  external dependencies: none
+
+Build command (run with --network=none, isolated):
+  podman run --rm -v "$PWD":/work:Z -w /work --network=none \
+    docker.io/library/rust:latest \
+    bash -c 'cargo build && cargo build --release && cargo test && cargo run'
+
+Results:
+  cargo build (debug)   : SUCCESS  (Finished `dev` profile in 0.80s)
+  cargo build --release : SUCCESS  (Finished `release` profile in 0.35s)
+  cargo test            : SUCCESS  (6 passed; 0 failed)
+      test tests::empty ... ok
+      test tests::escaped_pair_passthrough ... ok
+      test tests::plain ... ok
+      test tests::quote_is_escaped ... ok
+      test tests::trailing_backslash ... ok
+      test tests::passes_are_size_consistent ... ok   (exhaustive over all
+          strings of length 0..=5 from the alphabet {", \, a, x})
+  cargo run             : SUCCESS, output:
+      "" -> "" (alloc 1 bytes)
+      "plain text" -> "plain text" (alloc 11 bytes)
+      "say \"hi\"" -> "say \\\"hi\\\"" (alloc 11 bytes)
+      "a\\b" -> "a\\b" (alloc 4 bytes)
+      "end\\" -> "end\\" (alloc 5 bytes)
+
+Warnings: none.
+
+Overall compilation status: SUCCESS (debug + release + tests + run).

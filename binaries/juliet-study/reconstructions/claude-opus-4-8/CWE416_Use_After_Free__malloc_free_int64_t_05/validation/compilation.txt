@@ -1,0 +1,16 @@
+Compilation Validation
+=======================
+
+Compiler:        gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Target source:   claude/reconstructed.c
+Command:         gcc -std=c11 -Wall -Wextra -o /tmp/recon_cwe416 claude/reconstructed.c
+Result:          SUCCESS (exit code 0)
+Warnings:        none
+Errors:          none
+
+Notes:
+- Compiled cleanly with -Wall -Wextra and no diagnostics.
+- No source behavior was altered to achieve compilation.
+- The reconstruction deliberately retains the use-after-free defect
+  (read of data[0] after free(data) in bad()). This is a runtime defect,
+  not a compile-time error, so it does not affect compilation.

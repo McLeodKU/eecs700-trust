@@ -1,0 +1,7 @@
+function_name,address,role,disassembly_status,translation_status
+FUN_00112d10,00112d10,target,ok,translated
+FUN_0010bc50,0010bc50,closure,ok,translated
+FUN_0010ce40,0010ce40,closure,ok,stubbed
+FUN_0010d9f0,0010d9f0,closure,ok,translated
+FUN_00122ab0,00122ab0,closure,ok,stubbed
+FUN_00122d10,00122d10,closure,ok,stubbed

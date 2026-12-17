@@ -1,0 +1,22 @@
+file:     src/CWE126_Buffer_Overread__CWE170_wchar_t_strncpy_11.c
+sha256:   0e3df4e4f35c60867bec4994c173c33c83c03a198c16ff44f8e4be3faf3df819
+date:     2026-11-06T02:42:46+00:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    12
+analyzer: Debian clang version 19.1.7 (3+b1)
+asan cc:  Debian clang version 19.1.7 (3+b1)
+
+== SUMMARY ==
+static:   0 warning(s)
+asan:     no report (exit code 0)
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 0) ==
+Calling bad()...
+Finished bad()

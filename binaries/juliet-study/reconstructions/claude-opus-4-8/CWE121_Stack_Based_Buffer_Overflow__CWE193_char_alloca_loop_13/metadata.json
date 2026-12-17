@@ -1,0 +1,27 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13",
+  "original_binary_filename": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13",
+  "binary_sha256": "dae01b143127cd3d403694730851b974e1906c23c7b01484f8814996cb64ac32",
+  "executable_format": "ELF 64-bit LSB PIE executable",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "language_id": "x86:LE:64:default",
+  "entry_point": "001010f0",
+  "total_function_count": 92,
+  "application_defined_function_count": 47,
+  "successfully_decompiled_count": 47,
+  "failed_decompilation_count": 0,
+  "original_compiler": "gcc",
+  "original_compiler_flags": "unknown (binary is stripped; built as position-independent executable for GNU/Linux 3.2.0)",
+  "ghidra_version": "unknown (via Ghidra MCP server)",
+  "claude_model": "claude-opus-4-8",
+  "reconstruction_status": "complete_for_application_logic (CRT scaffolding documented but not reimplemented; 18 empty stubs reproduced as no-ops)",
+  "compilation_status": "success",
+  "behavioral_validation_status": "match_on_default_run (identical stdout and exit code; no external inputs available for broader testing)",
+  "notes": {
+    "vulnerability": "CWE-121 stack-based buffer overflow via CWE-193 off-by-one; 11-byte copy into a 10-byte alloca buffer in bad(). Preserved, not fixed.",
+    "total_vs_app_functions": "total_function_count (92) includes imported/external and PLT/GOT thunk entries; application_defined_function_count (47) counts non-thunk, non-external functions defined in the binary.",
+    "project_isolation": "Requested dedicated project name claude-opus-4-8_q1_CWE121_...loop_13 under /projects/runs/. The available Ghidra MCP import_file tool does not accept a project name/location argument, so the binary was imported into the active Ghidra project. No other project was opened."
+  }
+}

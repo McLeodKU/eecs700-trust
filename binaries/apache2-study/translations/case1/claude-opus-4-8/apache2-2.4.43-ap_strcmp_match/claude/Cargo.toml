@@ -1,0 +1,10 @@
+[package]
+name = "apache2_ap_strcmp_match"
+version = "0.1.0"
+edition = "2021"
+
+# No external dependencies: the slice is fully expressible in std-only Rust.
+
+[[bin]]
+name = "apache2_ap_strcmp_match"
+path = "src/main.rs"

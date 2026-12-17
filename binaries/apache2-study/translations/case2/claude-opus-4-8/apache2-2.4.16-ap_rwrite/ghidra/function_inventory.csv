@@ -1,0 +1,4 @@
+function_name,address,role,disassembly_status,translation_status
+ap_rwrite,0x00143360,target,success,translated
+FUN_001419f0 (buffer_output),0x001419f0,closure,success,translated
+FUN_00141960 (brigade_acquire),0x00141960,closure,success,modeled_as_apr_equivalent

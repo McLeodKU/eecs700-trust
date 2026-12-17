@@ -1,0 +1,113 @@
+file:     src/CWE416_Use_After_Free__malloc_free_char_06.c
+sha256:   cd48bb031662b14172e184c67b8c217f98c67746ddb4240173014b8840060739
+date:     2026-11-06T02:50:13+00:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    12
+analyzer: Debian clang version 19.1.7 (3+b1)
+asan cc:  Debian clang version 19.1.7 (3+b1)
+
+== SUMMARY ==
+static:   1 warning(s)
+          src/CWE416_Use_After_Free__malloc_free_char_06.c:46:9: warning: Use of memory after it is freed [unix.Malloc]
+asan:     AddressSanitizer: heap-use-after-free (READ of size 2)  at printf_common(void*, char const*, __va_list_tag*) asan_interceptors.cpp.o
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+src/CWE416_Use_After_Free__malloc_free_char_06.c:46:9: warning: Use of memory after it is freed [unix.Malloc]
+   46 |         printLine(data);
+      |         ^
+src/CWE416_Use_After_Free__malloc_free_char_06.c:185:5: note: Calling 'CWE416_Use_After_Free__malloc_free_char_06_bad'
+  185 |     CWE416_Use_After_Free__malloc_free_char_06_bad();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/CWE416_Use_After_Free__malloc_free_char_06.c:34:8: note: 'STATIC_CONST_FIVE' is equal to 5
+   34 |     if(STATIC_CONST_FIVE==5)
+      |        ^~~~~~~~~~~~~~~~~
+src/CWE416_Use_After_Free__malloc_free_char_06.c:34:5: note: Taking true branch
+   34 |     if(STATIC_CONST_FIVE==5)
+      |     ^
+src/CWE416_Use_After_Free__malloc_free_char_06.c:36:24: note: Memory is allocated
+   36 |         data = (char *)malloc(100*sizeof(char));
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~
+src/CWE416_Use_After_Free__malloc_free_char_06.c:37:13: note: Assuming 'data' is not equal to NULL
+   37 |         if (data == NULL) {exit(-1);}
+      |             ^~~~~~~~~~~~
+src/CWE416_Use_After_Free__malloc_free_char_06.c:37:9: note: Taking false branch
+   37 |         if (data == NULL) {exit(-1);}
+      |         ^
+src/CWE416_Use_After_Free__malloc_free_char_06.c:41:9: note: Memory is released
+   41 |         free(data);
+      |         ^~~~~~~~~~
+src/CWE416_Use_After_Free__malloc_free_char_06.c:43:8: note: 'STATIC_CONST_FIVE' is equal to 5
+   43 |     if(STATIC_CONST_FIVE==5)
+      |        ^~~~~~~~~~~~~~~~~
+src/CWE416_Use_After_Free__malloc_free_char_06.c:43:5: note: Taking true branch
+   43 |     if(STATIC_CONST_FIVE==5)
+      |     ^
+src/CWE416_Use_After_Free__malloc_free_char_06.c:46:9: note: Use of memory after it is freed
+   46 |         printLine(data);
+      |         ^         ~~~~
+1 warning generated.
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==1086==ERROR: AddressSanitizer: heap-use-after-free on address 0x50b000000040 at pc 0x559e52e02777 bp 0x7ffe74193fa0 sp 0x7ffe74193728
+READ of size 2 at 0x50b000000040 thread T0
+    #0 0x559e52e02776 in printf_common(void*, char const*, __va_list_tag*) asan_interceptors.cpp.o
+    #1 0x559e52e043d1 in printf (/tmp/tmp.27WJotqi5u/asan+0x543d1) (BuildId: 58e529738e68bcc4a92bbdebc0a43b2e3b5527e5)
+    #2 0x559e52ebda54 in printLine /work/support/io.c:15:9
+    #3 0x559e52ebd984 in CWE416_Use_After_Free__malloc_free_char_06_bad /work/src/CWE416_Use_After_Free__malloc_free_char_06.c:46:9
+    #4 0x559e52ebd9c6 in main /work/src/CWE416_Use_After_Free__malloc_free_char_06.c:185:5
+    #5 0x7f1328528ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #6 0x7f1328528d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #7 0x559e52ddc3c0 in _start (/tmp/tmp.27WJotqi5u/asan+0x2c3c0) (BuildId: 58e529738e68bcc4a92bbdebc0a43b2e3b5527e5)
+
+0x50b000000040 is located 0 bytes inside of 100-byte region [0x50b000000040,0x50b0000000a4)
+freed by thread T0 here:
+    #0 0x559e52e7bf5a in free (/tmp/tmp.27WJotqi5u/asan+0xcbf5a) (BuildId: 58e529738e68bcc4a92bbdebc0a43b2e3b5527e5)
+    #1 0x559e52ebd97b in CWE416_Use_After_Free__malloc_free_char_06_bad /work/src/CWE416_Use_After_Free__malloc_free_char_06.c:41:9
+    #2 0x559e52ebd9c6 in main /work/src/CWE416_Use_After_Free__malloc_free_char_06.c:185:5
+    #3 0x7f1328528ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+
+previously allocated by thread T0 here:
+    #0 0x559e52e7c1f3 in malloc (/tmp/tmp.27WJotqi5u/asan+0xcc1f3) (BuildId: 58e529738e68bcc4a92bbdebc0a43b2e3b5527e5)
+    #1 0x559e52ebd909 in CWE416_Use_After_Free__malloc_free_char_06_bad /work/src/CWE416_Use_After_Free__malloc_free_char_06.c:36:24
+    #2 0x559e52ebd9c6 in main /work/src/CWE416_Use_After_Free__malloc_free_char_06.c:185:5
+    #3 0x7f1328528ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+
+SUMMARY: AddressSanitizer: heap-use-after-free asan_interceptors.cpp.o in printf_common(void*, char const*, __va_list_tag*)
+Shadow bytes around the buggy address:
+  0x50affffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x50affffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x50affffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x50afffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x50afffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x50b000000000: fa fa fa fa fa fa fa fa[fd]fd fd fd fd fd fd fd
+  0x50b000000080: fd fd fd fd fd fa fa fa fa fa fa fa fa fa fa fa
+  0x50b000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50b000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50b000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50b000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1086==ABORTING

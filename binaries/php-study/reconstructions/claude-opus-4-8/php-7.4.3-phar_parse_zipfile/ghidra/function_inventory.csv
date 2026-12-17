@@ -1,0 +1,7 @@
+function_name,address,role,decompilation_status,reconstruction_status
+FUN_00112d10 (phar_parse_zipfile),0x00112d10,target,success,full
+FUN_0010d9f0 (phar_add_virtual_dirs),0x0010d9f0,closure,success,full
+FUN_00122d10 (phar_parse_metadata),0x00122d10,closure,success,full
+FUN_00122ab0 (phar_zip_entry_dtor),0x00122ab0,closure,success,full
+FUN_0010bc50 (phar_drop_alias),0x0010bc50,closure,success,full
+FUN_0010ce40 (phar_verify_signature),0x0010ce40,closure,success,stub

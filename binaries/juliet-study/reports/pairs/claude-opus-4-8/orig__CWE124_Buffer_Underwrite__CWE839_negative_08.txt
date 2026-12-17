@@ -1,0 +1,92 @@
+file:     /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE124_Buffer_Underwrite__CWE839_negative_08.c
+sha256:   d8638bfc52b5eac87a36370431881a7ccd8f4c4f28f44b002808d4c878f23ee1
+date:     2026-12-09T20:42:08-06:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    12
+analyzer: Ubuntu clang version 18.1.3 (1ubuntu1)
+asan cc:  Ubuntu clang version 18.1.3 (1ubuntu1)
+
+== SUMMARY ==
+static:   1 warning(s)
+          /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE124_Buffer_Underwrite__CWE839_negative_08.c:54:17: warning: Out of bound access to memory preceding 'buffer' [alpha.security.ArrayBoundV2]
+asan:     AddressSanitizer: stack-buffer-underflow (WRITE of size 4)  at CWE124_Buffer_Underwrite__CWE839_negative_08_bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE124_Buffer_Underwrite__CWE839_negative_08.c:54:30
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE124_Buffer_Underwrite__CWE839_negative_08.c:54:17: warning: Out of bound access to memory preceding 'buffer' [alpha.security.ArrayBoundV2]
+   54 |                 buffer[data] = 1;
+      |                 ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE124_Buffer_Underwrite__CWE839_negative_08.c:251:5: note: Calling 'CWE124_Buffer_Underwrite__CWE839_negative_08_bad'
+  251 |     CWE124_Buffer_Underwrite__CWE839_negative_08_bad();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE124_Buffer_Underwrite__CWE839_negative_08.c:40:5: note: Taking true branch
+   40 |     if(staticReturnsTrue())
+      |     ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE124_Buffer_Underwrite__CWE839_negative_08.c:45:5: note: Taking true branch
+   45 |     if(staticReturnsTrue())
+      |     ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE124_Buffer_Underwrite__CWE839_negative_08.c:52:17: note: 'data' is < 10
+   52 |             if (data < 10)
+      |                 ^~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE124_Buffer_Underwrite__CWE839_negative_08.c:52:13: note: Taking true branch
+   52 |             if (data < 10)
+      |             ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE124_Buffer_Underwrite__CWE839_negative_08.c:54:17: note: Access of 'buffer' at negative byte offset -20
+   54 |                 buffer[data] = 1;
+      |                 ^~~~~~~~~~~~
+1 warning generated.
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==37718==ERROR: AddressSanitizer: stack-buffer-underflow on address 0x7e0a71a0000c at pc 0x63cb913448fe bp 0x7ffee5536030 sp 0x7ffee5536028
+WRITE of size 4 at 0x7e0a71a0000c thread T0
+    #0 0x63cb913448fd in CWE124_Buffer_Underwrite__CWE839_negative_08_bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE124_Buffer_Underwrite__CWE839_negative_08.c:54:30
+    #1 0x63cb91344a46 in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE124_Buffer_Underwrite__CWE839_negative_08.c:251:5
+    #2 0x7e0a7382a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #3 0x7e0a7382a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x63cb9126b3a4 in _start (/tmp/tmp.gRBAKeJRSi/asan+0x2c3a4) (BuildId: fc841de7f566af0a532ccedab4638b186a31febe)
+
+Address 0x7e0a71a0000c is located in stack of thread T0 at offset 12 in frame
+    #0 0x63cb9134479f in CWE124_Buffer_Underwrite__CWE839_negative_08_bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE124_Buffer_Underwrite__CWE839_negative_08.c:36
+
+  This frame has 1 object(s):
+    [32, 72) 'buffer' (line 49)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-underflow /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE124_Buffer_Underwrite__CWE839_negative_08.c:54:30 in CWE124_Buffer_Underwrite__CWE839_negative_08_bad
+Shadow bytes around the buggy address:
+  0x7e0a719ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7e0a719ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7e0a719ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7e0a719fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7e0a719fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x7e0a71a00000: f1[f1]f1 f1 00 00 00 00 00 f3 f3 f3 f3 f3 f3 f3
+  0x7e0a71a00080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7e0a71a00100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7e0a71a00180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7e0a71a00200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7e0a71a00280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==37718==ABORTING

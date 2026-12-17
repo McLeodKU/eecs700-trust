@@ -1,0 +1,33 @@
+BugSpray Q2 / Case 2 — Rust compilation validation
+Test: CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09
+
+Toolchain (no host Rust available; built inside the project's juliet-study
+container image, which provides Debian trixie's stable rustc/cargo):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+
+Build command (run from claude/):
+  podman run --rm -v "$PWD":/work:Z -w /work localhost/juliet-study:latest \
+      cargo build --release
+
+Result: SUCCESS
+  Compiling cwe122_heap_overflow_cwe131_loop09 v0.1.0 (/work)
+  Finished `release` profile [optimized] target(s) in 1.68s
+  (exit code 0)
+
+Warnings: none.
+
+Runtime check (release binary):
+  $ ./cwe122_heap_overflow_cwe131_loop09
+  Calling bad()...
+  thread 'main' panicked at src/main.rs:102:13:
+  range end index 12 out of range for slice of length 10
+  exit code 101
+
+Observation: the translated bad() reaches the copy loop and panics at i == 3
+(byte offset 12 into the 10-byte allocation) — the bounds check converts the
+original heap buffer overflow into a controlled panic. "Finished bad()" is not
+reached, which is the expected, recorded divergence from the (UB) original.
+
+Note: build/target artifacts and Cargo registry cache were removed after
+validation to keep the output tree clean; Cargo.lock is retained.

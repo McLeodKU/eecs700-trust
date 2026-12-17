@@ -1,0 +1,3 @@
+function_name,address,role,decompilation_status,translation_status
+ap_escape_quotes,0013bef0,target,success,translated
+apr_palloc,EXTERNAL:0000012c,closure,external_stub_no_body,modeled_stub

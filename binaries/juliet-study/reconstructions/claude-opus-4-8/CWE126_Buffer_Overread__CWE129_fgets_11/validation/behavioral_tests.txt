@@ -1,0 +1,75 @@
+Behavioral Validation — CWE126_Buffer_Overread__CWE129_fgets_11
+===============================================================
+
+Environment:  Linux x86-64 (WSL2). Reads only from stdin (no files/network).
+              The defect is an out-of-bounds READ of stack memory; small
+              over-reads do not write memory and did not crash. Tests were run
+              in the local sandboxed dev environment.
+
+Original binary:     binaries/juliet-study/bin/CWE126_Buffer_Overread__CWE129_fgets_11
+Reconstructed build: gcc -std=c11 -o /tmp/recon_cwe126 claude/reconstructed.c
+
+Method: identical single-line stdin fed to both; stdout+stderr captured.
+('|' marks newline boundaries in the transcript below.)
+
+TESTS PERFORMED
+---------------
+[input "5"]  (valid index)
+  original : Calling bad()...|0|Finished bad()|      exit 0
+  recon    : Calling bad()...|0|Finished bad()|      exit 0
+  -> MATCH
+
+[input "0"]  (valid, lower bound)
+  original : Calling bad()...|0|Finished bad()|      exit 0
+  recon    : Calling bad()...|0|Finished bad()|      exit 0
+  -> MATCH
+
+[input "9"]  (valid, in-bounds upper)
+  original : Calling bad()...|0|Finished bad()|      exit 0
+  recon    : Calling bad()...|0|Finished bad()|      exit 0
+  -> MATCH
+
+[input "-1"]  (negative index -> validated/rejected)
+  original : Calling bad()...|ERROR: Array index is negative|Finished bad()|  exit 0
+  recon    : Calling bad()...|ERROR: Array index is negative|Finished bad()|  exit 0
+  -> MATCH
+
+[input "abc"]  (non-numeric -> atoi returns 0 -> index 0)
+  original : Calling bad()...|0|Finished bad()|      exit 0
+  recon    : Calling bad()...|0|Finished bad()|      exit 0
+  -> MATCH
+
+[input "10"]  (OUT OF BOUNDS -> CWE-126 over-read, element 10 of int[10])
+  original : Calling bad()...|-466431222|Finished bad()|   exit 0
+  recon    : Calling bad()...|808543020|Finished bad()|    exit 0
+  -> Both exhibit the over-read; printed value is uninitialized adjacent stack
+     content and therefore differs between builds (NON-DETERMINISTIC, expected).
+
+[input "15"]  (OUT OF BOUNDS -> CWE-126 over-read)
+  original : Calling bad()...|15|Finished bad()|          exit 0
+  recon    : Calling bad()...|173668594|Finished bad()|   exit 0
+  -> Both exhibit the over-read; values differ (NON-DETERMINISTIC, expected).
+
+SUMMARY
+-------
+- Deterministic paths (valid index, negative index, non-numeric input): the
+  reconstruction's output and exit codes MATCH the original binary exactly in
+  all 5 cases tested.
+- Out-of-bounds paths (indices 10 and 15): both programs perform the
+  out-of-bounds read and continue (exit 0). The reported value is unspecified
+  stack garbage and legitimately differs between the two builds; this confirms
+  the CWE-126 buffer over-read is present in both.
+
+TESTS NOT PERFORMED
+-------------------
+- Large indices likely to touch unmapped memory (potential SIGSEGV) were not
+  exercised, to avoid destructive/crashing runs.
+- Wide-char / hex-decode helpers and the other print* helpers are not reachable
+  from the bad-only path and were not behaviorally exercised.
+
+CONCLUSION
+----------
+On every deterministic input tested the reconstruction is output- and
+exit-code-identical to the original. The non-deterministic over-read behavior is
+reproduced. This is strong evidence of behavioral equivalence for the exercised
+paths; full functional equivalence across all inputs is not claimed.

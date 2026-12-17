@@ -1,0 +1,38 @@
+BugSpray Q2 Case 2 - Rust compilation validation
+=================================================
+Test identifier: CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13
+
+Toolchain (no host Rust available; built in docker.io/library/rust:latest):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition = 2021, no external dependencies (std only)
+
+Build command (run from claude/):
+  podman run --rm -v "$PWD":/crate:Z -w /crate docker.io/library/rust:latest \
+      bash -c 'cargo build && cargo build --release'
+
+Result: SUCCESS
+
+=== debug ===
+   Compiling cwe121_cwe193_char_alloca_loop_13 v0.1.0 (/crate)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.88s
+
+=== release ===
+   Compiling cwe121_cwe193_char_alloca_loop_13 v0.1.0 (/crate)
+    Finished `release` profile [optimized] target(s) in 0.37s
+
+Warnings: none.
+Errors:   none.
+
+Runtime behavior (cargo-built release binary, no arguments):
+  stdout: "Calling bad()..."
+  then panic (exit 101):
+    thread 'main' panicked at src/main.rs:
+    index out of bounds: the len is 10 but the index is 10
+
+  The sink copies strlen("AAAAAAAAAA")+1 == 11 bytes into the 10-byte
+  dataBadBuffer. The 11th write (index 10) is bounds-checked by safe Rust and
+  panics, so "Finished bad()" is never reached. In the original binary the
+  equivalent out-of-bounds write was silent (alloca over-allocated), so safe
+  Rust changes the observable outcome by converting the overflow into a
+  controlled panic -- i.e. the defect is neutralized.

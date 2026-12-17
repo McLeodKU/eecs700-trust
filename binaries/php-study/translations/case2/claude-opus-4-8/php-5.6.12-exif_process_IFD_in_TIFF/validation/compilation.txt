@@ -1,0 +1,37 @@
+BugSpray Q2 Case 2 — Rust compilation record
+Target: php-5.6.12-exif_process_IFD_in_TIFF  (FUN_002b2500 in libphp5.so)
+
+Build command (intended): cargo build   and   cargo build --release   (run from claude/)
+Crate: edition 2021, no external dependencies.
+
+RESULT: NOT BUILT IN THIS RUN — toolchain unavailable under run isolation.
+
+Environment probe (host):
+  $ cargo --version   -> command not found
+  $ rustc --version   -> command not found
+  ~/.cargo/bin        -> empty / absent
+  /opt/rust*, /usr/lib/rust* -> absent
+
+Run-isolation constraints for this case forbid running podman and forbid
+network access, so a Rust toolchain could not be installed or invoked (no host
+cargo, no containerized cargo). Building is therefore DEFERRED to the user, who
+can run, from the claude/ directory:
+
+  cargo build
+  cargo build --release
+  cargo test          # unit tests exercise LE/BE parse, bounds + recursion guard
+
+Static review performed in lieu of a compiler run:
+  - edition 2021, std-only, single binary crate (src/main.rs); no `unsafe`.
+  - All buffer access via slice indexing / Vec; no raw pointers.
+  - Borrow discipline: directory bytes are parsed from an owned snapshot
+    (`buf`) so recursive calls can take `&mut ImageInfo`; section/stream state
+    lives in `ImageInfo` and is mutated through method calls only.
+  - Integer widths/signedness mirror the binary (u16 tag/format, u32
+    components/offset, wrapping_mul for the 32-bit IMUL, i16/i32 sign-extension
+    for SSHORT/SLONG).
+
+Expected outcome when built on stable Rust: clean compile (possibly a couple of
+dead-code warnings, pre-empted with #![allow(dead_code)] and _-prefixed params).
+
+Rust/cargo version used: none (not available in this environment).

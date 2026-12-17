@@ -1,0 +1,38 @@
+BugSpray Q2 Case 2 - Rust compilation validation
+=================================================
+
+Target crate: claude/ (phar_parse_zipfile)
+Build command (to run from claude/):
+    cargo build            # debug
+    cargo build --release  # release
+    cargo test             # runs the 4 bounds-check unit tests
+
+Toolchain status: NOT AVAILABLE in this isolated study environment.
+    $ rustc --version   -> command not found
+    $ cargo --version   -> command not found
+    $ which rustup cargo rustc -> (none)
+    $ ls ~/.cargo/bin   -> (none)
+
+Run-isolation for this PHP case forbids running podman and network access, so
+the containerized Rust toolchain image used in Case 1 could not be used either.
+The build was therefore NOT executed here; it is deferred to the user/host.
+
+Rust/cargo version used: null (toolchain unavailable; crate pinned to edition 2021).
+
+Static review performed in lieu of a compiler run (no external crates; std only):
+  - Single immutable borrow of `fp.data` (`image`) during the central-directory
+    walk; `phar` is a distinct value, so the concurrent `&mut phar` mutations do
+    not conflict. All `fp` method calls occur before `image` is taken.
+  - `?` on `image.get(..).ok_or_else(|| PharError(..))` returns the crate's own
+    PharResult error type (identity From); no missing trait impls.
+  - All little-endian field reads go through bounds-checked `rd_u16/rd_u32`
+    (Option) or slice `.get(..)`; no unchecked indexing on attacker-controlled
+    offsets. `name.last().unwrap()` is guarded by the zero-length-name rejection.
+  - `#[derive(Default)]` is satisfied for every field type (HashMap, Option, Vec,
+    integer, bool); struct-update `..Default::default()` is valid.
+  - Expected warnings only (dead_code for modeled-but-unread phar/entry fields
+    such as mounted_dirs, header_offset, sig_flags); no anticipated errors.
+
+Expected result when built on a stable toolchain: successful compilation with
+dead_code warnings; `cargo test` passes all 4 tests (minimal-zip parse, no-EOCD
+error, truncated-central-directory error = no OOB, zero-length-filename reject).

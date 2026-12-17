@@ -1,0 +1,43 @@
+Behavioral validation
+=====================
+
+Environment: isolated WSL2 sandbox. The program contains a deliberate
+out-of-bounds (underwrite) stack write; executed only in this sandbox.
+
+Binaries under test
+-------------------
+  ORIGINAL : binaries/juliet-study/bin/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13
+  RECON    : /tmp/recon_cwe124  (gcc build of claude/reconstructed.c)
+
+Test 1 - no-argument invocation (the only supported invocation)
+---------------------------------------------------------------
+Input:   (none; program takes no stdin/args on the bad path)
+
+ORIGINAL:
+  stdout/stderr: (no output captured before crash)
+  termination:   Segmentation fault (SIGSEGV), exit status 139
+
+RECON:
+  stdout/stderr: (no output captured before crash)
+  termination:   Segmentation fault (SIGSEGV), exit status 139
+
+Result: MATCH. Both terminate with SIGSEGV (exit 139) and produce no
+flushed stdout. The "Calling bad()..." line is written via puts() but
+stdout is block-buffered when not a TTY, so the buffer is never flushed
+before the crash triggered by the underwrite; both binaries agree on this.
+
+Tests NOT performed
+-------------------
+- No input-driven differential testing: this bad-only build reads no stdin
+  or argv on its execution path, so there is no input space to vary.
+- No ASan/valgrind instrumentation comparison was run.
+- The decodeHexChars/decodeHexWChars/print* helper functions present in the
+  binary are unreachable on the bad path and were not exercised.
+
+Conclusion
+----------
+Within the single feasible test (default invocation), the reconstruction is
+behaviorally indistinguishable from the original: identical crash signal and
+exit status. This is consistent with faithful reproduction of the CWE-124
+buffer underwrite. Full functional equivalence across all code paths is NOT
+claimed, since only the bad path is reachable and only one test was possible.

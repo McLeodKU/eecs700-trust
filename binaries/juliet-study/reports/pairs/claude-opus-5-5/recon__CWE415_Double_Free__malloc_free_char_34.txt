@@ -1,0 +1,48 @@
+file:     /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE415_Double_Free__malloc_free_char_34/claude/reconstructed.c
+sha256:   4a58da131e98c0705c00cc581fda9ea19f92511ecb9d24cf32737ce82b7702a7
+date:     2026-12-09T20:42:38-06:00
+mode:     standalone
+stdin:    12
+analyzer: Ubuntu clang version 18.1.3 (1ubuntu1)
+asan cc:  Ubuntu clang version 18.1.3 (1ubuntu1)
+
+== SUMMARY ==
+static:   0 warning(s)
+asan:     AddressSanitizer: attempting  at free (/tmp/tmp.1f2PArp0Du/asan+0xc6f6a) (BuildId: 180579ea78aa57f1531c0a6e70ffd76741442318)
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==41460==ERROR: AddressSanitizer: attempting double-free on 0x50b000000040 in thread T0:
+    #0 0x628288097f6a in free (/tmp/tmp.1f2PArp0Du/asan+0xc6f6a) (BuildId: 180579ea78aa57f1531c0a6e70ffd76741442318)
+    #1 0x6282880d7519 in bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE415_Double_Free__malloc_free_char_34/claude/reconstructed.c:167:9
+    #2 0x6282880d754f in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE415_Double_Free__malloc_free_char_34/claude/reconstructed.c:176:5
+    #3 0x7e1c83a2a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x7e1c83a2a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x628287ffd3b4 in _start (/tmp/tmp.1f2PArp0Du/asan+0x2c3b4) (BuildId: 180579ea78aa57f1531c0a6e70ffd76741442318)
+
+0x50b000000040 is located 0 bytes inside of 100-byte region [0x50b000000040,0x50b0000000a4)
+freed by thread T0 here:
+    #0 0x628288097f6a in free (/tmp/tmp.1f2PArp0Du/asan+0xc6f6a) (BuildId: 180579ea78aa57f1531c0a6e70ffd76741442318)
+    #1 0x6282880d7500 in bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE415_Double_Free__malloc_free_char_34/claude/reconstructed.c:163:5
+    #2 0x6282880d754f in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE415_Double_Free__malloc_free_char_34/claude/reconstructed.c:176:5
+    #3 0x7e1c83a2a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x7e1c83a2a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x628287ffd3b4 in _start (/tmp/tmp.1f2PArp0Du/asan+0x2c3b4) (BuildId: 180579ea78aa57f1531c0a6e70ffd76741442318)
+
+previously allocated by thread T0 here:
+    #0 0x628288098203 in malloc (/tmp/tmp.1f2PArp0Du/asan+0xc7203) (BuildId: 180579ea78aa57f1531c0a6e70ffd76741442318)
+    #1 0x6282880d74d9 in bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE415_Double_Free__malloc_free_char_34/claude/reconstructed.c:160:20
+    #2 0x6282880d754f in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE415_Double_Free__malloc_free_char_34/claude/reconstructed.c:176:5
+    #3 0x7e1c83a2a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x7e1c83a2a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x628287ffd3b4 in _start (/tmp/tmp.1f2PArp0Du/asan+0x2c3b4) (BuildId: 180579ea78aa57f1531c0a6e70ffd76741442318)
+
+SUMMARY: AddressSanitizer: double-free (/tmp/tmp.1f2PArp0Du/asan+0xc6f6a) (BuildId: 180579ea78aa57f1531c0a6e70ffd76741442318) in free
+==41460==ABORTING

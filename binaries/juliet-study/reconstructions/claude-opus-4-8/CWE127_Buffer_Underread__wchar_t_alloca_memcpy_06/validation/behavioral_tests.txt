@@ -1,0 +1,46 @@
+Behavioral validation
+=====================
+
+Environment: Linux x86-64 (WSL2). The vulnerability is a buffer UNDER-READ
+(out-of-bounds read, not a write), so execution is non-destructive; both
+programs were run with a 10s timeout.
+
+Original binary:   bin/CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06
+Reconstruction:    gcc build of claude/reconstructed.c  (/tmp/recon_cwe127)
+
+The program takes no input (no argv / stdin used). It seeds rand() from time()
+and calls bad(), which prints a banner, performs the flawed memcpy, prints the
+resulting wide string, then prints a trailing banner.
+
+TEST 1 - no-argument run, stdout comparison
+-------------------------------------------
+Original run 1:
+  Calling bad()...
+  Finished bad()
+  (exit code 0)
+Original run 2: identical (exit code 0)
+
+Reconstruction run 1:
+  Calling bad()...
+  Finished bad()
+  (exit code 0)
+Reconstruction run 2: identical (exit code 0)
+
+Result: MATCH. Both emit the two banner lines and exit 0. The wide-string line
+printed by printWLine between the banners was empty in every observed run: the
+8 wchar_t read from before the source buffer began with a NUL wchar_t, so "%ls"
+printed nothing. No crash, hang, or non-zero exit observed in either program.
+
+Notes / limitations
+-------------------
+- The data copied by the flawed memcpy is whatever lies 8 wchar_t (32 bytes)
+  BEFORE the source buffer on the stack. That content is not controlled by the
+  program and can differ between the two binaries (different stack layout /
+  compiler), so the exact bytes of the printed wide string are not guaranteed
+  to match; only the observable program behavior (banners, exit status, and in
+  practice an empty wide line) was compared and matched.
+- Tests performed: default no-input execution x2 per binary, stdout + exit code.
+- Tests NOT performed: fuzzing, sanitizer (ASan) runs, memory-content diffing,
+  and input-driven paths (the program reads no input). Functional equivalence
+  of the under-read payload is therefore NOT claimed - only equivalence of the
+  observable control flow and output structure.

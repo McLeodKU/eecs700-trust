@@ -1,0 +1,12 @@
+{
+  "experiment": "q1",
+  "test_identifier": "CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13",
+  "model": "claude-opus-4-8",
+  "prompt_file": "prompts/claude_prompt_juliet.txt",
+  "prompt_sha256": "87b56acf28243dc02311df21f7b0b06dd2330107ebd8fb67751c50daa32fb754",
+  "ghidra_project": "/projects/runs/claude-opus-4-8_q1_CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13",
+  "started_utc": "2026-12-06T22:51:07Z",
+  "finished_utc": "2026-12-06T22:57:05Z",
+  "exit_code": 0,
+  "timeout": "90m"
+}

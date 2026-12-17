@@ -1,0 +1,22 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_04",
+  "original_binary_filename": "CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_04",
+  "binary_sha256": "880a4d9a9f61b8c0411f594830ed0a009b657d03477b8ab5598082c5468255c5",
+  "executable_format": "ELF 64-bit LSB PIE",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "0x101100",
+  "total_function_count": 95,
+  "application_defined_function_count": 40,
+  "successfully_decompiled_count": 40,
+  "failed_decompilation_count": 0,
+  "original_compiler": "gcc (identified by Ghidra; version unknown)",
+  "original_compiler_flags": "unknown (binary is stripped)",
+  "ghidra_version": "7.0.0",
+  "claude_model": "claude-opus-4-8",
+  "reconstruction_status": "complete (all 40 application-defined functions represented; 18 empty stubs reproduced as such)",
+  "compilation_status": "success (gcc 13.3.0; expected overflow/format warnings only)",
+  "behavioral_validation_status": "match (identical stdout and exit code 0 on the only reachable no-input run)",
+  "notes": "Bad-only build: main() calls only bad(). CWE-121 stack buffer overflow (100-byte strcpy into 50-byte buffer) preserved and statically confirmed by the compiler. Stripped binary; function names inferred against the Juliet io.c API."
+}

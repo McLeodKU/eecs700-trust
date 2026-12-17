@@ -1,0 +1,5 @@
+Rust/cargo: rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)
+Command: cargo build --release --target-dir C:\Users\Ben\Desktop\eecs700-trust\target-juliet
+Result: success
+Warnings: 88 warnings, primarily dead_code for retained application-defined helper/stub functions and non_snake_case warnings caused by preserving Ghidra function names.
+Note: the default target directory build encountered a Windows linker-path error; the same release build succeeded with the shorter workspace target directory above.

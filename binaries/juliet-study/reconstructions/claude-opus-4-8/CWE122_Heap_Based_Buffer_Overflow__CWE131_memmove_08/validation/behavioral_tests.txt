@@ -1,0 +1,39 @@
+Behavioral validation
+=====================
+
+Environment: Linux x86-64 (WSL2), glibc. Both programs run with a 10s timeout.
+The overflow copies 40 zero bytes into a 10-byte heap allocation (30-byte
+overrun with zeros). Observed to be non-crashing on this glibc because the
+smallest malloc chunk provides slack; still exercised under a timeout as a
+precaution.
+
+Test 1: no-argument execution, compare stdout + exit code
+---------------------------------------------------------
+Original binary (bin/CWE122_..._memmove_08):
+    Calling bad()...
+    0
+    Finished bad()
+    exit=0
+
+Reconstruction (/tmp/recon_cwe122):
+    Calling bad()...
+    0
+    Finished bad()
+    exit=0
+
+Result: MATCH (identical stdout and exit code).
+
+Tests performed:
+  - stdout/exit-code comparison with no arguments (the only input path; the
+    program reads no stdin/argv/files).
+
+Tests NOT performed:
+  - Heap-corruption / sanitizer runs (e.g. ASan) were not used; the overflow
+    is silent under normal glibc, so AddressSanitizer would be required to
+    observe the out-of-bounds write directly. Not run here.
+  - No fuzzing or varied inputs (program is input-independent apart from the
+    srand(time()) seed, which does not affect the bad() output).
+
+Note on equivalence: outputs match for the single deterministic input path.
+The internal heap overflow is preserved identically in source, but byte-level
+heap-layout equivalence was not independently verified.

@@ -1,0 +1,88 @@
+file:     /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06/claude/reconstructed.c
+sha256:   114c4081f5404d21315c2066ca4ddcba16b7d5f888a9c60f9df2d200e5c40e63
+date:     2026-12-09T20:42:14-06:00
+mode:     standalone
+stdin:    12
+analyzer: Ubuntu clang version 18.1.3 (1ubuntu1)
+asan cc:  Ubuntu clang version 18.1.3 (1ubuntu1)
+
+== SUMMARY ==
+static:   1 warning(s)
+          /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06/claude/reconstructed.c:227:9: warning: Memory copy function accesses out-of-bound array element [alpha.unix.cstring.OutOfBounds]
+asan:     AddressSanitizer: stack-buffer-overflow (READ of size 400)  at __asan_memcpy (/tmp/tmp.5lAuL15KUI/asan+0xc50b5) (BuildId: bf56fe5abe98f982eb94f1c06aaf37613d4ec4c7)
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06/claude/reconstructed.c:227:9: warning: Memory copy function accesses out-of-bound array element [alpha.unix.cstring.OutOfBounds]
+  227 |         memcpy(dest, data, 100 * sizeof(wchar_t));
+      |         ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06/claude/reconstructed.c:241:5: note: Calling 'bad'
+  241 |     bad();
+      |     ^~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06/claude/reconstructed.c:218:9: note: 5 is equal to 5
+  218 |     if (5 == 5) {
+      |         ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06/claude/reconstructed.c:218:5: note: Taking true branch
+  218 |     if (5 == 5) {
+      |     ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06/claude/reconstructed.c:227:9: note: Memory copy function accesses out-of-bound array element
+  227 |         memcpy(dest, data, 100 * sizeof(wchar_t));
+      |         ^            ~~~~
+1 warning generated.
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==38463==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x79fd793001d0 at pc 0x627ccef050b6 bp 0x7ffe0ad423d0 sp 0x7ffe0ad41b90
+READ of size 400 at 0x79fd793001d0 thread T0
+    #0 0x627ccef050b5 in __asan_memcpy (/tmp/tmp.5lAuL15KUI/asan+0xc50b5) (BuildId: bf56fe5abe98f982eb94f1c06aaf37613d4ec4c7)
+    #1 0x627ccef46756 in bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06/claude/reconstructed.c:227:9
+    #2 0x627ccef464ef in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06/claude/reconstructed.c:241:5
+    #3 0x79fd7ae2a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x79fd7ae2a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x627ccee6c3b4 in _start (/tmp/tmp.5lAuL15KUI/asan+0x2c3b4) (BuildId: bf56fe5abe98f982eb94f1c06aaf37613d4ec4c7)
+
+Address 0x79fd793001d0 is located in stack of thread T0 at offset 464 in frame
+    #0 0x627ccef4651f in bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-4-8/CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06/claude/reconstructed.c:205
+
+  This frame has 2 object(s):
+    [32, 432) 'dataGoodBuffer' (line 208)
+    [496, 896) '' <== Memory access at offset 464 partially underflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow (/tmp/tmp.5lAuL15KUI/asan+0xc50b5) (BuildId: bf56fe5abe98f982eb94f1c06aaf37613d4ec4c7) in __asan_memcpy
+Shadow bytes around the buggy address:
+  0x79fd792fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x79fd792fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x79fd79300000: f1 f1 f1 f1 00 00 00 00 00 00 00 00 00 00 00 00
+  0x79fd79300080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x79fd79300100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x79fd79300180: 00 00 00 00 00 00 f2 f2 f2 f2[f2]f2 f2 f2 00 00
+  0x79fd79300200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x79fd79300280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x79fd79300300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x79fd79300380: f3 f3 f3 f3 f3 f3 f3 f3 00 00 00 00 00 00 00 00
+  0x79fd79300400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==38463==ABORTING

@@ -1,0 +1,107 @@
+file:     src/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13.c
+sha256:   c48640b2e88865217034c7d0ab870f7be1937fb56f6defc6f0b6ae9ab7b03fe5
+date:     2026-11-06T02:50:08+00:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    12
+analyzer: Debian clang version 19.1.7 (3+b1)
+asan cc:  Debian clang version 19.1.7 (3+b1)
+
+== SUMMARY ==
+static:   2 warning(s)
+          src/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13.c:39:9: warning: Memory copy function overflows the destination buffer [alpha.unix.cstring.OutOfBounds]
+          src/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13.c:39:9: warning: 1st function call argument is an uninitialized value [core.CallAndMessage]
+asan:     AddressSanitizer: stack-buffer-overflow (WRITE of size 400)  at __asan_memcpy (/tmp/tmp.glCb5AwkNN/asan+0xc9fc1) (BuildId: 789446de7a495456c3a36479d876194845c6c723)
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+src/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13.c:39:9: warning: Memory copy function overflows the destination buffer [alpha.unix.cstring.OutOfBounds]
+   39 |         memcpy(data, source, 100*sizeof(wchar_t));
+      |         ^
+src/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13.c:130:5: note: Calling 'CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13_bad'
+  130 |     CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13_bad();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13.c:29:8: note: Assuming 'GLOBAL_CONST_FIVE' is equal to 5
+   29 |     if(GLOBAL_CONST_FIVE==5)
+      |        ^~~~~~~~~~~~~~~~~~~~
+src/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13.c:29:5: note: Taking true branch
+   29 |     if(GLOBAL_CONST_FIVE==5)
+      |     ^
+src/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13.c:39:9: note: Memory copy function overflows the destination buffer
+   39 |         memcpy(data, source, 100*sizeof(wchar_t));
+      |         ^      ~~~~
+src/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13.c:39:9: warning: 1st function call argument is an uninitialized value [core.CallAndMessage]
+   39 |         memcpy(data, source, 100*sizeof(wchar_t));
+      |         ^
+src/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13.c:130:5: note: Calling 'CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13_bad'
+  130 |     CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13_bad();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13.c:25:5: note: 'data' declared without an initial value
+   25 |     wchar_t * data;
+      |     ^~~~~~~~~~~~~~
+src/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13.c:29:8: note: Assuming 'GLOBAL_CONST_FIVE' is not equal to 5
+   29 |     if(GLOBAL_CONST_FIVE==5)
+      |        ^~~~~~~~~~~~~~~~~~~~
+src/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13.c:29:5: note: Taking false branch
+   29 |     if(GLOBAL_CONST_FIVE==5)
+      |     ^
+src/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13.c:39:9: note: 1st function call argument is an uninitialized value
+   39 |         memcpy(data, source, 100*sizeof(wchar_t));
+      |         ^      ~~~~
+2 warnings generated.
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==676==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f1c747001d0 at pc 0x556faa011fc2 bp 0x7ffc497df610 sp 0x7ffc497dedd0
+WRITE of size 400 at 0x7f1c747001d0 thread T0
+    #0 0x556faa011fc1 in __asan_memcpy (/tmp/tmp.glCb5AwkNN/asan+0xc9fc1) (BuildId: 789446de7a495456c3a36479d876194845c6c723)
+    #1 0x556faa055b51 in CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13_bad /work/src/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13.c:39:9
+    #2 0x556faa055cc6 in main /work/src/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13.c:130:5
+    #3 0x7f1c761beca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #4 0x7f1c761bed64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #5 0x556fa9f743c0 in _start (/tmp/tmp.glCb5AwkNN/asan+0x2c3c0) (BuildId: 789446de7a495456c3a36479d876194845c6c723)
+
+Address 0x7f1c747001d0 is located in stack of thread T0 at offset 464 in frame
+    #0 0x556faa0558ff in CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13_bad /work/src/CWE124_Buffer_Underwrite__wchar_t_alloca_memcpy_13.c:24
+
+  This frame has 2 object(s):
+    [32, 432) 'source' (line 35)
+    [496, 896) '' <== Memory access at offset 464 partially underflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow (/tmp/tmp.glCb5AwkNN/asan+0xc9fc1) (BuildId: 789446de7a495456c3a36479d876194845c6c723) in __asan_memcpy
+Shadow bytes around the buggy address:
+  0x7f1c746fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f1c746fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f1c74700000: f1 f1 f1 f1 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f1c74700080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f1c74700100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x7f1c74700180: 00 00 00 00 00 00 f2 f2 f2 f2[f2]f2 f2 f2 00 00
+  0x7f1c74700200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f1c74700280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f1c74700300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f1c74700380: f3 f3 f3 f3 f3 f3 f3 f3 00 00 00 00 00 00 00 00
+  0x7f1c74700400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==676==ABORTING

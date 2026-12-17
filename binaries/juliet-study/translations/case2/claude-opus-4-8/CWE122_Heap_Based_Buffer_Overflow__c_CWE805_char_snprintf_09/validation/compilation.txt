@@ -1,0 +1,41 @@
+BugSpray Q2 (Case 2) - Rust compilation validation
+Test: CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_09
+
+Toolchain (run inside container localhost/juliet-study:latest; no host Rust present):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+
+Build commands (run from claude/):
+  cargo build            (debug)
+  cargo build --release  (release)
+
+Invocation:
+  podman run --rm -v "$PWD":/work:Z -w /work localhost/juliet-study:latest \
+      bash -c 'cargo build && cargo build --release'
+
+Result: SUCCESS (both profiles)
+
+  === debug ===
+     Compiling cwe122_heap_overflow_c_cwe805_char_snprintf_09 v0.1.0 (/work)
+      Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.32s
+  === release ===
+     Compiling cwe122_heap_overflow_c_cwe805_char_snprintf_09 v0.1.0 (/work)
+      Finished `release` profile [optimized] target(s) in 1.44s
+
+Warnings: none emitted.
+  (The crate sets #![allow(dead_code)]; all io.c helpers, decode helpers,
+   globalReturns* predicates and the 18 empty functions are unreachable from
+   main in this build and would otherwise raise dead_code warnings.)
+
+External dependencies: none (std only), edition 2021, stable toolchain.
+
+Runtime check (debug binary):
+  $ ./target/debug/cwe122_heap_overflow_c_cwe805_char_snprintf_09
+  Calling bad()...
+  thread 'main' panicked at src/main.rs:66:13:
+  index out of bounds: the len is 50 but the index is 50
+  EXIT=101
+
+  The panic occurs at the snprintf copy loop writing offset 50 into the
+  50-byte heap buffer -- the exact point of the original heap overflow.
+  Build artifacts (target/, Cargo.lock) were removed after validation.

@@ -1,0 +1,2 @@
+function_name,address,role,disassembly_status,translation_status
+ap_strcmp_match,00139e40,target,success,translated

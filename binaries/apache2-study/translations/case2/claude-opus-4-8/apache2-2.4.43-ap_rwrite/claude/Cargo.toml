@@ -1,0 +1,11 @@
+[package]
+name = "apache2_2_4_43_ap_rwrite"
+version = "0.1.0"
+edition = "2021"
+
+# No external dependencies: std-only, faithful port of ap_rwrite + closure.
+[dependencies]
+
+[[bin]]
+name = "apache2_2_4_43_ap_rwrite"
+path = "src/main.rs"

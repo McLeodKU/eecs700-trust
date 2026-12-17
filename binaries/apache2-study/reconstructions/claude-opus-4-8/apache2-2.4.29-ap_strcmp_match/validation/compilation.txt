@@ -1,0 +1,24 @@
+BugSpray Q1 - compilation validation
+Target: ap_strcmp_match (apache2-2.4.29)
+Slice: claude/reconstructed.c (self-contained, single function + optional harness)
+
+Compilers:
+  gcc   (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  clang (Ubuntu clang version 18.1.3)
+
+Build commands / results:
+  1) gcc   -c -O2 -Wall -Wextra -o recon_gcc.o   claude/reconstructed.c        -> SUCCESS (no warnings)
+  2) clang -c -O2 -Wall -Wextra -o recon_clang.o claude/reconstructed.c        -> SUCCESS (no warnings)
+  3) gcc   -O2 -Wall -Wextra -DRECON_HARNESS -o recon_gcc   claude/reconstructed.c -> SUCCESS (no warnings)
+  4) clang -O2 -Wall -Wextra -DRECON_HARNESS -o recon_clang claude/reconstructed.c -> SUCCESS (no warnings)
+
+Overall: SUCCESS on both gcc and clang, as a library object (-c) and as a linked
+executable with the minimal -DRECON_HARNESS harness. No errors, no warnings.
+
+Behavioral smoke test (recon_gcc <str> <pattern>; match=0, mismatch=1, cannot-satisfy=-1):
+  "foobar" "foo*"   -> 0   (trailing '*' matches remainder)
+  "foobar" "f?obar" -> 0   ('?' matches one char)
+  "foobar" "xyz"    -> 1   (literal mismatch)
+  ""       ""       -> 0   (both empty -> match)
+These confirm the reconstructed control flow matches the recovered semantics.
+No defect was altered to make the slice compile.

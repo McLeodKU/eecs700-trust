@@ -1,0 +1,9 @@
+function_name,address,role,disassembly_status,translation_status
+FUN_00106520 (exif_iif_add_value),0x00106520,target,ok,translated
+FUN_00105630 (exif_strnlen),0x00105630,closure,ok,translated
+FUN_00105670 (php_ifd_get32),0x00105670,closure,ok,translated
+_safe_erealloc,0x00104460,closure,not_disassembled_import,modeled (Vec growth)
+_safe_emalloc,0x00104200,closure,not_disassembled_import,modeled (count*8 buffer)
+_estrdup,0x001041f0,closure,not_disassembled_import,modeled (Vec copy)
+_estrndup,0x00104420,closure,not_disassembled_import,modeled (bounds-checked copy)
+strlen,0x00104210,closure,not_disassembled_import,modeled (c_strlen)

@@ -1,0 +1,32 @@
+BugSpray Q2 Case 2 - Rust recompilation build validation
+=========================================================
+Test: CWE124_Buffer_Underwrite__CWE839_negative_08
+
+Toolchain (run inside docker.io/library/rust:latest container):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition = 2021, no external dependencies
+
+Build commands (from claude/):
+  cargo build            -> SUCCESS (DEBUG_EXIT=0)
+      Compiling cwe124_buffer_underwrite_cwe839_negative_08 v0.1.0 (/work)
+      Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.93s
+  cargo build --release  -> SUCCESS (REL_EXIT=0)
+      Compiling cwe124_buffer_underwrite_cwe839_negative_08 v0.1.0 (/work)
+      Finished `release` profile [optimized] target(s) in 0.40s
+
+Warnings: none.
+Errors:   none.
+
+Runtime observation (debug binary):
+  $ ./target/debug/cwe124_buffer_underwrite_cwe839_negative_08
+  Calling bad()...
+
+  thread 'main' (2) panicked at src/main.rs:283:13:
+  index out of bounds: the len is 10 but the index is 18446744073709551611
+  RUN_EXIT=101
+
+Note: the panic corresponds to the original stack buffer underwrite
+(data = -5 used as array index). Safe-Rust bounds checking converts the
+out-of-bounds write into a deterministic panic instead of silent memory
+corruption. See translation_notes.md.

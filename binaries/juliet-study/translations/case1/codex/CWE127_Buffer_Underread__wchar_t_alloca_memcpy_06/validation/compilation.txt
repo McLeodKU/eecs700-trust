@@ -1,0 +1,12 @@
+Rust toolchain: rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+Command: cargo build
+Result: FAILURE (exit code 101)
+Warnings: 42 dead_code warnings for inventory-preserving functions.
+Error: MSVC linker LNK1104 could not open the generated executable under the long workspace path. Cargo emitted no Rust compilation/type errors.
+
+Command: cargo check
+Result: SUCCESS (exit code 0)
+Warnings: 42 dead_code warnings for inventory-preserving functions.
+
+The build failure is an environment/path/linker limitation; cargo check confirms the crate compiles through code generation/type checking.

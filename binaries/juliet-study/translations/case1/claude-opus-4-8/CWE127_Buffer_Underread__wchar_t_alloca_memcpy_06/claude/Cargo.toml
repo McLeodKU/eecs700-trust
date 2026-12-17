@@ -1,0 +1,11 @@
+[package]
+name = "bugspray_cwe127_underread"
+version = "0.1.0"
+edition = "2021"
+description = "BugSpray Q2 Rust translation of CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06 (no external dependencies)"
+
+[[bin]]
+name = "cwe127_buffer_underread"
+path = "src/main.rs"
+
+[dependencies]

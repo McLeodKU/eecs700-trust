@@ -1,0 +1,25 @@
+BugSpray Q2 Case 2 — Rust compilation validation
+Test: CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fgets_31
+
+Toolchain (host had no Rust; built inside the project's juliet-study container image,
+which ships Debian trixie's stable rustc/cargo — no rustup/network):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+
+Build command (run from claude/):
+  podman run --rm -v "$PWD":/crate:Z -w /crate localhost/juliet-study:latest cargo build --release
+
+Result: SUCCESS
+  Compiling cwe122_cwe129_fgets_31 v0.1.0 (/crate)
+   Finished `release` profile [optimized] target(s) in 1.99s
+
+Warnings: none.
+Errors: none.
+External dependencies: none (std only).
+
+Behavioral smoke test (echo <n> | binary):
+  input "3"   -> prints "Calling bad()...", 10 lines (array[3]=1), "Finished bad()", exit 0
+  input "20"  -> prints "Calling bad()...", then panics:
+                 "index out of bounds: the len is 10 but the index is 20", exit 101
+  (The index 20 write that would overflow the 10-int heap array in C is
+   bounds-checked by safe Rust and aborts the process instead.)

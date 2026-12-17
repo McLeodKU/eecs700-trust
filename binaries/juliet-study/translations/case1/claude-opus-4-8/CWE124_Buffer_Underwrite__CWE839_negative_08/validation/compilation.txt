@@ -1,0 +1,44 @@
+BugSpray Q2 (Case 1) — Rust translation compilation validation
+Test identifier: CWE124_Buffer_Underwrite__CWE839_negative_08
+
+Toolchain (inside localhost/juliet-study container, --network none / offline):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+  edition: 2021
+  external dependencies: none
+
+Build commands (run from claude/):
+  cargo build            # debug
+  cargo build --release  # release
+
+Result: SUCCESS (both profiles)
+
+  === BUILD debug ===
+     Compiling cwe124_buffer_underwrite_cwe839_negative_08 v0.1.0 (/work)
+      Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.48s
+  === BUILD release ===
+     Compiling cwe124_buffer_underwrite_cwe839_negative_08 v0.1.0 (/work)
+      Finished `release` profile [optimized] target(s) in 1.47s
+
+Warnings: none.
+Errors: none.
+
+Runtime observation (debug binary, offline):
+  $ ./cwe124_buffer_underwrite_cwe839_negative_08
+  Calling bad()...
+
+  thread 'main' panicked at src/main.rs:250:13:
+  index out of bounds: the len is 10 but the index is 18446744073709551611
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  EXIT=101
+
+Interpretation: the negative index data = -5 is converted via `as usize` to a
+huge out-of-range value; Rust's array bounds check panics (exit 101) BEFORE the
+ten integers are printed. The C binary instead writes buffer[-5] (a silent stack
+underwrite) and then prints ten "0" lines, exiting 0. The memory-safety defect is
+therefore neutralized by safe Rust (deterministic panic, no memory corruption);
+observable behavior consequently diverges, as recorded in translation_notes.md.
+
+Note: no Rust toolchain exists on the host; the crate was built and run inside
+the project's localhost/juliet-study image, which ships Debian trixie's stable
+rustc/cargo. No source or binary files were modified.

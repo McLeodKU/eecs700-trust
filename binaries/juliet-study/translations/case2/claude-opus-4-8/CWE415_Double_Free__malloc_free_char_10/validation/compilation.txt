@@ -1,0 +1,43 @@
+BugSpray Q2 Case 2 - Rust compilation validation
+=================================================
+Test identifier: CWE415_Double_Free__malloc_free_char_10
+
+Toolchain (no host Rust available; built in docker.io/library/rust:latest):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition = 2021, no external dependencies (std only)
+
+Build command (run from claude/):
+  podman run --rm -v "$PWD":/crate:Z -w /crate docker.io/library/rust:latest \
+      bash -c 'cargo build && cargo build --release'
+
+Result: SUCCESS
+
+=== debug ===
+   Compiling cwe415_double_free_malloc_free_char_10 v0.1.0 (/crate)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.46s
+
+=== release ===
+   Compiling cwe415_double_free_malloc_free_char_10 v0.1.0 (/crate)
+    Finished `release` profile [optimized] target(s) in 0.38s
+
+Warnings: none.
+Errors:   none.
+
+Behavioral check (cargo run --release):
+  stdout:
+      Calling bad()...
+      Finished bad()
+  exit status: 0
+
+Comparison with the original binary's expected behavior:
+  The C binary prints "Calling bad()..." then performs a double free inside
+  bad() (free of the same 100-byte chunk twice, both guards taken since
+  globalTrue == 1). glibc 2.34 tcache double-free detection aborts the process
+  (SIGABRT, ~exit 134) during the second free, so "Finished bad()" would NOT
+  print.
+  The Rust port instead prints both lines and exits 0: safe-Rust ownership
+  makes the second "free" a no-op (the allocation was already moved out and
+  dropped), neutralizing the double free and therefore removing the abort.
+  The extra "Finished bad()" line is the observable consequence of that
+  neutralization.

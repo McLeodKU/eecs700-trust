@@ -1,0 +1,38 @@
+BugSpray Q2 (Case 1) - Rust crate compilation validation
+=========================================================
+Test identifier: CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17
+Crate: binaries/juliet-study/translations/case1/claude-opus-4-8/CWE121_Stack_Based_Buffer_Overflow__CWE129_fscanf_17/claude
+
+Toolchain (inside localhost/juliet-study container, Debian trixie):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+Edition: 2021
+External dependencies: none
+
+Build command (debug):
+  cargo build
+Result: SUCCESS (exit 0)
+  Compiling cwe121_cwe129_fscanf_17 v0.1.0 (/work)
+  Finished `dev` profile [unoptimized + debuginfo] target(s)
+Warnings: none
+
+Build command (release):
+  cargo build --release
+Result: SUCCESS (exit 0)
+  Compiling cwe121_cwe129_fscanf_17 v0.1.0 (/work)
+  Finished `release` profile [optimized] target(s)
+Warnings: none
+
+Behavioral spot-check (release binary, index read from stdin via %d):
+  input "0"  -> "Calling bad()...", then data[]={1,0,...,0} printed one int/line, "Finished bad()"; exit 0  (matches C)
+  input "3"  -> data[] with 1 at index 3; exit 0  (matches C)
+  input "-1" -> "ERROR: Array index is negative."; exit 0  (matches C lower-bound check)
+  input "10" -> panic "index out of bounds: the len is 10 but the index is 10"; exit 101
+               (original C: out-of-bounds stack write / CWE-121 overflow; Rust's bounds check
+                converts the memory-unsafe write into a controlled panic, neutralizing the defect)
+
+Notes:
+- Build and run were performed inside the localhost/juliet-study container image
+  (host WSL has no Rust toolchain). CARGO_HOME and CARGO_TARGET_DIR were redirected to
+  /tmp so no target/ directory was written into the committed crate.
+- Cargo.lock is retained (binary crate, no dependencies).

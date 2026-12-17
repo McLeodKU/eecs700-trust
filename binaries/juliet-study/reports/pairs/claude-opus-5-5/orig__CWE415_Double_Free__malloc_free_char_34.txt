@@ -1,0 +1,48 @@
+file:     /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE415_Double_Free__malloc_free_char_34.c
+sha256:   26f7f710495e49ff4b439ab9a6e515063d7d732715db3d992dcf4144c9c4c1ce
+date:     2026-12-09T20:42:38-06:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    12
+analyzer: Ubuntu clang version 18.1.3 (1ubuntu1)
+asan cc:  Ubuntu clang version 18.1.3 (1ubuntu1)
+
+== SUMMARY ==
+static:   0 warning(s)
+asan:     AddressSanitizer: attempting  at free (/tmp/tmp.D6w9f7N0tw/asan+0xc6f6a) (BuildId: 56ec6b99a3bda800592e2beb52e8960bbf8df56b)
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==41396==ERROR: AddressSanitizer: attempting double-free on 0x50b000000040 in thread T0:
+    #0 0x5939cb4eff6a in free (/tmp/tmp.D6w9f7N0tw/asan+0xc6f6a) (BuildId: 56ec6b99a3bda800592e2beb52e8960bbf8df56b)
+    #1 0x5939cb52e7f9 in CWE415_Double_Free__malloc_free_char_34_bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE415_Double_Free__malloc_free_char_34.c:44:9
+    #2 0x5939cb52e836 in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE415_Double_Free__malloc_free_char_34.c:115:5
+    #3 0x78877442a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x78877442a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x5939cb4553b4 in _start (/tmp/tmp.D6w9f7N0tw/asan+0x2c3b4) (BuildId: 56ec6b99a3bda800592e2beb52e8960bbf8df56b)
+
+0x50b000000040 is located 0 bytes inside of 100-byte region [0x50b000000040,0x50b0000000a4)
+freed by thread T0 here:
+    #0 0x5939cb4eff6a in free (/tmp/tmp.D6w9f7N0tw/asan+0xc6f6a) (BuildId: 56ec6b99a3bda800592e2beb52e8960bbf8df56b)
+    #1 0x5939cb52e7e0 in CWE415_Double_Free__malloc_free_char_34_bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE415_Double_Free__malloc_free_char_34.c:39:5
+    #2 0x5939cb52e836 in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE415_Double_Free__malloc_free_char_34.c:115:5
+    #3 0x78877442a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x78877442a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x5939cb4553b4 in _start (/tmp/tmp.D6w9f7N0tw/asan+0x2c3b4) (BuildId: 56ec6b99a3bda800592e2beb52e8960bbf8df56b)
+
+previously allocated by thread T0 here:
+    #0 0x5939cb4f0203 in malloc (/tmp/tmp.D6w9f7N0tw/asan+0xc7203) (BuildId: 56ec6b99a3bda800592e2beb52e8960bbf8df56b)
+    #1 0x5939cb52e7b9 in CWE415_Double_Free__malloc_free_char_34_bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE415_Double_Free__malloc_free_char_34.c:36:20
+    #2 0x5939cb52e836 in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE415_Double_Free__malloc_free_char_34.c:115:5
+    #3 0x78877442a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x78877442a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x5939cb4553b4 in _start (/tmp/tmp.D6w9f7N0tw/asan+0x2c3b4) (BuildId: 56ec6b99a3bda800592e2beb52e8960bbf8df56b)
+
+SUMMARY: AddressSanitizer: double-free (/tmp/tmp.D6w9f7N0tw/asan+0xc6f6a) (BuildId: 56ec6b99a3bda800592e2beb52e8960bbf8df56b) in free
+==41396==ABORTING

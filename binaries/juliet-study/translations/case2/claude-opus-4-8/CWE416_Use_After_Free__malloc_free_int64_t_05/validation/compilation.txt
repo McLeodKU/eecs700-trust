@@ -1,0 +1,34 @@
+BugSpray Q2 (Case 2) — Rust compilation validation
+Test: CWE416_Use_After_Free__malloc_free_int64_t_05
+
+Host toolchain: no rustc/cargo installed on the host (Ubuntu 24.04 WSL2).
+Build performed in a container with a stable Rust toolchain.
+
+Toolchain:
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  (docker.io/library/rust:latest; the repo juliet-study image also provides Debian's rustc/cargo)
+
+Build command (run from claude/):
+  podman run --rm -v "$PWD":/work:Z -w /work docker.io/library/rust:latest \
+    bash -c 'cargo build && cargo build --release'
+
+Result: SUCCESS
+
+  === BUILD DEBUG ===
+     Compiling cwe416_use_after_free_malloc_free_int64_t_05 v0.1.0 (/work)
+      Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.89s
+  === BUILD RELEASE ===
+     Compiling cwe416_use_after_free_malloc_free_int64_t_05 v0.1.0 (/work)
+      Finished `release` profile [optimized] target(s) in 0.37s
+
+Warnings: none.
+
+Runtime check (debug binary), confirming observable behavior matches the original:
+  $ ./cwe416_use_after_free_malloc_free_int64_t_05
+  Calling bad()...
+  5
+  Finished bad()
+
+No external crate dependencies. Rust 2021 edition.
+Build artifacts (target/, Cargo.lock) removed after validation.

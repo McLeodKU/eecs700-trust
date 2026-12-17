@@ -1,0 +1,11 @@
+[package]
+name = "ap_escape_quotes_port"
+version = "0.1.0"
+edition = "2021"
+
+# No external dependencies: the port is self-contained and builds on a stable
+# toolchain. apr_palloc is modeled by a minimal in-crate pool allocator.
+
+[[bin]]
+name = "ap_escape_quotes_port"
+path = "src/main.rs"

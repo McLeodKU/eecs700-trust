@@ -1,0 +1,3 @@
+function_name,address,role,decompilation_status,reconstruction_status
+ap_escape_quotes,0x0013ae90,target,success,reconstructed
+apr_palloc,0x00134260,closure,not_decompiled_external_apr_library,used_via_header_stub

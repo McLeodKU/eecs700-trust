@@ -1,0 +1,49 @@
+Behavioral Validation
+=====================
+Test identifier: CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13
+
+Environment: Linux x86-64 (WSL2). Reconstruction built with gcc 13.3.0.
+Both programs take no command-line input and read no stdin.
+
+TESTS PERFORMED
+---------------
+Test 1: Default run, no arguments, no stdin.
+
+  Original binary stdout:
+    Calling bad()...
+    AAAAAAAAAA
+    Finished bad()
+  Original exit code: 0
+
+  Reconstruction stdout:
+    Calling bad()...
+    AAAAAAAAAA
+    Finished bad()
+  Reconstruction exit code: 0
+
+  Result: MATCH (identical stdout and exit code).
+
+OBSERVATIONS
+------------
+- The program is deterministic in output despite srand(time(NULL)) because
+  rand() is never consumed on the executed path.
+- The CWE-193 off-by-one write is a single byte past a 10-byte alloca buffer.
+  Under normal execution it does not corrupt observable output or crash (the
+  extra byte lands in stack slack); neither binary aborted. This matches the
+  benign-looking behavior typical of this overflow and does not indicate the
+  bug is absent.
+
+TESTS NOT PERFORMED
+-------------------
+- No fuzzing / varied-input testing: the test case accepts no external input.
+- No AddressSanitizer / stack-canary instrumented comparison was run; the
+  original binary is stripped and not instrumented, so an instrumented build
+  would not be a like-for-like behavioral comparison.
+- No testing of the io.c helper functions that are linked but unreachable from
+  main (print*, decodeHex*, globalReturns*).
+
+CONCLUSION
+----------
+Observable behavior (stdout + exit status) of the reconstruction matches the
+original on the single feasible test. This is consistent with, but does not by
+itself prove, full functional equivalence.

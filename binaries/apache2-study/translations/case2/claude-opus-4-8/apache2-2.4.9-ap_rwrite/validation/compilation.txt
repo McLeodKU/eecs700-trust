@@ -1,0 +1,38 @@
+BugSpray Q2 / Case 2 — Rust compilation record
+Target: apache2-2.4.9-ap_rwrite
+
+Toolchain (podman image docker.io/library/rust:latest, --network=none):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+Host has no cargo; build performed inside the pinned Rust container, offline
+(no external crates; std only). Crate pinned to edition 2021.
+
+Build commands (run from claude/):
+  cargo build            # debug
+  cargo build --release  # release
+  cargo run --quiet      # harness, exercises all paths
+
+=== cargo build (debug) ===
+   Compiling apache2_ap_rwrite_case2 v0.1.0 (/work)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.56s
+
+=== cargo build --release ===
+   Compiling apache2_ap_rwrite_case2 v0.1.0 (/work)
+    Finished `release` profile [optimized] target(s) in 0.36s
+
+RESULT: SUCCESS (both profiles). No errors. No warnings.
+
+=== cargo run (harness output) ===
+aborted path        -> ap_rwrite = -1 (expect -1)
+zero-length path    -> ap_rwrite = 0 (expect 0)
+[stub] apr_brigade_write(str=0x..., nbyte=13)
+brigade_write path  -> ap_rwrite = 13 (expect 13)
+[stub] apr_brigade_write(str=0x..., nbyte=13)
+[stub] apr_bucket_transient_create(data=0x..., len=13)
+pass_brigade path   -> ap_rwrite = 13 (expect 13)
+signedness demo     -> nbyte=-1 sign-extends to len=18446744073709551615 (0xffffffffffffffff); not dereferenced
+EXIT=0
+
+All four ap_rwrite control-flow paths (aborted / zero-length / brigade_write /
+pass_brigade) return the expected values; process exits 0.

@@ -1,0 +1,12 @@
+[package]
+name = "ap_rwrite_port"
+version = "0.1.0"
+edition = "2021"
+description = "BugSpray Q2 Case 2: faithful Rust recompilation of apache2 2.4.37 ap_rwrite (function-scoped, from binary + Ghidra non-decompiler views only)"
+
+[[bin]]
+name = "ap_rwrite_port"
+path = "src/main.rs"
+
+[dependencies]
+# No external dependencies: pure std, stable toolchain.

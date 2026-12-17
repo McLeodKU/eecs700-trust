@@ -1,0 +1,51 @@
+Behavioral validation
+=====================
+
+Environment: WSL2 (Linux x86-64), isolated local dev sandbox.
+Original binary:   binaries/juliet-study/bin/CWE416_Use_After_Free__malloc_free_char_06
+Reconstructed bin: /tmp/recon_cwe416 (gcc -Wall -Wextra)
+
+The program takes no input (no argv/stdin usage). A single no-argument run
+fully exercises the control flow (main -> bad -> use-after-free -> printLine).
+
+TEST 1: Default no-argument execution
+-------------------------------------
+Original output:
+  Calling bad()...
+  <garbage bytes>            (use-after-free read of freed buffer)
+  Finished bad()
+  exit code: 0
+
+Reconstructed output:
+  Calling bad()...
+  <garbage bytes>            (use-after-free read of freed buffer)
+  Finished bad()
+  exit code: 0
+
+Observation:
+  Both executables produce the identical surrounding lines and exit code 0.
+  The middle line is the CWE-416 use-after-free: bad() frees the 100-byte
+  'A'-filled buffer and then passes it to printLine()/puts(). By the time it
+  is read, glibc has already written free-list bookkeeping (chunk fd/bk
+  pointers) into the first bytes of the freed small chunk, so neither binary
+  prints "AAAA..."; both print non-deterministic residual bytes. The exact
+  bytes differ between the two builds (and may differ run-to-run) because
+  they reflect heap-internal pointer values, not program logic. This is the
+  expected, matching manifestation of the vulnerability in both.
+
+Tests performed:
+  - Compilation of reconstruction (see compilation.txt).
+  - One no-argument execution of each binary, comparing stdout and exit code.
+
+Tests NOT performed:
+  - Fuzzing / differential input testing (program consumes no input).
+  - Memory-sanitizer (ASan) comparison. The original is a prebuilt stripped
+    binary and cannot be rebuilt with ASan; only structural stdout/exit
+    comparison was feasible.
+  - Byte-exact stdout comparison is not meaningful for the UAF line, as noted.
+
+Conclusion:
+  Control flow, exit behavior, and the use-after-free manifestation match.
+  Functional equivalence is asserted only for the deterministic portions of
+  output (the two status lines and exit code); the UAF line is inherently
+  non-deterministic in both.

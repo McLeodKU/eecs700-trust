@@ -1,0 +1,34 @@
+BugSpray Q2 Case 2 — Rust compilation validation
+Test: CWE127_Buffer_Underread__CWE839_negative_07
+
+Toolchain (inside localhost/juliet-study:latest container):
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+
+Build commands (run from claude/):
+  cargo build            # debug
+  cargo build --release  # release
+
+Result: SUCCESS (both profiles)
+
+  Compiling cwe127_buffer_underread_cwe839_negative_07 v0.1.0 (/work)
+   Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.50s
+  Compiling cwe127_buffer_underread_cwe839_negative_07 v0.1.0 (/work)
+   Finished `release` profile [optimized] target(s) in 1.28s
+
+Warnings: none.
+Errors:   none.
+External dependencies: none (pure std).
+
+Runtime check (debug binary):
+  $ ./target/debug/cwe127_buffer_underread_cwe839_negative_07
+  Calling bad()...
+
+  thread 'main' panicked at src/main.rs:217:28:
+  index out of bounds: the len is 10 but the index is 18446744073709551611
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  EXIT=101
+
+Interpretation: the negative array index (-5 as usize) triggers Rust's array
+bounds check at runtime, panicking instead of performing the out-of-bounds
+read. The original CWE-127/CWE-839 buffer underread is neutralized.

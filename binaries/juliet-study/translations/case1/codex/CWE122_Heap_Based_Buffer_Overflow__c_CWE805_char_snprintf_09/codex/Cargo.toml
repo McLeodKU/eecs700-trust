@@ -1,0 +1,8 @@
+[package]
+name = "cwe122_heap_based_buffer_overflow_cwe805_char_snprintf_09"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "cwe122_heap_based_buffer_overflow_cwe805_char_snprintf_09"
+path = "src/main.rs"

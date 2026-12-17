@@ -1,0 +1,28 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09",
+  "original_binary_filename": "CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_09",
+  "binary_sha256": "62bac4f925c3c2fc0e2ab368e104d39e1f69932c5ddeed12a3b3506608bfeb24",
+  "executable_format": "ELF 64-bit LSB PIE executable",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "0x00101110 (entry / _start)",
+  "total_function_count": 98,
+  "application_defined_function_count": 22,
+  "application_defined_function_note": "22 genuine Juliet source functions (bad, main, 20 std_testcase_io helpers). The binary also contains 8 CRT/runtime functions and 18 empty 7-byte padding-artifact stubs (0x177c-0x17f3); these are excluded from the application-defined count. Ghidra's total of 98 includes PLT/import thunks.",
+  "successfully_decompiled_function_count": 22,
+  "failed_decompilation_count": 0,
+  "original_binary_compiler": "gcc (identified by Ghidra; exact version unknown)",
+  "original_compiler_flags": null,
+  "ghidra_version": "unknown (not exposed via MCP; GhidraMCP bridge reports 7.0.0, headless)",
+  "claude_model": "claude-opus-4-8",
+  "reconstruction_status": "complete (all 22 application-defined functions reconstructed; bad-only build)",
+  "compilation_status": "success (gcc 13.3.0, -Wall -Wextra, no warnings/errors)",
+  "behavioral_validation_status": "match (identical stdout and exit code on default run; limited testing, not a full equivalence proof)",
+  "vulnerability": {
+    "primary_cwe": "CWE-122 Heap-Based Buffer Overflow",
+    "secondary_cwe": "CWE-131 Incorrect Calculation of Buffer Size",
+    "location": "FUN_001011f9 (bad): malloc(10) buffer written as int[10] (40 bytes)",
+    "preserved": true
+  }
+}

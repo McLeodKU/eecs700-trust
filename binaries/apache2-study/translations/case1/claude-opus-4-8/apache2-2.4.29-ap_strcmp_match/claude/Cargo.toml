@@ -1,0 +1,11 @@
+[package]
+name = "ap_strcmp_match"
+version = "0.1.0"
+edition = "2021"
+
+# No external dependencies: the slice is self-contained and uses only the
+# Rust standard library.
+
+[[bin]]
+name = "ap_strcmp_match"
+path = "src/main.rs"

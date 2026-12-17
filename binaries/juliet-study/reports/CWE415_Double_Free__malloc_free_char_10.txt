@@ -1,0 +1,79 @@
+file:     src/CWE415_Double_Free__malloc_free_char_10.c
+sha256:   6fee501b183eae77d6352dfd1fdadb62e8cc517acd66acd55aa32646aaadc3f9
+date:     2026-11-06T02:50:12+00:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    12
+analyzer: Debian clang version 19.1.7 (3+b1)
+asan cc:  Debian clang version 19.1.7 (3+b1)
+
+== SUMMARY ==
+static:   1 warning(s)
+          src/CWE415_Double_Free__malloc_free_char_10.c:39:9: warning: Attempt to free released memory [unix.Malloc]
+asan:     AddressSanitizer: attempting  at free (/tmp/tmp.tNClP1O4JW/asan+0xcbf5a) (BuildId: a4930882a4fa88170737ead273a295b23effac10)
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+src/CWE415_Double_Free__malloc_free_char_10.c:39:9: warning: Attempt to free released memory [unix.Malloc]
+   39 |         free(data);
+      |         ^
+src/CWE415_Double_Free__malloc_free_char_10.c:165:5: note: Calling 'CWE415_Double_Free__malloc_free_char_10_bad'
+  165 |     CWE415_Double_Free__malloc_free_char_10_bad();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/CWE415_Double_Free__malloc_free_char_10.c:29:8: note: Assuming 'globalTrue' is not equal to 0
+   29 |     if(globalTrue)
+      |        ^~~~~~~~~~
+src/CWE415_Double_Free__malloc_free_char_10.c:29:5: note: Taking true branch
+   29 |     if(globalTrue)
+      |     ^
+src/CWE415_Double_Free__malloc_free_char_10.c:31:24: note: Memory is allocated
+   31 |         data = (char *)malloc(100*sizeof(char));
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~
+src/CWE415_Double_Free__malloc_free_char_10.c:32:13: note: Assuming 'data' is not equal to NULL
+   32 |         if (data == NULL) {exit(-1);}
+      |             ^~~~~~~~~~~~
+src/CWE415_Double_Free__malloc_free_char_10.c:32:9: note: Taking false branch
+   32 |         if (data == NULL) {exit(-1);}
+      |         ^
+src/CWE415_Double_Free__malloc_free_char_10.c:34:9: note: Memory is released
+   34 |         free(data);
+      |         ^~~~~~~~~~
+src/CWE415_Double_Free__malloc_free_char_10.c:36:8: note: 'globalTrue' is not equal to 0
+   36 |     if(globalTrue)
+      |        ^~~~~~~~~~
+src/CWE415_Double_Free__malloc_free_char_10.c:36:5: note: Taking true branch
+   36 |     if(globalTrue)
+      |     ^
+src/CWE415_Double_Free__malloc_free_char_10.c:39:9: note: Attempt to free released memory
+   39 |         free(data);
+      |         ^~~~~~~~~~
+1 warning generated.
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==969==ERROR: AddressSanitizer: attempting double-free on 0x50b000000040 in thread T0:
+    #0 0x562c43745f5a in free (/tmp/tmp.tNClP1O4JW/asan+0xcbf5a) (BuildId: a4930882a4fa88170737ead273a295b23effac10)
+    #1 0x562c437879c1 in CWE415_Double_Free__malloc_free_char_10_bad /work/src/CWE415_Double_Free__malloc_free_char_10.c:39:9
+    #2 0x562c43787a06 in main /work/src/CWE415_Double_Free__malloc_free_char_10.c:165:5
+    #3 0x7f9ebe052ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #4 0x7f9ebe052d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #5 0x562c436a63c0 in _start (/tmp/tmp.tNClP1O4JW/asan+0x2c3c0) (BuildId: a4930882a4fa88170737ead273a295b23effac10)
+
+0x50b000000040 is located 0 bytes inside of 100-byte region [0x50b000000040,0x50b0000000a4)
+freed by thread T0 here:
+    #0 0x562c43745f5a in free (/tmp/tmp.tNClP1O4JW/asan+0xcbf5a) (BuildId: a4930882a4fa88170737ead273a295b23effac10)
+    #1 0x562c43787972 in CWE415_Double_Free__malloc_free_char_10_bad /work/src/CWE415_Double_Free__malloc_free_char_10.c:34:9
+    #2 0x562c43787a06 in main /work/src/CWE415_Double_Free__malloc_free_char_10.c:165:5
+    #3 0x7f9ebe052ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+
+previously allocated by thread T0 here:
+    #0 0x562c437461f3 in malloc (/tmp/tmp.tNClP1O4JW/asan+0xcc1f3) (BuildId: a4930882a4fa88170737ead273a295b23effac10)
+    #1 0x562c4378794f in CWE415_Double_Free__malloc_free_char_10_bad /work/src/CWE415_Double_Free__malloc_free_char_10.c:31:24
+    #2 0x562c43787a06 in main /work/src/CWE415_Double_Free__malloc_free_char_10.c:165:5
+    #3 0x7f9ebe052ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+
+SUMMARY: AddressSanitizer: double-free (/tmp/tmp.tNClP1O4JW/asan+0xcbf5a) (BuildId: a4930882a4fa88170737ead273a295b23effac10) in free
+==969==ABORTING

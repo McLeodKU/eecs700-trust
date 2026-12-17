@@ -1,0 +1,51 @@
+Validation: compilation of the Rust recompilation of ap_strcmp_match
+======================================================================
+
+Toolchain (no host cargo; built inside docker.io/library/rust:latest via podman):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition = 2021, no external dependencies
+
+Build command (run from claude/, crate mounted at /work):
+  podman run --rm -v "$PWD":/work:Z -w /work docker.io/library/rust:latest \
+    sh -c "cargo build && cargo build --release && cargo test && ./target/debug/ap_strcmp_match"
+
+Result: SUCCESS
+
+--- cargo build (debug) ---
+   Compiling ap_strcmp_match v0.1.0 (/work)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.93s
+
+--- cargo build --release ---
+   Compiling ap_strcmp_match v0.1.0 (/work)
+    Finished `release` profile [optimized] target(s) in 0.42s
+
+Warnings: none.
+Errors:   none.
+
+--- cargo test ---
+running 1 test
+test tests::behavior ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+--- behavioral harness (./target/debug/ap_strcmp_match) ---
+ap_strcmp_match("", "") =  0  (want  0) ok
+ap_strcmp_match("abc", "abc") =  0  (want  0) ok
+ap_strcmp_match("abc", "abd") =  1  (want  1) ok
+ap_strcmp_match("abc", "ab") =  1  (want  1) ok
+ap_strcmp_match("ab", "abc") = -1  (want -1) ok
+ap_strcmp_match("abc", "a?c") =  0  (want  0) ok
+ap_strcmp_match("abc", "a?d") =  1  (want  1) ok
+ap_strcmp_match("abc", "*") =  0  (want  0) ok
+ap_strcmp_match("abc", "a*") =  0  (want  0) ok
+ap_strcmp_match("abc", "*c") =  0  (want  0) ok
+ap_strcmp_match("abc", "*d") = -1  (want -1) ok
+ap_strcmp_match("abcabc", "*abc") =  0  (want  0) ok
+ap_strcmp_match("abc", "a**c") =  0  (want  0) ok
+ap_strcmp_match("", "*") =  0  (want  0) ok
+ap_strcmp_match("x", "") =  1  (want  1) ok
+(all 15 cases ok; process exit 0)
+
+Note: the build output directory (target/) and Cargo.lock were removed after
+validation to keep the artifact tree minimal. The original binary, build/ tree,
+and source files were not modified; the server was not run.

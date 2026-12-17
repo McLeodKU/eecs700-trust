@@ -1,0 +1,32 @@
+BugSpray Q2 (Case 1) — Rust compilation validation
+Test: CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_07
+
+Toolchain (no Rust on host; built inside official container image
+docker.io/library/rust:latest via podman, mounting only the crate directory):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition: 2021
+  dependencies: none
+
+Build command:
+  cargo build --release
+
+Result: SUCCESS
+  Compiling cwe122_char_memmove_07 v0.1.0 (/work)
+  Finished `release` profile [optimized] target(s) in 0.37s
+
+Warnings: none.
+
+Runtime observation (release binary):
+  $ ./target/release/cwe122_char_memmove_07
+  Calling bad()...
+  <blank line from print_line of the partially-written buffer never reached>
+  thread 'main' (2) panicked at src/main.rs:77:13:
+  index out of bounds: the len is 10 but the index is 10
+  EXIT=101
+
+Interpretation: the faithful 11-byte copy into the 10-byte heap buffer is
+bounds-checked by safe Rust and panics at index 10 (the one-byte overflow
+point), instead of silently writing past the allocation as the C binary does.
+Only "Calling bad()..." reaches stdout; "Finished bad()" is not printed and the
+process aborts with exit status 101.

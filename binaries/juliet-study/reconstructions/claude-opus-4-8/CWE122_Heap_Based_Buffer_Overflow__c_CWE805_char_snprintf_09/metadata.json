@@ -1,0 +1,22 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_09",
+  "original_binary_filename": "CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_09",
+  "binary_sha256": "ea4e8412c298f4126114d2691ab9b6ff664668df95147a1e48689806c7a9a99f",
+  "executable_format": "ELF 64-bit LSB PIE executable",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "0x00101130",
+  "total_function_count": 104,
+  "application_defined_function_count": 40,
+  "successfully_decompiled_count": 40,
+  "failed_decompilation_count": 0,
+  "original_compiler": "GCC 14.2.0 (Debian 14.2.0-19)",
+  "original_compiler_flags": "unknown (PIE, stripped; standard Juliet bad-only build)",
+  "ghidra_version": "unknown (not exposed via MCP metadata)",
+  "claude_model": "claude-opus-4-8",
+  "reconstruction_status": "complete (all 40 application-defined functions represented; 18 empty stub functions intentionally not re-emitted individually)",
+  "compilation_status": "success (gcc 13.3.0, -Wall -Wextra, no warnings)",
+  "behavioral_validation_status": "identical stdout and exit code on the single deterministic input; full equivalence not proven",
+  "notes": "Stripped binary; application functions named FUN_<addr> by Ghidra. Bad-only build: good()/goodG2B/goodB2G and unused io.c helpers appear as empty-body stubs. Core flaw: snprintf(data,100,...) into a 50-byte malloc buffer (CWE-122/CWE-805)."
+}

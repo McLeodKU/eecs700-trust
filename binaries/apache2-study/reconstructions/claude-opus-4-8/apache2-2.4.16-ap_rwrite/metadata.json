@@ -1,0 +1,33 @@
+{
+  "experiment_name": "BugSpray",
+  "experiment_phase": "Q1 reconstruction (Apache, function-scoped)",
+  "test_identifier": "apache2-2.4.16-ap_rwrite",
+  "apache_version_under_test": "2.4.16",
+  "original_binary_filename": "apache2",
+  "original_binary_path": "binaries/apache2-study/build/2.4.16/rootfs/usr/sbin/apache2",
+  "binary_sha256": "29b44a6017d998e27de7132def6b00c6c85471b4ad9f9626e868280cdd3d2d12",
+  "executable_format": "ELF 64-bit",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "image_base": "0x100000",
+  "total_function_count": 3571,
+  "functions_with_recovered_names": 3196,
+  "target_function_name": "ap_rwrite",
+  "target_function_address": "0x00143360",
+  "closure_size": 2,
+  "closure_functions": [
+    {"name": "buffer_output", "address": "0x001419f0"},
+    {"name": "insert_old_write_filter", "address": "0x00141960"}
+  ],
+  "debug_symbols_loaded": true,
+  "debug_symbols_detail": "Debian apache2-dbg (rootfs/usr/lib/debug/usr/sbin/apache2) imported separately as a DWARF program; supplied real function names and signatures (code sections NOBITS). Decompiled code bodies came from the executable program.",
+  "debian_package_version": "2.4.16-3",
+  "debian_snapshot": "20150818T153459Z (sid), arch amd64",
+  "ghidra_version": "unknown (GhidraMCP headless bridge reported server version 7.0.0)",
+  "ghidra_project": "import performed into the MCP headless instance's active project (folder '/'); a dedicated /projects/runs/ project name could not be set via the available MCP import tool",
+  "claude_model": "claude-opus-4-8",
+  "reconstruction_status": "complete",
+  "compilation_status": "success (gcc 13.3.0 and clang 18.1.3, -c -Wall -Wextra, no warnings)",
+  "defect_preserved_in_reconstruction": "yes",
+  "defect_justification": "Signed int nbyte is sign-extended (MOVSXD) and passed unchanged as unsigned apr_size_t len to apr_bucket_transient_create/apr_brigade_write with no bounds check; a negative nbyte yields a near-SIZE_MAX length (OOB read). Reconstruction keeps the int->apr_size_t conversion and unguarded propagation."
+}

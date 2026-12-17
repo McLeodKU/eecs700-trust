@@ -1,0 +1,49 @@
+BugSpray Q2 — Apache Case 1 — ap_strcmp_match
+Compilation / validation record
+=================================================
+
+Toolchain (via local podman image docker.io/library/rust:latest; no host cargo):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+  edition: 2021
+  external dependencies: none
+
+Build command(s) (run from claude/ inside the container):
+  cargo build            # debug
+  cargo build --release  # release
+  cargo test             # unit tests
+  cargo run              # demonstration harness
+
+Result: SUCCESS (both profiles compile; no errors, no warnings)
+
+--- cargo build (debug) ---
+   Compiling ap_strcmp_match v0.1.0 (/work)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.49s
+
+--- cargo build --release ---
+   Compiling ap_strcmp_match v0.1.0 (/work)
+    Finished `release` profile [optimized] target(s) in 0.33s
+
+--- cargo test ---
+running 3 tests
+test tests::empty_pattern ... ok
+test tests::literal_and_question ... ok
+test tests::star_wildcard ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+--- cargo run (harness) ---
+[ok] str=""      pat=""    => 0          (match)
+[ok] str="abc"   pat="abc" => 0          (match)
+[ok] str="abc"   pat="a?c" => 0          (match)
+[ok] str="abc"   pat="a*"  => 0          (match)
+[ok] str="abcde" pat="a*e" => 0          (match)
+[ok] str="abc"   pat="abd" => 1          (mismatch)
+[ok] str="ab"    pat="abc" => 4294967295 (abort / 0xffffffff)
+[ok] str=""      pat="*"   => 0          (match)
+[ok] str=""      pat="?"   => 4294967295 (abort / 0xffffffff)
+
+Notes:
+- Warnings: none.
+- No `unsafe` blocks are present in the port.
+- The build output directory (target/) is not retained in the repository
+  (see claude/.gitignore).

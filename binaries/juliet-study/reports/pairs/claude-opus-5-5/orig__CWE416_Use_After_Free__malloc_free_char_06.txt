@@ -1,0 +1,117 @@
+file:     /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c
+sha256:   cd48bb031662b14172e184c67b8c217f98c67746ddb4240173014b8840060739
+date:     2026-12-09T20:42:39-06:00
+mode:     Juliet (support/ linked, -DINCLUDEMAIN -DOMITGOOD)
+stdin:    12
+analyzer: Ubuntu clang version 18.1.3 (1ubuntu1)
+asan cc:  Ubuntu clang version 18.1.3 (1ubuntu1)
+
+== SUMMARY ==
+static:   1 warning(s)
+          /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:46:9: warning: Use of memory after it is freed [unix.Malloc]
+asan:     AddressSanitizer: heap-use-after-free (READ of size 2)  at printf_common(void*, char const*, __va_list_tag*) asan_interceptors.cpp.o
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:46:9: warning: Use of memory after it is freed [unix.Malloc]
+   46 |         printLine(data);
+      |         ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:185:5: note: Calling 'CWE416_Use_After_Free__malloc_free_char_06_bad'
+  185 |     CWE416_Use_After_Free__malloc_free_char_06_bad();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:34:8: note: 'STATIC_CONST_FIVE' is equal to 5
+   34 |     if(STATIC_CONST_FIVE==5)
+      |        ^~~~~~~~~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:34:5: note: Taking true branch
+   34 |     if(STATIC_CONST_FIVE==5)
+      |     ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:36:24: note: Memory is allocated
+   36 |         data = (char *)malloc(100*sizeof(char));
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:37:13: note: Assuming 'data' is not equal to NULL
+   37 |         if (data == NULL) {exit(-1);}
+      |             ^~~~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:37:9: note: Taking false branch
+   37 |         if (data == NULL) {exit(-1);}
+      |         ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:41:9: note: Memory is released
+   41 |         free(data);
+      |         ^~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:43:8: note: 'STATIC_CONST_FIVE' is equal to 5
+   43 |     if(STATIC_CONST_FIVE==5)
+      |        ^~~~~~~~~~~~~~~~~
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:43:5: note: Taking true branch
+   43 |     if(STATIC_CONST_FIVE==5)
+      |     ^
+/mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:46:9: note: Use of memory after it is freed
+   46 |         printLine(data);
+      |         ^         ~~~~
+1 warning generated.
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==41531==ERROR: AddressSanitizer: heap-use-after-free on address 0x50b000000040 at pc 0x5dc7b8e485b8 bp 0x7ffe39694aa0 sp 0x7ffe39694230
+READ of size 2 at 0x50b000000040 thread T0
+    #0 0x5dc7b8e485b7 in printf_common(void*, char const*, __va_list_tag*) asan_interceptors.cpp.o
+    #1 0x5dc7b8e4a02d in printf (/tmp/tmp.pCJvsd2g41/asan+0x5302d) (BuildId: 77bc765789841d8085148812284a91ce1fd1f5ad)
+    #2 0x5dc7b8efc918 in printLine /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/support/io.c:15:9
+    #3 0x5dc7b8efc840 in CWE416_Use_After_Free__malloc_free_char_06_bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:46:9
+    #4 0x5dc7b8efc886 in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:185:5
+    #5 0x7e8ef442a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #6 0x7e8ef442a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #7 0x5dc7b8e233b4 in _start (/tmp/tmp.pCJvsd2g41/asan+0x2c3b4) (BuildId: 77bc765789841d8085148812284a91ce1fd1f5ad)
+
+0x50b000000040 is located 0 bytes inside of 100-byte region [0x50b000000040,0x50b0000000a4)
+freed by thread T0 here:
+    #0 0x5dc7b8ebdf6a in free (/tmp/tmp.pCJvsd2g41/asan+0xc6f6a) (BuildId: 77bc765789841d8085148812284a91ce1fd1f5ad)
+    #1 0x5dc7b8efc837 in CWE416_Use_After_Free__malloc_free_char_06_bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:41:9
+    #2 0x5dc7b8efc886 in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:185:5
+    #3 0x7e8ef442a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x7e8ef442a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x5dc7b8e233b4 in _start (/tmp/tmp.pCJvsd2g41/asan+0x2c3b4) (BuildId: 77bc765789841d8085148812284a91ce1fd1f5ad)
+
+previously allocated by thread T0 here:
+    #0 0x5dc7b8ebe203 in malloc (/tmp/tmp.pCJvsd2g41/asan+0xc7203) (BuildId: 77bc765789841d8085148812284a91ce1fd1f5ad)
+    #1 0x5dc7b8efc7b9 in CWE416_Use_After_Free__malloc_free_char_06_bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:36:24
+    #2 0x5dc7b8efc886 in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/src/CWE416_Use_After_Free__malloc_free_char_06.c:185:5
+    #3 0x7e8ef442a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x7e8ef442a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x5dc7b8e233b4 in _start (/tmp/tmp.pCJvsd2g41/asan+0x2c3b4) (BuildId: 77bc765789841d8085148812284a91ce1fd1f5ad)
+
+SUMMARY: AddressSanitizer: heap-use-after-free asan_interceptors.cpp.o in printf_common(void*, char const*, __va_list_tag*)
+Shadow bytes around the buggy address:
+  0x50affffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x50affffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x50affffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x50afffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x50afffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x50b000000000: fa fa fa fa fa fa fa fa[fd]fd fd fd fd fd fd fd
+  0x50b000000080: fd fd fd fd fd fa fa fa fa fa fa fa fa fa fa fa
+  0x50b000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50b000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50b000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50b000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==41531==ABORTING

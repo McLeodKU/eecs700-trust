@@ -1,0 +1,23 @@
+{
+  "experiment_name": "BugSpray",
+  "experiment_phase": "Q2 Rust translation (Case 1)",
+  "test_identifier": "CWE415_Double_Free__malloc_free_char_34",
+  "original_binary_filename": "CWE415_Double_Free__malloc_free_char_34",
+  "binary_sha256": "4AEA7CA8698C62F2FD4617F340A471A2EB329D3544DE94E747B7EF018CCC3B1C",
+  "executable_format": "ELF",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "entry_point": "0x00100000",
+  "total_function_count": 98,
+  "application_defined_function_count": 47,
+  "successfully_decompiled_function_count": 47,
+  "failed_decompilation_count": 0,
+  "original_compiler": "gcc",
+  "original_compiler_flags": null,
+  "ghidra_version": null,
+  "rust_cargo_version": "cargo 1.100.1 (3acc79c0c 2026-11-05); rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "codex_model": null,
+  "translation_status": "complete for all 47 application-defined functions; unused scaffolding represented",
+  "compilation_status": "success",
+  "defect_neutralized": {"value": "yes", "justification": "Vec ownership permits one drop; the second free is a safe no-op."}
+}

@@ -1,0 +1,71 @@
+file:     /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13/claude/reconstructed.c
+sha256:   6730443d62cda1323146618ec4003558eafe89ef8ecffed352ddab0e6d0ee81d
+date:     2026-12-09T20:42:21-06:00
+mode:     standalone
+stdin:    12
+analyzer: Ubuntu clang version 18.1.3 (1ubuntu1)
+asan cc:  Ubuntu clang version 18.1.3 (1ubuntu1)
+
+== SUMMARY ==
+static:   0 warning(s)
+asan:     AddressSanitizer: stack-buffer-overflow (WRITE of size 1)  at bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13/claude/reconstructed.c:167:21
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==39418==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x767f4580004a at pc 0x58663f0256d1 bp 0x7ffe892d6b30 sp 0x7ffe892d6b28
+WRITE of size 1 at 0x767f4580004a thread T0
+    #0 0x58663f0256d0 in bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13/claude/reconstructed.c:167:21
+    #1 0x58663f0257af in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13/claude/reconstructed.c:177:5
+    #2 0x767f4762a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #3 0x767f4762a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x58663ef4b3a4 in _start (/tmp/tmp.kw7aKv9Iv5/asan+0x2c3a4) (BuildId: 9af72474094db8dd69865fe765fea15f17b6300d)
+
+Address 0x767f4580004a is located in stack of thread T0 at offset 74 in frame
+    #0 0x58663f0254bf in bad /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13/claude/reconstructed.c:153
+
+  This frame has 3 object(s):
+    [32, 43) 'source' (line 163)
+    [64, 74) '' <== Memory access at offset 74 overflows this variable
+    [96, 107) ''
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/claude-opus-5-5/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_13/claude/reconstructed.c:167:21 in bad
+Shadow bytes around the buggy address:
+  0x767f457ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x767f457ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x767f457ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x767f457fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x767f457fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x767f45800000: f1 f1 f1 f1 00 03 f2 f2 00[02]f2 f2 00 03 f3 f3
+  0x767f45800080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x767f45800100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x767f45800180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x767f45800200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x767f45800280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==39418==ABORTING

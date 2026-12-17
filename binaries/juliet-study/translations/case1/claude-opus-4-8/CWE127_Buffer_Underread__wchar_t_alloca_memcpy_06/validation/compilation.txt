@@ -1,0 +1,42 @@
+BugSpray Q2 (Case 1) - Rust translation compilation report
+Test: CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06
+
+Toolchain
+  rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+  cargo 1.85.1 (d73d2caf9 2024-12-31)
+  edition: 2021, no external dependencies
+
+Build environment
+  The host has no Rust toolchain installed. The crate was built inside the
+  project's container image `localhost/juliet-study:latest` (which ships the
+  Rust toolchain above), mounting the crate directory read/write:
+    podman run --rm -v "$PWD":/crate:Z -w /crate localhost/juliet-study:latest \
+      bash -lc 'cargo build && cargo build --release'
+
+Build commands and results
+  $ cargo build
+     Compiling bugspray_cwe127_underread v0.1.0 (/crate)
+      Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.92s
+  => SUCCESS
+
+  $ cargo build --release
+     Compiling bugspray_cwe127_underread v0.1.0 (/crate)
+      Finished `release` profile [optimized] target(s) in 1.41s
+  => SUCCESS
+
+Warnings
+  None.
+
+Runtime sanity check (not required; informational)
+  $ timeout 5 ./target/release/cwe127_buffer_underread
+  RC = 0
+  stdout:
+    Calling bad()...
+    <100 wchar_t line containing residual stack contents from the underread>
+    Finished bad()
+  The middle line's contents are non-deterministic (stack memory read from
+  before the source buffer), which is the expected observable effect of the
+  CWE-127 buffer underread. Exit status 0 matches the original `main`
+  returning 0.
+
+Overall compilation status: SUCCESS (debug + release)

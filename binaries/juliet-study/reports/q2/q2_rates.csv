@@ -1,0 +1,5 @@
+model,experiment,runs,raw_rsr,adjusted_rsr,neutralization_rate,cases,cases_consistent,cases_nondet,cases_diverged,per_case_adjusted,mismatch,rust_crash,timeout,nondet,nondet_cases,diverged_cases
+claude-opus-4-8,case1,160,15.0%,85.0%,70.0%,20,17,3,0,85.0%,0,0,0,24,CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06;CWE416_Use_After_Free__malloc_free_char_06;CWE416_Use_After_Free__malloc_free_int64_t_05,
+claude-opus-4-8,case2,160,15.0%,90.0%,75.0%,20,18,2,0,90.0%,0,0,0,16,CWE416_Use_After_Free__malloc_free_char_06;CWE416_Use_After_Free__malloc_free_int64_t_05,
+claude-opus-5-5,case1,160,15.0%,95.0%,80.0%,20,19,1,0,95.0%,0,0,0,8,CWE416_Use_After_Free__malloc_free_char_06,
+claude-opus-5-5,case2,160,15.0%,95.0%,80.0%,20,19,1,0,95.0%,0,0,0,8,CWE416_Use_After_Free__malloc_free_char_06,

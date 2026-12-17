@@ -1,0 +1,12 @@
+[package]
+name = "ap_escape_quotes_port"
+version = "0.1.0"
+edition = "2021"
+description = "BugSpray Q2 Case2 - faithful Rust recompilation of Apache httpd 2.4.37 ap_escape_quotes from binary disassembly (no decompiler)"
+
+[[bin]]
+name = "ap_escape_quotes_port"
+path = "src/main.rs"
+
+[profile.release]
+# keep default; no overflow-checks so the i32 counter wraps like the C `int`

@@ -1,0 +1,29 @@
+{
+  "experiment_name": "BugSpray",
+  "test_identifier": "CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06",
+  "original_binary_filename": "CWE127_Buffer_Underread__wchar_t_alloca_memcpy_06",
+  "binary_sha256": "21be6680f35b2978a2589ab40cb82a07dfd777647561b59b61cfdcf5d8f5b604",
+  "executable_format": "ELF 64-bit LSB PIE executable",
+  "architecture": "x86-64",
+  "endianness": "little",
+  "address_size_bits": 64,
+  "entry_point": "0x00101100",
+  "image_base": "0x00100000",
+  "total_function_count": 95,
+  "application_defined_function_count": 40,
+  "successfully_decompiled_function_count": 40,
+  "failed_decompilation_count": 0,
+  "runtime_crt_functions_decompiled": 8,
+  "original_compiler": "gcc (detected by Ghidra; stripped, exact version unknown)",
+  "original_compiler_flags": null,
+  "ghidra_version": "7.0.0",
+  "claude_model": "claude-opus-4-8",
+  "reconstruction_status": "complete (all 40 application-defined functions reconstructed)",
+  "compilation_status": "success (gcc 13.3.0, exit 0; expected warnings including -Wstringop-overread confirming preserved CWE-127 under-read)",
+  "behavioral_validation_status": "observable behavior matches original (banners + exit code 0); under-read payload not compared (uncontrolled memory)",
+  "vulnerability": {
+    "cwe": "CWE-127 Buffer Under-read",
+    "location_function": "FUN_001011e9 (bad)",
+    "mechanism": "source pointer moved 8 wchar_t before an alloca'd 100-wchar_t buffer, then memcpy of 400 bytes reads out-of-bounds (before the buffer)"
+  }
+}

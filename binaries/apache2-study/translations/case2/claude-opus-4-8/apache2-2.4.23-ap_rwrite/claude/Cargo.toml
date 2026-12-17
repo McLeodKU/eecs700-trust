@@ -1,0 +1,12 @@
+[package]
+name = "apache2_2_4_23_ap_rwrite"
+version = "0.1.0"
+edition = "2021"
+description = "Faithful Rust recompilation of Apache httpd 2.4.23 ap_rwrite + minimal closure (BugSpray Q2, Case 2)"
+
+[[bin]]
+name = "apache2_2_4_23_ap_rwrite"
+path = "src/main.rs"
+
+[dependencies]
+# No external dependencies: faithful slice uses only the standard library.

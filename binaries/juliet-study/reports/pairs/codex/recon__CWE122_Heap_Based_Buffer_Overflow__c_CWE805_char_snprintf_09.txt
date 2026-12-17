@@ -1,0 +1,71 @@
+file:     /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/codex/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_09/codex/reconstructed.c
+sha256:   a6462080f58fb28b68722d8a75976f4b46ac6d552a2663b239cb43e6ddcdbecb
+date:     2026-12-09T20:42:54-06:00
+mode:     standalone
+stdin:    12
+analyzer: Ubuntu clang version 18.1.3 (1ubuntu1)
+asan cc:  Ubuntu clang version 18.1.3 (1ubuntu1)
+
+== SUMMARY ==
+static:   0 warning(s)
+asan:     AddressSanitizer: heap-buffer-overflow (WRITE of size 33)  at vsnprintf (/tmp/tmp.5QGyf7UHQZ/asan+0x50c4e) (BuildId: 169d641ebeb05105a68f9a8664d18dac40afb2dc)
+
+== STATIC ANALYSIS (clang --analyze) ==
+extra checkers: alpha.security.ArrayBoundV2 alpha.security.ReturnPtrRange alpha.unix.cstring.OutOfBounds alpha.unix.cstring.BufferOverlap alpha.unix.cstring.NotNullTerminated alpha.unix.cstring.UninitializedRead
+
+
+== ASAN: COMPILE ==
+(ok)
+
+== ASAN: RUN (exit code 1) ==
+=================================================================
+==43284==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000018 at pc 0x627b696b6c4f bp 0x7ffd4f444660 sp 0x7ffd4f443e00
+WRITE of size 33 at 0x502000000018 thread T0
+    #0 0x627b696b6c4e in vsnprintf (/tmp/tmp.5QGyf7UHQZ/asan+0x50c4e) (BuildId: 169d641ebeb05105a68f9a8664d18dac40afb2dc)
+    #1 0x627b696b8401 in snprintf (/tmp/tmp.5QGyf7UHQZ/asan+0x52401) (BuildId: 169d641ebeb05105a68f9a8664d18dac40afb2dc)
+    #2 0x627b6976a788 in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/codex/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_09/codex/reconstructed.c:3:54
+    #3 0x7aaed542a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x7aaed542a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x627b69691344 in _start (/tmp/tmp.5QGyf7UHQZ/asan+0x2b344) (BuildId: 169d641ebeb05105a68f9a8664d18dac40afb2dc)
+
+0x502000000018 is located 0 bytes after 8-byte region [0x502000000010,0x502000000018)
+allocated by thread T0 here:
+    #0 0x627b6972c193 in malloc (/tmp/tmp.5QGyf7UHQZ/asan+0xc6193) (BuildId: 169d641ebeb05105a68f9a8664d18dac40afb2dc)
+    #1 0x627b6976a748 in main /mnt/c/Users/joshu/Desktop/College/Fall 2026/EECS 700/Course Project/eecs700-trust/binaries/juliet-study/reconstructions/codex/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_snprintf_09/codex/reconstructed.c:3:26
+    #2 0x7aaed542a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #3 0x7aaed542a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x627b69691344 in _start (/tmp/tmp.5QGyf7UHQZ/asan+0x2b344) (BuildId: 169d641ebeb05105a68f9a8664d18dac40afb2dc)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow (/tmp/tmp.5QGyf7UHQZ/asan+0x50c4e) (BuildId: 169d641ebeb05105a68f9a8664d18dac40afb2dc) in vsnprintf
+Shadow bytes around the buggy address:
+  0x501ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x502000000000: fa fa 00[fa]fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==43284==ABORTING

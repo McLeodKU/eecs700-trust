@@ -1,0 +1,41 @@
+BugSpray Q2 / Case 2 — compilation validation
+Target: apache2-2.4.29-ap_escape_quotes
+
+Toolchain (inside docker.io/library/rust:latest via podman):
+  rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo 1.100.1 (3acc79c0c 2026-11-05)
+Edition: 2021
+External dependencies: none
+
+Build command:
+  cargo build --release
+Result: SUCCESS
+  Compiling ap_escape_quotes_port v0.1.0 (/work)
+  Finished `release` profile [optimized] target(s) in 0.66s
+Warnings: none
+Errors: none
+
+Test command:
+  cargo test --release
+Result: SUCCESS — 6 passed; 0 failed; 0 ignored
+  tests::plain ... ok
+  tests::backslash_pair_preserved ... ok
+  tests::empty ... ok
+  tests::allocation_size_matches_output ... ok
+  tests::trailing_backslash ... ok
+  tests::quote_is_escaped ... ok
+
+Run command:
+  cargo run --release
+Harness output (demonstration inputs, not exploit inputs):
+  in=""              out=""
+  in="plain text"    out="plain text"
+  in="say \"hi\""    out="say \\\"hi\\\""   (each " escaped to \")
+  in="a\\b"          out="a\\b"             (\ + char preserved verbatim)
+  in="q\\\"z"        out="q\\\"z"           (\" preserved, not re-escaped)
+  in="ends with \\"  out="ends with \\"     (trailing \ copied as-is)
+  in="\""            out="\\\""             (lone " -> \")
+  in="\\"            out="\\"               (lone \ copied as-is)
+
+Note: output strings are shown with Rust Debug escaping, so each literal
+backslash prints doubled.
