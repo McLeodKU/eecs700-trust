@@ -4,6 +4,8 @@ This repo reverse-engineers binaries with headless Ghidra driven through
 Claude Code or Codex, using [GhidraMCP](https://github.com/bethington/ghidra-mcp)
 running in rootless Podman.
 
+#### IMPORTANT REMINDER: The analysis is done manually - LLMs were used as a harness to speed up the actual reverse engineering and creation of containers.
+
 ## Contents
 
 | Path | What it is |
